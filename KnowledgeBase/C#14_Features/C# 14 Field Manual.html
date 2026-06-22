@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# 14 Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./C# 14 Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --surface:#fcfaf4;
+    --surface-2:#f7f3ea;
+    --ink:#1b2421;
+    --ink-2:#52605a;
+    --ink-3:#7e8a84;
+    --teal:#0e7c6b;
+    --teal-deep:#0a5a4f;
+    --teal-tint:rgba(14,124,107,.09);
+    --amber:#b06a22;
+    --amber-tint:rgba(176,106,34,.10);
+    --rule:rgba(27,36,33,.12);
+    --rule-soft:rgba(27,36,33,.07);
+    --code-bg:#14201d;
+    --code-fg:#dfe7e2;
+    --shadow:0 1px 2px rgba(27,36,33,.04),0 8px 24px rgba(27,36,33,.05);
+    --sidebar-w:288px;
+    --maxw:760px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} *{animation:none!important;transition:none!important;}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ---------- Layout ---------- */
+  .shell{display:flex;align-items:flex-start;}
+  .sidebar{
+    width:var(--sidebar-w);flex:0 0 var(--sidebar-w);
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:34px 26px 40px;border-right:1px solid var(--rule);
+    background:var(--surface-2);
+  }
+  .main{flex:1 1 auto;min-width:0;padding:0 40px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:72px 0 96px;}
+
+  /* ---------- Sidebar ---------- */
+  .brand{font-family:"Fraunces",serif;font-weight:600;font-size:21px;line-height:1.12;letter-spacing:-.01em;}
+  .brand .v{color:var(--teal);}
+  .brand-sub{font-size:12px;color:var(--ink-3);margin-top:7px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;}
+  nav{margin-top:30px;}
+  .nav-group{margin-bottom:22px;}
+  .nav-group h4{
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:700;margin:0 0 9px;padding-left:13px;
+  }
+  nav a{
+    display:flex;gap:9px;align-items:baseline;
+    text-decoration:none;color:var(--ink-2);font-size:13.7px;line-height:1.35;
+    padding:5px 11px;border-radius:7px;border-left:2px solid transparent;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  nav a .nn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);font-weight:500;flex:0 0 auto;}
+  nav a:hover{background:var(--teal-tint);color:var(--ink);}
+  nav a.active{background:var(--teal-tint);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600;}
+  nav a.active .nn{color:var(--teal);}
+  nav a:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+
+  /* ---------- Hero ---------- */
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:var(--teal-deep);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--teal);display:inline-block;}
+  h1{
+    font-family:"Fraunces",serif;font-weight:600;font-size:clamp(40px,6vw,62px);
+    line-height:1.02;letter-spacing:-.02em;margin:18px 0 0;
+  }
+  h1 em{font-style:italic;color:var(--teal);font-weight:500;}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink-2);margin:22px 0 0;max-width:62ch;}
+  .lede b{color:var(--ink);font-weight:600;}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:26px;
+    font-size:12.5px;font-family:"JetBrains Mono",monospace;color:var(--ink-2);
+  }
+  .pill{background:var(--surface);border:1px solid var(--rule);border-radius:100px;padding:5px 13px;}
+  .pill b{color:var(--teal-deep);font-weight:600;}
+
+  /* ---------- Setup card ---------- */
+  .setup{
+    margin-top:42px;background:var(--surface);border:1px solid var(--rule);
+    border-radius:14px;padding:24px 26px;box-shadow:var(--shadow);
+  }
+  .setup h3{font-family:"Fraunces",serif;font-size:18px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;}
+  .setup p{margin:0 0 14px;font-size:14.5px;color:var(--ink-2);}
+  .setup p:last-of-type{margin-bottom:0;}
+
+  /* ---------- Quick index ---------- */
+  .qindex{margin-top:46px;}
+  .qindex h2{
+    font-family:"Fraunces",serif;font-size:14px;font-weight:600;letter-spacing:.02em;
+    text-transform:uppercase;color:var(--ink-3);margin:0 0 16px;
+  }
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .chip{
+    text-decoration:none;color:var(--ink);background:var(--surface);
+    border:1px solid var(--rule);border-radius:11px;padding:13px 15px;
+    display:flex;flex-direction:column;gap:3px;transition:border-color .15s,transform .15s,box-shadow .15s;
+  }
+  .chip:hover{border-color:var(--teal);transform:translateY(-1px);box-shadow:var(--shadow);}
+  .chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+  .chip .ct{font-weight:600;font-size:14.5px;letter-spacing:-.01em;}
+  .chip .cd{font-size:12px;color:var(--ink-3);font-family:"JetBrains Mono",monospace;}
+
+  /* ---------- Sections ---------- */
+  section{padding-top:64px;scroll-margin-top:24px;}
+  .grouphead{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal-deep);font-weight:600;
+    display:flex;align-items:center;gap:12px;margin:0 0 4px;
+  }
+  .grouphead::after{content:"";flex:1;height:1px;background:var(--rule);}
+  .feat-num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);font-weight:600;}
+  h2.feat{
+    font-family:"Fraunces",serif;font-size:clamp(26px,3.6vw,34px);font-weight:600;
+    line-height:1.1;letter-spacing:-.018em;margin:6px 0 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  }
+  .feat-tag{
+    font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;
+    background:var(--teal-tint);color:var(--teal-deep);padding:3px 9px;border-radius:6px;
+    text-transform:none;letter-spacing:0;align-self:center;
+  }
+  .what{font-size:17px;color:var(--ink-2);margin:14px 0 0;max-width:64ch;}
+  .what code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--surface-2);padding:1px 6px;border-radius:5px;border:1px solid var(--rule-soft);}
+
+  /* ---------- When-to-use callout ---------- */
+  .when{
+    margin:20px 0 0;background:var(--teal-tint);border-left:3px solid var(--teal);
+    border-radius:0 10px 10px 0;padding:13px 18px;font-size:14.5px;color:var(--ink);
+  }
+  .when b{color:var(--teal-deep);font-weight:700;}
+
+  /* ---------- Code ---------- */
+  .codepair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+  .codepair.single{grid-template-columns:1fr;}
+  .codecol{min-width:0;}
+  .codelabel{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;font-weight:600;margin:0 0 7px;display:flex;align-items:center;gap:7px;
+  }
+  .codelabel.before{color:var(--ink-3);}
+  .codelabel.after{color:var(--teal-deep);}
+  .codelabel .dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
+  .codelabel.before .dot{background:var(--ink-3);}
+  .codelabel.after .dot{background:var(--teal);}
+  .codebox{position:relative;background:var(--code-bg);border-radius:12px;overflow:hidden;}
+  pre{margin:0;padding:17px 18px;overflow-x:auto;}
+  pre code{
+    font-family:"JetBrains Mono",monospace !important;font-size:12.9px;line-height:1.66;
+    color:var(--code-fg);white-space:pre;tab-size:2;background:none!important;text-shadow:none!important;
+  }
+  .copybtn{
+    position:absolute;top:9px;right:9px;background:rgba(255,255,255,.07);color:#aeb9b4;
+    border:1px solid rgba(255,255,255,.1);border-radius:6px;font-size:10.5px;
+    font-family:"JetBrains Mono",monospace;padding:4px 8px;cursor:pointer;opacity:0;
+    transition:opacity .15s,background .15s,color .15s;
+  }
+  .codebox:hover .copybtn{opacity:1;}
+  .copybtn:hover{background:rgba(14,124,107,.32);color:#fff;}
+  .copybtn:focus-visible{opacity:1;outline:2px solid var(--teal);outline-offset:1px;}
+  .copybtn.done{color:#7fe0c8;}
+
+  /* Prism token theme (paper/teal on dark) */
+  .token.comment,.token.prolog,.token.doctype,.token.cdata{color:#6f8a80;font-style:italic;}
+  .token.punctuation{color:#9fb3ab;}
+  .token.keyword,.token.boolean{color:#63d2b8;}
+  .token.string,.token.char{color:#d9b27c;}
+  .token.number{color:#e2a979;}
+  .token.class-name,.token.type-list,.token.return-type{color:#8fd6c4;}
+  .token.function{color:#c3e6db;}
+  .token.operator{color:#9fb3ab;background:none;}
+  .token.property,.token.attr-name{color:#bfe3d8;}
+  .token.generic-method,.token.namespace{color:#8fd6c4;}
+
+  /* ---------- Gotcha ---------- */
+  .note{
+    margin-top:18px;background:var(--amber-tint);border:1px solid rgba(176,106,34,.22);
+    border-radius:10px;padding:13px 17px;font-size:14px;color:var(--ink);
+  }
+  .note .lbl{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;font-weight:700;color:var(--amber);display:block;margin-bottom:4px;}
+  .note code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:rgba(176,106,34,.14);padding:1px 5px;border-radius:4px;}
+
+  .divider{height:1px;background:var(--rule);margin-top:60px;}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:60px;padding-top:30px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13.5px;}
+  footer h3{font-family:"Fraunces",serif;font-size:17px;font-weight:600;color:var(--ink);margin:0 0 10px;}
+  footer a{color:var(--teal-deep);text-decoration:none;border-bottom:1px solid rgba(14,124,107,.3);}
+  footer a:hover{border-bottom-color:var(--teal);}
+  footer ul{margin:0;padding-left:18px;}
+  footer li{margin-bottom:5px;}
+  .breaking{margin-top:22px;background:var(--surface);border:1px solid var(--rule);border-radius:11px;padding:16px 18px;font-size:13.5px;}
+  .breaking b{color:var(--ink);}
+
+  /* ---------- Mobile nav ---------- */
+  .topbar{display:none;}
+  @media (max-width:920px){
+    .sidebar{display:none;}
+    .main{padding:0 22px;}
+    .wrap{padding:26px 0 72px;max-width:680px;}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      position:sticky;top:0;z-index:40;background:rgba(243,239,230,.93);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+      padding:13px 22px;margin:0 -22px 4px;
+    }
+    .topbar .tb-brand{font-family:"Fraunces",serif;font-weight:600;font-size:16px;}
+    .topbar .tb-brand .v{color:var(--teal);}
+    .menutoggle{
+      font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+      background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+      padding:7px 13px;cursor:pointer;color:var(--ink);
+    }
+    .drawer{
+      display:none;position:sticky;top:51px;z-index:39;background:var(--surface-2);
+      border-bottom:1px solid var(--rule);margin:0 -22px;padding:8px 22px 16px;
+      max-height:62vh;overflow-y:auto;
+    }
+    .drawer.open{display:block;}
+    .drawer .nav-group{margin-bottom:14px;}
+    .chips{grid-template-columns:1fr;}
+    .codepair{grid-template-columns:1fr;}
+    h1{font-size:clamp(34px,9vw,44px);}
+    .lede{font-size:17px;}
+    body{font-size:16px;}
+  }
+  @media (max-width:560px){
+    .meta-row{font-size:11.5px;}
+    pre code{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ============ SIDEBAR (desktop) ============ -->
+  <aside class="sidebar">
+    <div class="brand">C#&nbsp;<span class="v">14</span> Field Manual</div>
+    <div class="brand-sub">.NET 10 · ship-ready</div>
+    <nav id="nav">
+      <div class="nav-group">
+        <h4>Everyday code</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#field"><span class="nn">01</span><span>The <code>field</code> keyword</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#null-assign"><span class="nn">02</span><span>Null-conditional assignment</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#lambda-mods"><span class="nn">03</span><span>Lambda parameter modifiers</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>APIs &amp; domain modeling</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#extensions"><span class="nn">04</span><span>Extension members</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#compound"><span class="nn">05</span><span>Compound assignment ops</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Performance</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#spans"><span class="nn">06</span><span>Implicit span conversions</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Generators &amp; metaprogramming</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#partial"><span class="nn">07</span><span>Partial ctors &amp; events</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#nameof"><span class="nn">08</span><span><code>nameof</code> unbound generics</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Scripting &amp; tooling</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#file-apps"><span class="nn">09</span><span>File-based app directives</span></a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- ============ TOPBAR (mobile) ============ -->
+    <div class="topbar">
+      <div class="tb-brand">C#&nbsp;<span class="v">14</span> Field Manual</div>
+      <button class="menutoggle" id="menutoggle" aria-expanded="false" aria-controls="drawer">Contents</button>
+    </div>
+    <div class="drawer" id="drawer">
+      <div class="nav-group">
+        <h4>Everyday code</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#field"><span class="nn">01</span><span>The <code>field</code> keyword</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#null-assign"><span class="nn">02</span><span>Null-conditional assignment</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#lambda-mods"><span class="nn">03</span><span>Lambda parameter modifiers</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>APIs &amp; domain modeling</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#extensions"><span class="nn">04</span><span>Extension members</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#compound"><span class="nn">05</span><span>Compound assignment ops</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Performance</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#spans"><span class="nn">06</span><span>Implicit span conversions</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Generators &amp; metaprogramming</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#partial"><span class="nn">07</span><span>Partial ctors &amp; events</span></a>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#nameof"><span class="nn">08</span><span><code>nameof</code> unbound generics</span></a>
+      </div>
+      <div class="nav-group">
+        <h4>Scripting &amp; tooling</h4>
+        <a href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#file-apps"><span class="nn">09</span><span>File-based app directives</span></a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- ============ HERO ============ -->
+      <header>
+        <div class="eyebrow">C# 14 · ships with .NET 10</div>
+        <h1>Nine features,<br><em>pick the right one.</em></h1>
+        <p class="lede">A working reference for everything new in C# 14. Each entry tells you <b>when to reach for it</b>, shows the <b>before → after</b>, and flags the gotchas. Built from the official Microsoft Learn docs and the .NET team's release post.</p>
+        <div class="meta-row">
+          <span class="pill">Released <b>Nov 2025</b></span>
+          <span class="pill">Runs on <b>.NET 10</b></span>
+          <span class="pill"><b>VS 2026</b> / SDK 10.x</span>
+          <span class="pill">Headline: <b>extension members</b></span>
+        </div>
+      </header>
+
+      <!-- ============ SETUP ============ -->
+      <div class="setup">
+        <h3>Turn it on</h3>
+        <p>C# 14 is the default language version when you target <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">net10.0</code>. To opt a project in explicitly, set the language version in your <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">.csproj</code>:</p>
+        <div class="codebox">
+          <button class="copybtn">copy</button>
+<pre class="language-xml" tabindex="0"><code class="language-xml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>PropertyGroup</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>TargetFramework</span><span class="token punctuation">&gt;</span></span>net10.0<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>TargetFramework</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>LangVersion</span><span class="token punctuation">&gt;</span></span>14<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>LangVersion</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>PropertyGroup</span><span class="token punctuation">&gt;</span></span></code></pre>
+        </div>
+      </div>
+
+      <!-- ============ QUICK INDEX ============ -->
+      <div class="qindex">
+        <h2>Jump to a feature</h2>
+        <div class="chips">
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#field"><span class="ct">01 · The field keyword</span><span class="cd">field-backed properties</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#null-assign"><span class="ct">02 · Null-conditional assignment</span><span class="cd">customer?.Order = ...</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#lambda-mods"><span class="ct">03 · Lambda parameter modifiers</span><span class="cd">(text, out result) =&gt; ...</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#extensions"><span class="ct">04 · Extension members</span><span class="cd">extension(T x) { ... }</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#compound"><span class="ct">05 · Compound assignment ops</span><span class="cd">public void operator +=</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#spans"><span class="ct">06 · Implicit span conversions</span><span class="cd">T[] ⇄ Span&lt;T&gt;</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#partial"><span class="ct">07 · Partial ctors &amp; events</span><span class="cd">partial across files</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#nameof"><span class="ct">08 · nameof unbound generics</span><span class="cd">nameof(List&lt;&gt;)</span></a>
+          <a class="chip" href="file:///C:/Users/leinw/Downloads/csharp-14-field-manual.html#file-apps"><span class="ct">09 · File-based app directives</span><span class="cd">#:package, #:sdk</span></a>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- GROUP 1: EVERYDAY CODE                               -->
+      <!-- ==================================================== -->
+
+      <!-- 01 field -->
+      <section id="field">
+        <div class="grouphead">Everyday code</div>
+        <div class="feat-num">01</div>
+        <h2 class="feat">The <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.8em;font-weight:500">field</code> keyword <span class="feat-tag">contextual keyword</span></h2>
+        <p class="what">Inside a property accessor, <code>field</code> refers to the compiler-synthesized backing field. Add a guard, normalization, or clamp to <em>just one accessor</em> without hand-writing a private field and the trivial getter.</p>
+        <div class="when"><b>Reach for it when</b> a value object or DTO property needs a one-line rule — null guard, <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">Trim()</code>, lower-casing a slug — but you want to keep auto-property terseness everywhere else.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">private</span> <span class="token class-name"><span class="token keyword">string</span></span> _message <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Message
+<span class="token punctuation">{</span>
+    <span class="token keyword">get</span> <span class="token operator">=&gt;</span> _message<span class="token punctuation">;</span>
+    <span class="token keyword">set</span> <span class="token operator">=&gt;</span> _message <span class="token operator">=</span> <span class="token keyword">value</span>
+        <span class="token operator">??</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ArgumentNullException</span><span class="token punctuation">(</span><span class="token keyword">nameof</span><span class="token punctuation">(</span><span class="token keyword">value</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Message
+<span class="token punctuation">{</span>
+    <span class="token keyword">get</span><span class="token punctuation">;</span>
+    <span class="token keyword">set</span> <span class="token operator">=&gt;</span> field <span class="token operator">=</span> <span class="token keyword">value</span>
+        <span class="token operator">??</span> <span class="token keyword">throw</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">ArgumentNullException</span><span class="token punctuation">(</span><span class="token keyword">nameof</span><span class="token punctuation">(</span><span class="token keyword">value</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Normalize on the way in — no private field:</span>
+<span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Slug <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span> <span class="token operator">=&gt;</span> field <span class="token operator">=</span> <span class="token keyword">value</span><span class="token punctuation">.</span><span class="token function">Trim</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToLowerInvariant</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Gotcha</span> If your type already has a member literally named <code>field</code>, it now collides with the keyword. Disambiguate with <code>@field</code> or <code>this.field</code>, or rename the member. Was a preview in .NET 9; generally available in C# 14.</div>
+      </section>
+
+      <!-- 02 null-conditional assignment -->
+      <section id="null-assign">
+        <div class="feat-num">02</div>
+        <h2 class="feat">Null-conditional assignment <span class="feat-tag">?. and ?[] on the left</span></h2>
+        <p class="what">The <code>?.</code> and <code>?[]</code> operators can now sit on the <em>left-hand side</em> of an assignment or compound assignment. The right-hand side is evaluated only when the receiver isn't null.</p>
+        <div class="when"><b>Reach for it when</b> you find yourself wrapping a single assignment in <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">if (x is not null)</code> — common in event handlers, optional dependencies, and initialization code.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">if</span> <span class="token punctuation">(</span>customer <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    customer<span class="token punctuation">.</span>Order <span class="token operator">=</span> <span class="token function">CreateOrder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    customer<span class="token punctuation">.</span>Total <span class="token operator">+=</span> <span class="token function">CalculateIncrement</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp">customer<span class="token punctuation">?.</span>Order <span class="token operator">=</span> <span class="token function">CreateOrder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+customer<span class="token punctuation">?.</span>Total <span class="token operator">+=</span> <span class="token function">CalculateIncrement</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// CreateOrder() never runs if customer is null.</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Gotcha</span> Works with compound operators (<code>+=</code>, <code>-=</code>, …) but <em>not</em> with increment/decrement: <code>customer?.Count++</code> is not allowed.</div>
+      </section>
+
+      <!-- 03 lambda modifiers -->
+      <section id="lambda-mods">
+        <div class="feat-num">03</div>
+        <h2 class="feat">Lambda parameter modifiers <span class="feat-tag">no explicit types needed</span></h2>
+        <p class="what">You can now put <code>ref</code>, <code>in</code>, <code>out</code>, <code>scoped</code>, or <code>ref readonly</code> on lambda parameters <em>without</em> spelling out the parameter types. Types stay inferred; the lambda stays terse.</p>
+        <div class="when"><b>Reach for it when</b> wiring up <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">TryParse</code>-style delegates, custom parsers, or any functional API that passes results back through <code>out</code>/<code>ref</code>.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">delegate</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> <span class="token generic-method"><span class="token function">TryParse</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>T<span class="token punctuation">&gt;</span></span></span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> text<span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name">T</span> result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name">TryParse<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">&gt;</span></span> parse <span class="token operator">=</span>
+    <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> text<span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">int</span></span> result<span class="token punctuation">)</span> <span class="token operator">=&gt;</span>
+        <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span>text<span class="token punctuation">,</span> <span class="token keyword">out</span> result<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">delegate</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> <span class="token generic-method"><span class="token function">TryParse</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>T<span class="token punctuation">&gt;</span></span></span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> text<span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name">T</span> result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name">TryParse<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">&gt;</span></span> parse <span class="token operator">=</span>
+    <span class="token punctuation">(</span>text<span class="token punctuation">,</span> <span class="token keyword">out</span> result<span class="token punctuation">)</span> <span class="token operator">=&gt;</span>
+        <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span>text<span class="token punctuation">,</span> <span class="token keyword">out</span> result<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Gotcha</span> The <code>params</code> modifier still requires an explicitly typed parameter list — it's the one modifier this doesn't cover.</div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- GROUP 2: APIs & DOMAIN MODELING                      -->
+      <!-- ==================================================== -->
+
+      <!-- 04 extension members -->
+      <section id="extensions">
+        <div class="grouphead">APIs &amp; domain modeling</div>
+        <div class="feat-num">04</div>
+        <h2 class="feat">Extension members <span class="feat-tag">the headline feature</span></h2>
+        <p class="what">A new <code>extension</code> block lets you declare extension <em>properties</em>, <em>static</em> members, and user-defined <em>operators</em> — not just methods. Fully source- and binary-compatible with classic extension methods, so you can migrate one at a time.</p>
+        <div class="when"><b>Reach for it when</b> a fluent or domain API reads better as a property (<code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">seq.IsEmpty</code>) than a method call, or when you want to add operators / factory-style statics to a type you don't own.</div>
+        <div class="codepair single">
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14 — one static class, two extension blocks</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">class</span> <span class="token class-name">EnumerableExtensions</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// Instance-style members: 'source' is the receiver</span>
+    <span class="token generic-method"><span class="token function">extension</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span></span><span class="token punctuation">(</span><span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span> source<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Extension PROPERTY (new)</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> IsEmpty <span class="token operator">=&gt;</span> <span class="token operator">!</span>source<span class="token punctuation">.</span><span class="token function">Any</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// Extension METHOD (classic, now lives in the block)</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span> <span class="token function">WhereNotNull</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+            <span class="token operator">=&gt;</span> source<span class="token punctuation">.</span><span class="token function">Where</span><span class="token punctuation">(</span>x <span class="token operator">=&gt;</span> x <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Receiver TYPE only -&gt; static extension members</span>
+    <span class="token generic-method"><span class="token function">extension</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span></span><span class="token punctuation">(</span>IEnumerable<span class="token operator">&lt;</span>TSource<span class="token operator">&gt;</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Static extension PROPERTY</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">IEnumerable<span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span> Identity
+            <span class="token operator">=&gt;</span> Enumerable<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Empty</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// Static user-defined OPERATOR as an extension</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> IEnumerable<span class="token operator">&lt;</span>TSource<span class="token operator">&gt;</span> <span class="token keyword">operator</span> <span class="token operator">+</span><span class="token punctuation">(</span>
+            <span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span> left<span class="token punctuation">,</span> <span class="token class-name">IEnumerable<span class="token punctuation">&lt;</span>TSource<span class="token punctuation">&gt;</span></span> right<span class="token punctuation">)</span>
+            <span class="token operator">=&gt;</span> left<span class="token punctuation">.</span><span class="token function">Concat</span><span class="token punctuation">(</span>right<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="codepair single">
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>Calling it</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> data <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword">if</span> <span class="token punctuation">(</span>data<span class="token punctuation">.</span>IsEmpty<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* instance-style property */</span> <span class="token punctuation">}</span>
+
+<span class="token class-name"><span class="token keyword">var</span></span> combined <span class="token operator">=</span> data <span class="token operator">+</span> <span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">;</span>          <span class="token comment">// static operator +</span>
+<span class="token class-name"><span class="token keyword">var</span></span> empty <span class="token operator">=</span> IEnumerable<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span><span class="token punctuation">.</span>Identity<span class="token punctuation">;</span>  <span class="token comment">// static property</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Note</span> The receiver name (<code>source</code>) is optional when a block contains only static members. Existing <code>this</code>-parameter extension methods keep working untouched — callers don't need a recompile.</div>
+      </section>
+
+      <!-- 05 compound assignment -->
+      <section id="compound">
+        <div class="feat-num">05</div>
+        <h2 class="feat">User-defined compound assignment <span class="feat-tag">public void operator +=</span></h2>
+        <p class="what">Declare <code>+=</code>, <code>-=</code>, etc. as instance operators that mutate <em>in place</em>, instead of relying on the compiler rewriting <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">x += y</code> into <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">x = x + y</code>. Fewer temporaries, friendlier to the JIT.</p>
+        <div class="when"><b>Reach for it when</b> building value-ish accumulator types — <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">Money</code>, units, vectors, matrices — especially when they're summed in tight loops and you care about allocations.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name">BigVector</span> sum <span class="token operator">=</span> BigVector<span class="token punctuation">.</span>Zero<span class="token punctuation">;</span>
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> v <span class="token keyword">in</span> values<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// builds a new value every iteration</span>
+    sum <span class="token operator">=</span> sum<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name">BigVector</span> sum <span class="token operator">=</span> BigVector<span class="token punctuation">.</span>Zero<span class="token punctuation">;</span>
+<span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> v <span class="token keyword">in</span> values<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    sum <span class="token operator">+=</span> v<span class="token punctuation">;</span> <span class="token comment">// calls your operator += directly</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="codepair single">
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>Defining both operators</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">struct</span> <span class="token class-name">BigVector</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">float</span></span> x<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">float</span></span> y<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">float</span></span> z<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">float</span></span> X <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">private</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> x<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">float</span></span> Y <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">private</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> y<span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">float</span></span> Z <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">private</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> z<span class="token punctuation">;</span>
+
+    <span class="token comment">// Binary operator: returns a new value (for a + b)</span>
+    <span class="token keyword">public</span> <span class="token keyword">static</span> BigVector <span class="token keyword">operator</span> <span class="token operator">+</span><span class="token punctuation">(</span><span class="token class-name">BigVector</span> l<span class="token punctuation">,</span> <span class="token class-name">BigVector</span> r<span class="token punctuation">)</span>
+        <span class="token operator">=&gt;</span> <span class="token keyword">new</span><span class="token punctuation">(</span>l<span class="token punctuation">.</span>X <span class="token operator">+</span> r<span class="token punctuation">.</span>X<span class="token punctuation">,</span> l<span class="token punctuation">.</span>Y <span class="token operator">+</span> r<span class="token punctuation">.</span>Y<span class="token punctuation">,</span> l<span class="token punctuation">.</span>Z <span class="token operator">+</span> r<span class="token punctuation">.</span>Z<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// Compound operator: mutates 'this' in place (for a += b)</span>
+    <span class="token keyword">public</span> <span class="token keyword">void</span> <span class="token keyword">operator</span> <span class="token operator">+=</span><span class="token punctuation">(</span><span class="token class-name">BigVector</span> r<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        X <span class="token operator">+=</span> r<span class="token punctuation">.</span>X<span class="token punctuation">;</span>
+        Y <span class="token operator">+=</span> r<span class="token punctuation">.</span>Y<span class="token punctuation">;</span>
+        Z <span class="token operator">+=</span> r<span class="token punctuation">.</span>Z<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Gotcha</span> The compound operator is an <em>instance</em> member returning <code>void</code> that mutates the receiver — distinct from the <code>static</code> binary operator. Check the .NET 10 compiler breaking-changes list (e.g. <code>Enumerable.Reverse</code>) before upgrading.</div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- GROUP 3: PERFORMANCE                                 -->
+      <!-- ==================================================== -->
+
+      <!-- 06 spans -->
+      <section id="spans">
+        <div class="grouphead">Performance</div>
+        <div class="feat-num">06</div>
+        <h2 class="feat">Implicit span conversions <span class="feat-tag">first-class spans</span></h2>
+        <p class="what">The language now knows the relationship between <code>T[]</code>, <code>Span&lt;T&gt;</code>, and <code>ReadOnlySpan&lt;T&gt;</code> and inserts the conversions for you. Spans can be extension receivers and participate in generic inference, so slicing intent reads inline.</p>
+        <div class="when"><b>Reach for it when</b> writing allocation-free parsing or buffer code — pass a slice straight into a span-taking API without an explicit <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">AsSpan</code> or <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">new Span&lt;T&gt;(...)</code>.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> line <span class="token operator">=</span> <span class="token function">ReadLine</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token class-name">ReadOnlySpan<span class="token punctuation">&lt;</span><span class="token keyword">char</span><span class="token punctuation">&gt;</span></span> key <span class="token operator">=</span> line<span class="token punctuation">.</span><span class="token function">AsSpan</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// explicit</span>
+<span class="token function">ProcessKey</span><span class="token punctuation">(</span>key<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> buffer <span class="token operator">=</span> <span class="token function">GetBuffer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token class-name">Span<span class="token punctuation">&lt;</span><span class="token keyword">int</span><span class="token punctuation">&gt;</span></span> head <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span>buffer<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">)</span><span class="token punctuation">;</span>         <span class="token comment">// explicit ctor</span>
+<span class="token function">Accumulate</span><span class="token punctuation">(</span>head<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name"><span class="token keyword">string</span></span> line <span class="token operator">=</span> <span class="token function">ReadLine</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">ProcessKey</span><span class="token punctuation">(</span>line<span class="token punctuation">[</span><span class="token range operator">..</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// slice converts implicitly</span>
+
+<span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> buffer <span class="token operator">=</span> <span class="token function">GetBuffer</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">Accumulate</span><span class="token punctuation">(</span>buffer<span class="token punctuation">[</span><span class="token range operator">..</span><span class="token number">8</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// array slice -&gt; Span&lt;int&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Heads up</span> Wider span overload resolution can change which overload binds in existing code. It's listed as a potential breaking change — worth a quick build-and-test pass when you bump the language version.</div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- GROUP 4: GENERATORS & METAPROGRAMMING                -->
+      <!-- ==================================================== -->
+
+      <!-- 07 partial -->
+      <section id="partial">
+        <div class="grouphead">Generators &amp; metaprogramming</div>
+        <div class="feat-num">07</div>
+        <h2 class="feat">Partial constructors &amp; events <span class="feat-tag">split across files</span></h2>
+        <p class="what">Constructors and events join the <code>partial</code> family. Each needs exactly one <em>defining</em> declaration (the signature) and one <em>implementing</em> declaration (the body) — so a source generator can supply one half and your hand-written code the other.</p>
+        <div class="when"><b>Reach for it when</b> a source generator owns part of a type — DI wiring, INotifyPropertyChanged, registration — and you want to add your own constructor body or event logic alongside it. You rarely write these by hand otherwise.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Defining (e.g. generated)</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">class</span> <span class="token class-name">Widget</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// defining declaration: signature only</span>
+    <span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token function">Widget</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// field-like defining declaration</span>
+    <span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">event</span> <span class="token class-name">EventHandler</span> Changed<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>Implementing (your code)</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">class</span> <span class="token class-name">Widget</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token class-name">EventHandler<span class="token punctuation">?</span></span> _changed<span class="token punctuation">;</span>
+
+    <span class="token comment">// implementing declaration: has the body</span>
+    <span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token function">Widget</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> size<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">Initialize</span><span class="token punctuation">(</span>size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">public</span> <span class="token keyword">partial</span> <span class="token keyword">event</span> <span class="token return-type class-name">EventHandler</span> Changed
+    <span class="token punctuation">{</span>
+        <span class="token keyword">add</span> <span class="token operator">=&gt;</span> _changed <span class="token operator">+=</span> <span class="token keyword">value</span><span class="token punctuation">;</span>
+        <span class="token keyword">remove</span> <span class="token operator">=&gt;</span> _changed <span class="token operator">-=</span> <span class="token keyword">value</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Rules</span> Only the <em>implementing</em> constructor may carry a <code>this()</code> / <code>base()</code> initializer. Only one partial declaration may use primary-constructor syntax. The implementing event must supply <code>add</code> and <code>remove</code>.</div>
+      </section>
+
+      <!-- 08 nameof -->
+      <section id="nameof">
+        <div class="feat-num">08</div>
+        <h2 class="feat"><code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.8em;font-weight:500">nameof</code> on unbound generics <span class="feat-tag">nameof(List&lt;&gt;)</span></h2>
+        <p class="what">The argument to <code>nameof</code> can be an open/unbound generic type. <code>nameof(List&lt;&gt;)</code> evaluates to <code>"List"</code> — no need to invent a throwaway type argument just to read the name.</p>
+        <div class="when"><b>Reach for it when</b> writing analyzers, source generators, or structured logging that report a generic type by name without committing to a specific instantiation.</div>
+        <div class="codepair">
+          <div class="codecol">
+            <p class="codelabel before"><span class="dot"></span>Before</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token comment">// had to pick an arbitrary type arg</span>
+<span class="token class-name"><span class="token keyword">var</span></span> name <span class="token operator">=</span> <span class="token keyword">nameof</span><span class="token punctuation">(</span>List<span class="token operator">&lt;</span><span class="token keyword">int</span><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// "List"</span></code></pre>
+            </div>
+          </div>
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>C# 14</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token class-name"><span class="token keyword">var</span></span> name <span class="token operator">=</span> <span class="token keyword">nameof</span><span class="token punctuation">(</span>List<span class="token operator">&lt;</span><span class="token operator">&gt;</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// "List"</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- GROUP 5: SCRIPTING & TOOLING                         -->
+      <!-- ==================================================== -->
+
+      <!-- 09 file-based apps -->
+      <section id="file-apps">
+        <div class="grouphead">Scripting &amp; tooling</div>
+        <div class="feat-num">09</div>
+        <h2 class="feat">File-based app directives <span class="feat-tag">dotnet run app.cs</span></h2>
+        <p class="what">New <code>#:</code> preprocessor directives let a single <code>.cs</code> file declare its SDK, NuGet packages, and MSBuild properties inline — no <code>.csproj</code> required. Run it directly with <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">dotnet run app.cs</code>.</p>
+        <div class="when"><b>Reach for it when</b> prototyping, writing a quick spike, a one-off automation script, or a teaching sample — anything where spinning up a full project is overkill. Graduate to a real project with <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">dotnet project convert</code>.</div>
+        <div class="codepair single">
+          <div class="codecol">
+            <p class="codelabel after"><span class="dot"></span>app.cs — a complete program</p>
+            <div class="codebox"><button class="copybtn">copy</button>
+<pre class="language-csharp" tabindex="0"><code class="language-csharp"><span class="token preprocessor property">#:sdk Microsoft.NET.Sdk.Web</span>
+<span class="token preprocessor property">#:package Humanizer@2.14.1</span>
+<span class="token preprocessor property">#:property LangVersion=preview</span>
+
+<span class="token keyword">using</span> <span class="token namespace">Humanizer</span><span class="token punctuation">;</span>
+
+<span class="token class-name"><span class="token keyword">var</span></span> app <span class="token operator">=</span> WebApplication<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>args<span class="token punctuation">)</span><span class="token punctuation">;</span>
+app<span class="token punctuation">.</span><span class="token function">MapGet</span><span class="token punctuation">(</span><span class="token string">"/"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=&gt;</span> DateTime<span class="token punctuation">.</span>UtcNow<span class="token punctuation">.</span><span class="token function">Humanize</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+app<span class="token punctuation">.</span><span class="token function">Run</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="note"><span class="lbl">Directives</span> <code>#:sdk</code> selects the project SDK · <code>#:package name@version</code> adds a NuGet reference · <code>#:property Name=Value</code> sets an MSBuild property. They must sit at the top of the file.</div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ============ FOOTER ============ -->
+      <footer>
+        <h3>Sources &amp; further reading</h3>
+        <ul>
+          <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14" target="_blank" rel="noopener">What's new in C# 14</a> — Microsoft Learn (the canonical list)</li>
+          <li><a href="https://devblogs.microsoft.com/dotnet/introducing-csharp-14/" target="_blank" rel="noopener">Introducing C# 14</a> — .NET Blog, Bill Wagner (worked examples)</li>
+          <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/extension" target="_blank" rel="noopener">The <code>extension</code> keyword</a> &amp; the <a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-14.0/extensions" target="_blank" rel="noopener">extensions proposal</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/field" target="_blank" rel="noopener">The <code>field</code> keyword reference</a></li>
+        </ul>
+        <div class="breaking">
+          <b>Before you bump <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">&lt;LangVersion&gt;</code> in a live codebase:</b> C# 14 / .NET 10 ships a few overload-resolution changes (wider span conversions, user-defined compound assignment, an <code style="font-family:&#39;JetBrains Mono&#39;,monospace;font-size:.85em">Enumerable.Reverse</code> tweak). Read the <a href="https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/breaking-changes/compiler%20breaking%20changes%20-%20dotnet%2010" target="_blank" rel="noopener">compiler breaking changes for .NET 10</a> and run your test suite after upgrading.
+        </div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<!-- Prism for syntax highlighting (graceful fallback to plain mono if blocked) -->
+<script src="./C# 14 Field Manual_files/prism.min.js.letöltés"></script>
+<script src="./C# 14 Field Manual_files/prism-clike.min.js.letöltés"></script>
+<script src="./C# 14 Field Manual_files/prism-csharp.min.js.letöltés"></script>
+<script src="./C# 14 Field Manual_files/prism-markup.min.js.letöltés"></script>
+<script>
+(function(){
+  // ---- Mobile drawer: clone sidebar nav ----
+  var sidebarNav = document.getElementById('nav');
+  var drawer = document.getElementById('drawer');
+  if (sidebarNav && drawer) drawer.innerHTML = sidebarNav.innerHTML;
+  var toggle = document.getElementById('menutoggle');
+  if (toggle && drawer){
+    toggle.addEventListener('click', function(){
+      var open = drawer.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true':'false');
+    });
+    drawer.addEventListener('click', function(e){
+      if (e.target.closest('a')){ drawer.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  // ---- Copy buttons ----
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.parentElement.querySelector('code');
+      var text = code ? code.innerText : '';
+      navigator.clipboard.writeText(text).then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'copied';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1400);
+      }).catch(function(){});
+    });
+  });
+
+  // ---- Scroll-spy ----
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var current = null;
+  function setActive(id){
+    if (id === current) return;
+    current = id;
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (map[id]) map[id].classList.add('active');
+  }
+  if ('IntersectionObserver' in window){
+    var visible = {};
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+      });
+      var best = null, bestRatio = 0;
+      sections.forEach(function(s){
+        var r = visible[s.id] || 0;
+        if (r > bestRatio){ bestRatio = r; best = s.id; }
+      });
+      if (best) setActive(best);
+    }, { rootMargin: '-10% 0px -70% 0px', threshold:[0,.25,.5,1] });
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+})();
+</script>
+
+
+</body></html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your First ASP.NET Core App — Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Your First ASP.NET Core App — Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-2:#ece6d8; --panel:#fbf9f3;
+    --ink:#1b1a15; --ink-soft:#56513f; --ink-faint:#8c866f;
+    --line:#d9d2bf; --line-soft:#e6e0d0;
+    --teal:#0d7a6c; --teal-deep:#0a5b50; --teal-soft:#dcebe6;
+    --amber:#a8541a; --amber-soft:#f2e4d2;
+    --code-bg:#201e18; --code-fg:#e9e3d3;
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:34px 34px;background-position:-1px -1px}
+  .wrap{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+
+  nav{position:sticky;top:0;align-self:flex-start;width:266px;flex:none;height:100vh;padding:30px 20px 28px 30px;border-right:1px solid var(--line);background:rgba(244,241,232,.78);backdrop-filter:blur(4px);overflow-y:auto}
+  .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+  .brand .k{color:var(--teal)}
+  .stack-tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+  .search{margin:20px 0 6px}
+  .search input{width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px 8px 28px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c866f' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:8px center;background-size:14px}
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .search-meta{font-size:11px;color:var(--ink-faint);margin-top:6px;min-height:14px}
+  .search-meta a{color:var(--teal);cursor:pointer;text-decoration:underline}
+  .nav-links{list-style:none;margin-top:14px}
+  .nav-links li{margin:1px 0}
+  .nav-links a{display:block;text-decoration:none;color:var(--ink-soft);font-size:13.5px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+  .nav-links a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-right:8px}
+  .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links a.active{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600}
+  .nav-links a.active .n{color:var(--teal)}
+  .nav-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+  main{flex:1;min-width:0;padding:54px 56px 120px}
+  section{margin-bottom:60px;scroll-margin-top:24px}
+  section.hidden,[data-text].hidden{display:none}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(31px,4.2vw,48px);line-height:1.05;letter-spacing:-.018em;margin:14px 0 0}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin-top:18px;line-height:1.55}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(23px,3vw,31px);line-height:1.1;letter-spacing:-.012em;margin-bottom:6px}
+  h2 .h2n{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-right:12px;vertical-align:.18em}
+  .sec-sub{color:var(--ink-soft);max-width:66ch;margin-bottom:22px;font-size:15.5px}
+  .subhead{font-family:var(--display);font-size:17px;margin:26px 0 10px;font-weight:600}
+  code.inl,.lede code,.sec-sub code,.point code,.col li code,.qa .a-inner code,.term dd code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  .points{display:grid;gap:12px;margin-top:6px}
+  .point{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start}
+  .point .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+  .point.amberdot .dot{background:var(--amber)}
+  .point h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .point p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+
+  .define{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;padding:16px 20px;margin:8px 0 20px}
+  .define.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+  .define .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600}
+  .define.amber .label{color:var(--amber)}
+  .define p{font-family:var(--display);font-size:18px;line-height:1.45;color:var(--ink);margin-top:6px}
+  .define .key{background:#fff6c9;padding:0 4px;border-radius:3px}
+
+  /* flow row */
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px}
+  .flow .node{flex:1 1 0;min-width:96px;text-align:center;padding:10px 8px;border-radius:9px;background:var(--paper)}
+  .flow .node.core{background:var(--teal);color:#fff}
+  .flow .node .nh{font-size:12.5px;font-weight:700;display:block}
+  .flow .node .ns{font-size:10.5px;color:var(--ink-faint);display:block;margin-top:2px}
+  .flow .node.core .ns{color:#cdeee6}
+  .flow .sep{display:flex;align-items:center;color:var(--ink-faint);font-size:16px;padding:0 4px}
+  .flow-note{font-size:12.5px;color:var(--ink-faint);margin-top:10px;font-style:italic}
+
+  /* interactive middleware pipeline (signature) */
+  .pipeline{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;margin:8px 0 4px}
+  .pl-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .send-btn{font-family:var(--mono);font-size:12.5px;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;transition:background .15s}
+  .send-btn:hover{background:var(--teal-deep)}
+  .send-btn:disabled{background:var(--ink-faint);cursor:default}
+  .send-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+  .pl-status{font-size:13.5px;color:var(--ink-soft);font-weight:500}
+  .stations{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .station{flex:1 1 0;min-width:120px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:14px 12px;text-align:center;transition:background .18s,border-color .18s,box-shadow .18s}
+  .station .st-name{font-size:14px;font-weight:600}
+  .station .st-role{font-family:var(--mono);font-size:10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .station.terminating{border-style:dashed}
+  .station.in{background:var(--teal-soft);border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .station.out{background:var(--amber-soft);border-color:var(--amber);box-shadow:0 0 0 2px var(--amber-soft)}
+  .conn{display:flex;align-items:center;color:var(--ink-faint);padding:0 6px;font-size:15px}
+  .pl-note{margin-top:14px;font-size:13.5px;color:var(--ink-soft);min-height:20px;line-height:1.5;border-left:3px solid var(--line);padding-left:12px}
+  .pl-note.in{border-left-color:var(--teal)}
+  .pl-note.out{border-left-color:var(--amber)}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .col .head{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .col.a .head{background:var(--teal-soft)}
+  .col.b .head{background:var(--amber-soft)}
+  .col .head .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .col.a .kicker{color:var(--teal-deep)}
+  .col.b .kicker{color:var(--amber)}
+  .col .head h3{font-family:var(--display);font-size:19px;font-weight:600;margin-top:3px}
+  .col ul{list-style:none;padding:14px 18px}
+  .col li{font-size:14px;color:var(--ink-soft);padding:7px 0 7px 20px;position:relative;line-height:1.5;border-bottom:1px dashed var(--line-soft)}
+  .col li:last-child{border-bottom:0}
+  .col li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px}
+  .col.a li::before{background:var(--teal)}
+  .col.b li::before{background:var(--amber)}
+  .col li b{color:var(--ink);font-weight:600}
+
+  /* code */
+  figure.code{margin:18px 0 4px;border-radius:10px;overflow:hidden;border:1px solid #000}
+  figure.code figcaption{background:#15130e;color:#bdb6a2;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  figure.code figcaption .tagm{color:var(--teal);font-size:10px;border:1px solid #3a362b;border-radius:4px;padding:2px 6px}
+  pre.cs{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13.6px;line-height:1.62;padding:16px 18px;overflow-x:auto;margin:0}
+  pre.cs .c-com{color:#7e8a6e;font-style:italic}
+  pre.cs .c-str{color:#d9a05b}
+  pre.cs .c-kw{color:#5fb3a3}
+  pre.cs .c-typ{color:#e0c87a}
+  .code-note{font-size:12.5px;color:var(--ink-faint);margin-top:8px;font-style:italic}
+
+  /* glossary */
+  .terms{display:grid;gap:10px;margin-top:6px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .term .t-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .term dt{font-family:var(--display);font-size:16px;font-weight:600}
+  .term .jump{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .term .jump:hover{background:var(--teal-soft)}
+  .term dd{font-size:13.8px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+
+  /* flashcards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;text-align:left;font-family:inherit;cursor:pointer;color:inherit;width:100%;transition:border-color .15s}
+  .qa:hover{border-color:var(--teal)}
+  .qa:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .qa .q{padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+  .qa .q .mark{flex:none;font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:600;margin-top:1px}
+  .qa .q .qt{font-size:14.5px;font-weight:600;line-height:1.4}
+  .qa .hint{margin-left:auto;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .28s ease;border-top:0 solid var(--line-soft)}
+  .qa[aria-expanded="true"] .a{max-height:360px;border-top-width:1px}
+  .qa .a-inner{padding:13px 16px 15px 39px;font-size:13.8px;color:var(--ink-soft);line-height:1.55}
+
+  .noresult{display:none;color:var(--ink-soft);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  .noresult.show{display:block}
+  footer.page{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.page b{color:var(--ink-soft)}
+
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .wrap{flex-direction:column}
+    nav{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+    .nav-links{display:none;margin-top:12px}
+    .nav-links.open{display:block}
+    .menu-btn{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+    main{padding:30px 22px 90px}
+    .compare,.cards{grid-template-columns:1fr}
+    .stations,.flow{flex-direction:column}
+    .conn,.flow .sep{transform:rotate(90deg);padding:4px 0}
+    pre.cs{white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Your First<br><span class="k">ASP.NET Core App</span></div>
+    <span class="stack-tag">FIELD MANUAL · STUDY SUMMARY</span>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this manual…" aria-label="Search this manual" autocomplete="off">
+      <div class="search-meta" id="qmeta"></div>
+    </div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#hello" class="active"><span class="n">01</span>Hello ASP.NET Core</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#toplevel"><span class="n">02</span>Top-level statements</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#minimal"><span class="n">03</span>Minimal APIs</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#razor"><span class="n">04</span>Razor Pages</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#works"><span class="n">05</span>How it all works</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#middleware"><span class="n">06</span>Middleware</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#routing"><span class="n">07</span>Routing</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#glossary"><span class="n">08</span>Glossary</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#recall"><span class="n">09</span>Self-check</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Sections</button>
+    <div class="nav-foot">Source: Dometrain — <i>Your First ASP.NET Core App</i>. Summarised in my own words for study.</div>
+  </nav>
+
+  <main>
+    <!-- 01 -->
+    <section id="hello">
+      <div class="eyebrow">Field manual · ASP.NET Core</div>
+      <h1>Four lines to a running web app.</h1>
+      <p class="lede">Modern ASP.NET Core starts tiny. Install the <b>.NET SDK</b>, run <code>dotnet new web</code>, and you get a <code>program.cs</code> with just four lines that stands up a working web server — hosted by <b>Kestrel</b>, which ships with .NET and runs anywhere.</p>
+
+      <figure class="code" data-text="hello world program.cs four lines webapplication builder mapget run dotnet new web">
+        <figcaption><span>program.cs — the whole app</span><span class="tagm">C# · dotnet new web</span></figcaption>
+        <pre class="cs" data-code="var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+app.MapGet(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
+
+app.Run();"><span class="c-kw">var</span> builder = <span class="c-typ">WebApplication</span>.<span class="c-typ">CreateBuilder</span>(args);
+<span class="c-kw">var</span> app = builder.<span class="c-typ">Build</span>();
+
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/"</span>, () =&gt; <span class="c-str">"Hello World!"</span>);
+
+app.<span class="c-typ">Run</span>();</pre>
+      </figure>
+
+      <div class="points">
+        <div class="point" data-text="dotnet cli new web run build application listening localhost port">
+          <span class="dot"></span><div><h4>Run it with the .NET CLI</h4><p><code>dotnet run</code> builds and starts the app; it logs the address it's listening on (e.g. <code>localhost:5003</code>). Ctrl+C stops it; open a new terminal for other commands.</p></div>
+        </div>
+        <div class="point amberdot" data-text="only root path mapped slash hello world other paths not mapped 404 index html">
+          <span class="dot"></span><div><h4>Only what you map responds</h4><p>This app maps only <code>/</code>, so just the home page returns text. Unmapped paths like <code>/dometrain</code> or <code>/index.html</code> return nothing — you add more mappings yourself.</p></div>
+        </div>
+        <div class="point" data-text="kestrel web server cross platform no iis docker linux mac built in dotnet">
+          <span class="dot"></span><div><h4>Kestrel, not IIS</h4><p>.NET ships its own cross-platform server, <b>Kestrel</b> — no IIS, no admin rights, no IIS Express. <code>dotnet run</code> uses it by default, and it runs the same in a Linux container or on a Mac.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="toplevel">
+      <h2><span class="h2n">02</span>Top-level statements</h2>
+      <p class="sec-sub">That four-line file looks strange — no class, no namespace, no <code>using</code>s. That's <b>top-level statements</b>, the default since .NET 6.</p>
+
+      <div class="points">
+        <div class="point" data-text="top level statements default net 6 compiler wraps main no ceremony program.cs only">
+          <span class="dot"></span><div><h4>The compiler writes the ceremony</h4><p>Your statements are treated as the body of <code>Main</code>; the compiler generates the class and entry point. Only <code>program.cs</code> uses this — not the rest of your code.</p></div>
+        </div>
+        <div class="point" data-text="use program main flag traditional namespace public class static void main entry point c c++ java">
+          <span class="dot"></span><div><h4>Prefer the classic style?</h4><p><code>dotnet new web --use-program-main</code> gives the traditional <code>namespace</code> + <code>public class</code> + <code>static void Main</code> — the familiar entry point from C, C++, Java.</p></div>
+        </div>
+        <div class="point amberdot" data-text="why microsoft switched code golf lines of code node go python streamlined fewer files">
+          <span class="dot"></span><div><h4>Why the switch?</h4><p>"Code golf" — C# compared poorly to Node, Go, and Python on lines and files needed to stand up a web app, so the team streamlined it. Behaviour is identical either way.</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="program main traditional namespace public class static void main equivalent">
+        <figcaption><span>The same app with --use-program-main</span><span class="tagm">C# · traditional entry point</span></figcaption>
+        <pre class="cs" data-code="namespace Hello2;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+        var app = builder.Build();
+        app.MapGet(&quot;/&quot;, () =&gt; &quot;Hello World!&quot;);
+        app.Run();
+    }
+}"><span class="c-kw">namespace</span> <span class="c-typ">Hello2</span>;
+
+<span class="c-kw">public</span> <span class="c-kw">class</span> <span class="c-typ">Program</span>
+{
+    <span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">void</span> <span class="c-typ">Main</span>(<span class="c-kw">string</span>[] args)
+    {
+        <span class="c-kw">var</span> builder = <span class="c-typ">WebApplication</span>.<span class="c-typ">CreateBuilder</span>(args);
+        <span class="c-kw">var</span> app = builder.<span class="c-typ">Build</span>();
+        app.<span class="c-typ">MapGet</span>(<span class="c-str">"/"</span>, () =&gt; <span class="c-str">"Hello World!"</span>);
+        app.<span class="c-typ">Run</span>();
+    }
+}</pre>
+      </figure>
+    </section>
+
+    <!-- 03 -->
+    <section id="minimal">
+      <h2><span class="h2n">03</span>Your first Minimal API</h2>
+      <p class="sec-sub">The newest, leanest stack. <code>dotnet new webapi</code> scaffolds a project that returns JSON — perfect for SPAs and other apps to call.</p>
+
+      <div class="points">
+        <div class="point" data-text="dotnet cli restore build run nuget dependencies bin obj folder binaries">
+          <span class="dot"></span><div><h4>The CLI commands</h4><p><code>dotnet restore</code> pulls NuGet dependencies (rarely needed by hand now), <code>dotnet build</code> compiles into a <code>bin</code> folder, and <code>dotnet run</code> starts it.</p></div>
+        </div>
+        <div class="point" data-text="production run dll exe dotnet yourapp.dll docker compose bin folder release">
+          <span class="dot"></span><div><h4>Running in production</h4><p>From the <code>bin</code> folder you can run the <code>.exe</code> directly, or <code>dotnet YourApp.dll</code> — the form you'll see in Docker Compose files and on production servers.</p></div>
+        </div>
+        <div class="point" data-text="swagger swaggergen openapi documentation services endpoint explorer try it out ui development">
+          <span class="dot"></span><div><h4>Swagger / OpenAPI</h4><p>The template adds services that generate OpenAPI docs. In development you get the Swagger UI to explore and "try out" endpoints in the browser.</p></div>
+        </div>
+        <div class="point amberdot" data-text="http file launchsettings.json ports https http dev certificate query string count parameter">
+          <span class="dot"></span><div><h4>Ports, certs &amp; the .http file</h4><p>It runs on HTTP + HTTPS ports (set in <code>launchSettings.json</code>); accept the dev certificate on first run. The <code>.http</code> file lets you fire requests right from the editor.</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="minimal api mapget weatherforecast lambda query string count runs per request record">
+        <figcaption><span>A minimal API endpoint with a query parameter</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="// The lambda runs on EACH GET /weatherforecast request — not at startup.
+// Add ?count=2 to the URL to get two items instead of the default five.
+app.MapGet(&quot;/weatherforecast&quot;, (int count = 5) =&gt;
+    Enumerable.Range(1, count).Select(_ =&gt; new WeatherForecast(
+        DateOnly.FromDateTime(DateTime.Now),
+        Random.Shared.Next(-20, 55),
+        &quot;Mild&quot;)));
+
+record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary);"><span class="c-com">// The lambda runs on EACH GET /weatherforecast request — not at startup.</span>
+<span class="c-com">// Add ?count=2 to the URL to get two items instead of the default five.</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/weatherforecast"</span>, (<span class="c-kw">int</span> count = 5) =&gt;
+    <span class="c-typ">Enumerable</span>.<span class="c-typ">Range</span>(1, count).<span class="c-typ">Select</span>(_ =&gt; <span class="c-kw">new</span> <span class="c-typ">WeatherForecast</span>(
+        <span class="c-typ">DateOnly</span>.<span class="c-typ">FromDateTime</span>(<span class="c-typ">DateTime</span>.<span class="c-typ">Now</span>),
+        <span class="c-typ">Random</span>.<span class="c-typ">Shared</span>.<span class="c-typ">Next</span>(-20, 55),
+        <span class="c-str">"Mild"</span>)));
+
+<span class="c-kw">record</span> <span class="c-typ">WeatherForecast</span>(<span class="c-typ">DateOnly</span> <span class="c-typ">Date</span>, <span class="c-kw">int</span> <span class="c-typ">TemperatureC</span>, <span class="c-kw">string</span>? <span class="c-typ">Summary</span>);</pre>
+      </figure>
+      <p class="code-note">Illustrative — distilled from the template shown in the course.</p>
+    </section>
+
+    <!-- 04 -->
+    <section id="razor">
+      <h2><span class="h2n">04</span>Your first Razor Page</h2>
+      <p class="sec-sub">Minimal APIs return JSON; to render <b>HTML on the server</b>, use Razor Pages — the most-supported page technology today.</p>
+
+      <div class="points">
+        <div class="point" data-text="razor pages folder cshtml services map razor pages program.cs root">
+          <span class="dot"></span><div><h4>A Pages folder of .cshtml files</h4><p>Two lines wire it up in <code>program.cs</code>: add Razor Pages services, then map Razor Pages in the pipeline. Files in <code>Pages</code> map to routes (<code>/</code>, <code>/privacy</code>, …).</p></div>
+        </div>
+        <div class="point amberdot" data-text="static files wwwroot middleware not automatic iis css javascript images lean security">
+          <span class="dot"></span><div><h4>Static files aren't automatic</h4><p>Unlike old IIS, ASP.NET Core won't serve CSS/JS/images unless you add the static-files middleware. They're served from <code>wwwroot</code>. Lean by default = fewer security holes.</p></div>
+        </div>
+        <div class="point" data-text="dynamic server side rendering request query name greeting datetime now hour nullable">
+          <span class="dot"></span><div><h4>Pages are dynamic</h4><p>Read query values with <code>Request.Query["name"]</code>, vary output by <code>DateTime.Now</code>, and the server renders HTML per request. (Mind nullability — add <code>?</code> where a value may be null.)</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="razor cshtml greeting request query name datetime now hour server side rendering">
+        <figcaption><span>A tiny dynamic Razor page</span><span class="tagm">Razor (.cshtml) · illustrative</span></figcaption>
+        <pre class="cs" data-code="@{
+    string greeting = DateTime.Now.Hour &lt; 12 ? &quot;Good morning&quot; : &quot;Good evening&quot;;
+    string name = Request.Query[&quot;name&quot;]!;
+    if (string.IsNullOrEmpty(name)) name = &quot;world&quot;;
+}
+&lt;h1&gt;@greeting, @name!&lt;/h1&gt;">@{
+    <span class="c-kw">string</span> greeting = <span class="c-typ">DateTime</span>.<span class="c-typ">Now</span>.<span class="c-typ">Hour</span> &lt; 12 ? <span class="c-str">"Good morning"</span> : <span class="c-str">"Good evening"</span>;
+    <span class="c-kw">string</span> name = <span class="c-typ">Request</span>.<span class="c-typ">Query</span>[<span class="c-str">"name"</span>]!;
+    <span class="c-kw">if</span> (<span class="c-kw">string</span>.<span class="c-typ">IsNullOrEmpty</span>(name)) name = <span class="c-str">"world"</span>;
+}
+&lt;h1&gt;@greeting, @name!&lt;/h1&gt;</pre>
+      </figure>
+    </section>
+
+    <!-- 05 -->
+    <section id="works">
+      <h2><span class="h2n">05</span>How ASP.NET Core works</h2>
+      <p class="sec-sub">A request from the browser flows through the framework to one of your UI layers, does its work, and returns back along the same path.</p>
+
+      <div class="flow" data-text="request flow browser kestrel pipeline ui layer business logic infrastructure database response">
+        <div class="node"><span class="nh">Browser</span><span class="ns">GET / POST</span></div>
+        <div class="sep">→</div>
+        <div class="node"><span class="nh">Kestrel</span><span class="ns">web server</span></div>
+        <div class="sep">→</div>
+        <div class="node core"><span class="nh">Pipeline</span><span class="ns">middleware</span></div>
+        <div class="sep">→</div>
+        <div class="node"><span class="nh">UI layer</span><span class="ns">Razor / MVC / API</span></div>
+        <div class="sep">→</div>
+        <div class="node"><span class="nh">Business</span><span class="ns">your logic</span></div>
+        <div class="sep">→</div>
+        <div class="node"><span class="nh">Infrastructure</span><span class="ns">DB · cloud · APIs</span></div>
+      </div>
+      <p class="flow-note">The response then travels back left along the same chain to the browser.</p>
+
+      <div class="points" style="margin-top:18px">
+        <div class="point" data-text="infrastructure code outside application database ef core dapper file system azure blob amazon s3 sendgrid github api">
+          <span class="dot"></span><div><h4>Infrastructure = anything outside the app</h4><p>The database (EF Core, Dapper), the file system, cloud storage (Azure Blob, Amazon S3), or other APIs (SendGrid email, GitHub). The UI layer calls into it, then renders or returns the result.</p></div>
+        </div>
+        <div class="point" data-text="kestrel console application app.run runs inside host port verb route request pipeline">
+          <span class="dot"></span><div><h4>Your app is a console app inside Kestrel</h4><p><code>app.Run()</code> hosts your application in Kestrel. Requests arrive on a host/port with a verb and route, then enter your request pipeline.</p></div>
+        </div>
+        <div class="point amberdot" data-text="program.cs configure ui layers combine razor pages minimal apis same application">
+          <span class="dot"></span><div><h4>You pick the layers in program.cs</h4><p>That's where you choose which UI technology runs — and you can combine them (Razor Pages and minimal APIs in one app).</p></div>
+        </div>
+      </div>
+
+      <div class="compare" style="margin-top:20px">
+        <div class="col a" data-text="asp net core mvc package razor pages views apis routing model binding validation filters ecosystem">
+          <div class="head"><div class="kicker">One ecosystem</div><h3>ASP.NET Core MVC</h3></div>
+          <ul>
+            <li>One package covering <b>MVC views, MVC APIs, and Razor Pages</b>.</li>
+            <li>Brings routing, <b>model binding</b>, model validation, and filters.</li>
+            <li>Shared assumptions about how requests are handled.</li>
+          </ul>
+        </div>
+        <div class="col b" data-text="minimal apis separate lean stack no mvc fresh from zero spa react angular blazor">
+          <div class="head"><div class="kicker">A fresh, lean stack</div><h3>Minimal APIs</h3></div>
+          <ul>
+            <li>Built <b>from zero</b>, setting the MVC stack aside.</li>
+            <li>A minimal-API app <b>doesn't use MVC at all</b>.</li>
+            <li>Ideal for SPAs (React, Angular, Blazor) and native clients.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="middleware">
+      <h2><span class="h2n">06</span>Middleware</h2>
+      <p class="sec-sub">The request pipeline is a stack of middleware using the <b>chain-of-responsibility</b> pattern. Send a request below to watch it flow in and the response flow back out.</p>
+
+      <div class="pipeline" data-text="middleware pipeline chain of responsibility await next terminating request response cross cutting exception authorization static files">
+        <div class="pl-controls">
+          <button id="sendReq" class="send-btn">Send a request →</button>
+          <span class="pl-status" id="plStatus">Idle — press the button to trace a request through the pipeline.</span>
+        </div>
+        <div class="stations" id="stations">
+          <div class="station" data-in="Opens a try/catch around everything downstream, then calls next()." data-out="On the way back it can log any exception that was thrown.">
+            <div class="st-name">Exception handling</div><div class="st-role">middleware</div>
+          </div>
+          <div class="conn">→</div>
+          <div class="station" data-in="Checks the caller has access, then awaits next()." data-out="Could audit who accessed what as the response passes back.">
+            <div class="st-name">Authorization</div><div class="st-role">middleware</div>
+          </div>
+          <div class="conn">→</div>
+          <div class="station terminating" data-in="Finds a matching file in wwwroot and starts streaming it." data-out="It does NOT call next() — it terminates, and the response streams back out.">
+            <div class="st-name">Static files</div><div class="st-role">terminating</div>
+          </div>
+        </div>
+        <div class="pl-note" id="plNote">Each box gets a turn on the way in, then again (in reverse) on the way out.</div>
+      </div>
+
+      <div class="points" style="margin-top:18px">
+        <div class="point" data-text="middleware await next async terminating does not call next response returns reverse order">
+          <span class="dot"></span><div><h4>Each one calls the next</h4><p>A middleware does some work, then <code>await</code>s <code>next()</code>. The last one — <b>terminating middleware</b> — doesn't call next; responses then unwind back through every middleware in reverse.</p></div>
+        </div>
+        <div class="point" data-text="middleware cross cutting concerns global low level request http context headers own middleware">
+          <span class="dot"></span><div><h4>Best for cross-cutting concerns</h4><p>Middleware shines at low-level, near-global work — the request, HTTP context, headers. You can write your own to encapsulate those concerns.</p></div>
+        </div>
+        <div class="point amberdot" data-text="filters higher level mvc controllers actions razor pages minimal api hooks">
+          <span class="dot"></span><div><h4>Need a higher level? Use filters</h4><p>For MVC-level concerns (controllers, actions, pages), <b>filters</b> hook into the MVC pipeline — similar idea, better-suited abstraction. Minimal APIs have their own hooks too.</p></div>
+        </div>
+        <div class="point" data-text="built in middleware authentication authorization cors cookies caching compression health checks routing redirection logging">
+          <span class="dot"></span><div><h4>Lots ships in the box</h4><p>Authentication, authorization, CORS, exception pages, health checks, output/response caching, compression, endpoint routing, and more. <b>Order matters</b> — see the docs.</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="middleware pipeline configuration order useexceptionhandler usehttpsredirection usestaticfiles userouting useauthorization maprazorpages">
+        <figcaption><span>Pipeline order in program.cs</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="var app = builder.Build();
+
+app.UseExceptionHandler(&quot;/error&quot;);  // outermost: wraps everything below
+app.UseHttpsRedirection();
+app.UseStaticFiles();               // may terminate: serves from wwwroot
+app.UseRouting();
+app.UseAuthorization();
+app.MapRazorPages();                // endpoints
+
+app.Run();"><span class="c-kw">var</span> app = builder.<span class="c-typ">Build</span>();
+
+app.<span class="c-typ">UseExceptionHandler</span>(<span class="c-str">"/error"</span>);  <span class="c-com">// outermost: wraps everything below</span>
+app.<span class="c-typ">UseHttpsRedirection</span>();
+app.<span class="c-typ">UseStaticFiles</span>();               <span class="c-com">// may terminate: serves from wwwroot</span>
+app.<span class="c-typ">UseRouting</span>();
+app.<span class="c-typ">UseAuthorization</span>();
+app.<span class="c-typ">MapRazorPages</span>();                <span class="c-com">// endpoints</span>
+
+app.<span class="c-typ">Run</span>();</pre>
+      </figure>
+    </section>
+
+    <!-- 07 -->
+    <section id="routing">
+      <h2><span class="h2n">07</span>Routing</h2>
+      <p class="sec-sub">Routing matches an incoming request to an <b>endpoint</b> that runs your code — a controller, a Razor page, a minimal API, or routable middleware.</p>
+
+      <div class="points">
+        <div class="point" data-text="route template string variable curly braces customers id model binding bind data type">
+          <span class="dot"></span><div><h4>Every route is a template</h4><p>From <code>/</code> to <code>/customers/{id}</code>. The value after <code>/customers/</code> is captured, and <b>model binding</b> converts that string into the endpoint parameter's type.</p></div>
+        </div>
+        <div class="point amberdot" data-text="route table controller action id optional default index attribute routing minimal api keep route with endpoint">
+          <span class="dot"></span><div><h4>Route table → routing on the endpoint</h4><p>Early apps used a central <code>{controller}/{action}/{id?}</code> table. Today you keep the route <i>with</i> the endpoint — attribute routing or the minimal-API route string — so it's easy to see.</p></div>
+        </div>
+        <div class="point" data-text="route constraint int only match integer falls through 404 not found catch all customers steve">
+          <span class="dot"></span><div><h4>Constraints narrow the match</h4><p><code>{id:int}</code> matches <code>/customers/123</code> but not <code>/customers/Steve</code>. A non-match falls through — usually a 404, unless a catch-all is configured.</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="route constraint mapget customers id int falls through 404 interpolation">
+        <figcaption><span>A route constraint in a minimal API</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="// Matches /customers/123 — not /customers/Steve (that falls through to a 404).
+app.MapGet(&quot;/customers/{id:int}&quot;, (int id) =&gt; $&quot;Customer {id}&quot;);"><span class="c-com">// Matches /customers/123 — not /customers/Steve (that falls through to a 404).</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers/{id:int}"</span>, (<span class="c-kw">int</span> id) =&gt; $<span class="c-str">"Customer {id}"</span>);</pre>
+      </figure>
+    </section>
+
+    <!-- 08 -->
+    <section id="glossary">
+      <h2><span class="h2n">08</span>Glossary</h2>
+      <p class="sec-sub">The terms from this section, in one place. Use the sidebar search to jump to one.</p>
+      <dl class="terms">
+        <div class="term" data-text="dotnet cli new web webapi run build restore command line">
+          <div class="t-row"><dt>.NET CLI</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#hello">01 →</a></div>
+          <dd>The <code>dotnet</code> command line: <code>new</code> to scaffold, <code>build</code> to compile, <code>run</code> to start, <code>restore</code> for dependencies.</dd>
+        </div>
+        <div class="term" data-text="webapplication builder createbuilder build configure services pipeline">
+          <div class="t-row"><dt>WebApplication builder</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#hello">01 →</a></div>
+          <dd>The object you create, register services on, and call <code>Build()</code> on to produce the running app.</dd>
+        </div>
+        <div class="term" data-text="top level statements net 6 compiler main no class namespace program.cs">
+          <div class="t-row"><dt>Top-level statements</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#toplevel">02 →</a></div>
+          <dd>Writing program.cs without a class or <code>Main</code>; the compiler wraps it for you. Default since .NET 6.</dd>
+        </div>
+        <div class="term" data-text="kestrel web server cross platform built in iis docker">
+          <div class="t-row"><dt>Kestrel</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#hello">01 →</a></div>
+          <dd>The cross-platform web server that ships with .NET and hosts your app by default.</dd>
+        </div>
+        <div class="term" data-text="minimal api lean stack json mapget endpoint no mvc">
+          <div class="t-row"><dt>Minimal API</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#minimal">03 →</a></div>
+          <dd>A lean stack for HTTP endpoints (often JSON), defined directly with <code>app.MapGet(...)</code> — no MVC.</dd>
+        </div>
+        <div class="term" data-text="razor pages cshtml server side html rendering pages folder">
+          <div class="t-row"><dt>Razor Pages</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#razor">04 →</a></div>
+          <dd>The supported way to render server-side HTML; <code>.cshtml</code> files in a <code>Pages</code> folder map to routes.</dd>
+        </div>
+        <div class="term" data-text="static files wwwroot middleware css javascript images serve">
+          <div class="t-row"><dt>wwwroot / static files</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#razor">04 →</a></div>
+          <dd>The folder static assets are served from — only once you add the static-files middleware.</dd>
+        </div>
+        <div class="term" data-text="asp net core mvc package views apis razor pages routing model binding validation filters">
+          <div class="t-row"><dt>ASP.NET Core MVC</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#works">05 →</a></div>
+          <dd>The package covering MVC views/APIs and Razor Pages, with routing, model binding, validation, and filters.</dd>
+        </div>
+        <div class="term" data-text="request pipeline middleware sequence each request configured program.cs">
+          <div class="t-row"><dt>Request pipeline</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#middleware">06 →</a></div>
+          <dd>The ordered sequence of middleware every request passes through, configured in program.cs.</dd>
+        </div>
+        <div class="term" data-text="middleware chain of responsibility await next terminating cross cutting">
+          <div class="t-row"><dt>Middleware</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#middleware">06 →</a></div>
+          <dd>A component that handles a request, then calls the next one (chain of responsibility). Terminating middleware doesn't call next.</dd>
+        </div>
+        <div class="term" data-text="filters mvc level controllers actions pages higher abstraction">
+          <div class="t-row"><dt>Filters</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#middleware">06 →</a></div>
+          <dd>The MVC-level equivalent of middleware — hooks for controllers, actions, and pages.</dd>
+        </div>
+        <div class="term" data-text="routing endpoint match request controllers razor pages minimal apis">
+          <div class="t-row"><dt>Routing / endpoint</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#routing">07 →</a></div>
+          <dd>Matching a request to the endpoint that executes code for it; endpoints can also generate URLs.</dd>
+        </div>
+        <div class="term" data-text="route template constraint int id optional match narrows 404">
+          <div class="t-row"><dt>Route template &amp; constraint</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#routing">07 →</a></div>
+          <dd>The pattern a route matches (e.g. <code>/customers/{id}</code>); a constraint like <code>:int</code> narrows what matches.</dd>
+        </div>
+        <div class="term" data-text="model binding url string bind data type endpoint parameter">
+          <div class="t-row"><dt>Model binding</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#routing">07 →</a></div>
+          <dd>Turning request data (URL tokens, query, body) into the typed parameters an endpoint expects.</dd>
+        </div>
+        <div class="term" data-text="swagger openapi documentation ui try out endpoints development">
+          <div class="t-row"><dt>Swagger / OpenAPI</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/aspnet-core-first-app-field-manual.html#minimal">03 →</a></div>
+          <dd>Generated API documentation and an interactive UI to explore and test endpoints in development.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 09 -->
+    <section id="recall">
+      <h2><span class="h2n">09</span>Self-check</h2>
+      <p class="sec-sub">Active recall beats re-reading. Answer out loud, then tap a card to check. Search filters these too.</p>
+      <div class="cards" id="cards">
+        <button class="qa" aria-expanded="false" data-text="command scaffold minimal hello world web app dotnet new web">
+          <span class="q"><span class="mark">Q1</span><span class="qt">What command scaffolds a minimal web app?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner"><code>dotnet new web</code> — it produces the four-line <code>program.cs</code> hello-world template.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="four things program.cs builder build mapget run">
+          <span class="q"><span class="mark">Q2</span><span class="qt">What do the four lines of program.cs do?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Create a WebApplication builder, build the app, map <code>GET /</code> to return "Hello World", and run the app.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="no class namespace usings top level statements net 6 compiler main">
+          <span class="q"><span class="mark">Q3</span><span class="qt">Why is there no class or namespace in program.cs?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Top-level statements (default since .NET 6) — the compiler wraps your statements in <code>Main</code> for you.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="traditional program main use program main flag">
+          <span class="q"><span class="mark">Q4</span><span class="qt">How do you get the classic Program.Main style?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Scaffold with <code>dotnet new web --use-program-main</code>.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="kestrel web server default cross platform no iis">
+          <span class="q"><span class="mark">Q5</span><span class="qt">What server runs your app by default, and why does it matter?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Kestrel — it ships with .NET and is cross-platform, so you don't need IIS.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="dotnet build run restore bin folder">
+          <span class="q"><span class="mark">Q6</span><span class="qt">Which command compiles the app (restoring if needed)?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner"><code>dotnet build</code>. <code>dotnet run</code> starts it; <code>dotnet restore</code> is rarely needed by hand now.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="production run exe dll dotnet yourapp.dll docker">
+          <span class="q"><span class="mark">Q7</span><span class="qt">How do you run a built app in production?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Run the <code>.exe</code>, or <code>dotnet YourApp.dll</code> from the bin folder (the Docker/production form).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="swagger openapi services docs ui try out development">
+          <span class="q"><span class="mark">Q8</span><span class="qt">What do the Swagger/OpenAPI services give you?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Generated API docs and an interactive UI to explore and test endpoints (in development).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="mapget lambda runs per request not startup">
+          <span class="q"><span class="mark">Q9</span><span class="qt">When does a <code>MapGet</code> lambda run?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">On each matching request to that endpoint — not at startup.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="static files wwwroot middleware add not automatic">
+          <span class="q"><span class="mark">Q10</span><span class="qt">Where are static files served from, and what must you add?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">From <code>wwwroot</code>, after adding the static-files middleware — it isn't automatic like old IIS.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="middleware chain of responsibility pattern await next response reverse">
+          <span class="q"><span class="mark">Q11</span><span class="qt">What pattern does the middleware pipeline use?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Chain of responsibility — each middleware does work then calls the next; responses unwind back in reverse.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="terminating middleware does not call next static files match">
+          <span class="q"><span class="mark">Q12</span><span class="qt">What is terminating middleware?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Middleware that doesn't call next (e.g. static files on a match) — it ends the inward pass; the response then flows back out.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="middleware versus filters cross cutting mvc level controllers">
+          <span class="q"><span class="mark">Q13</span><span class="qt">Middleware vs filters?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Middleware handles low-level cross-cutting concerns; filters hook in at the higher MVC level (controllers, actions, pages).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="routing matches request endpoint controllers razor minimal api">
+          <span class="q"><span class="mark">Q14</span><span class="qt">What does routing do?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Matches an incoming request to an endpoint that runs code — a controller, Razor page, minimal API, or routable middleware.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="route constraint int matches integer falls through 404">
+          <span class="q"><span class="mark">Q15</span><span class="qt">What does a constraint like <code>{id:int}</code> do?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The route only matches if the token is an int; otherwise it falls through — usually to a 404.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="mvc stack minimal apis separate package model binding filters">
+          <span class="q"><span class="mark">Q16</span><span class="qt">MVC stack vs minimal APIs?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">MVC (Razor Pages, MVC views/APIs) is one package with routing, model binding, validation, and filters; minimal APIs are a separate lean stack that doesn't use MVC.</span></span>
+        </button>
+      </div>
+      <div class="noresult" id="noresult">No matches. <a id="clearLink" style="color:var(--teal);cursor:pointer;text-decoration:underline">Clear search</a> to see everything again.</div>
+    </section>
+
+    <footer class="page">
+      <b>About this manual.</b> A study summary of Dometrain's <i>Your First ASP.NET Core App</i> section, written in my own words for reinforcement — not a transcript. Code snippets are illustrative.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* C# highlighter (escapes HTML first, then tokenises) */
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var KW = /^(public|private|protected|internal|sealed|record|class|struct|interface|readonly|static|async|await|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace|int|string|bool|double|float|decimal|long|short|byte|char|object)$/;
+  function highlight(code){
+    code = esc(code);
+    var token = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b[A-Za-z_][A-Za-z0-9_]*\b/g;
+    return code.replace(token, function(m){
+      if(m.indexOf("//")===0) return '<span class="c-com">'+m+'</span>';
+      if(m.charAt(0)==='"') return '<span class="c-str">'+m+'</span>';
+      if(KW.test(m)) return '<span class="c-kw">'+m+'</span>';
+      if(/^[A-Z]/.test(m)) return '<span class="c-typ">'+m+'</span>';
+      return m;
+    });
+  }
+  document.querySelectorAll('pre.cs[data-code]').forEach(function(pre){
+    pre.innerHTML = highlight(pre.getAttribute('data-code'));
+  });
+
+  /* flashcards */
+  document.querySelectorAll('.qa').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.setAttribute('aria-expanded', card.getAttribute('aria-expanded')==='true' ? 'false':'true');
+    });
+  });
+
+  /* interactive middleware pipeline */
+  var sendBtn = document.getElementById('sendReq');
+  if(sendBtn){
+    var stations = Array.prototype.slice.call(document.querySelectorAll('#stations .station'));
+    var plStatus = document.getElementById('plStatus');
+    var plNote = document.getElementById('plNote');
+    var running = false;
+    function clearStates(){ stations.forEach(function(s){ s.classList.remove('in','out'); }); }
+    function nameOf(el){ return el.querySelector('.st-name').textContent; }
+    function step(seq, i){
+      if(i >= seq.length){
+        running = false; sendBtn.disabled = false;
+        clearStates();
+        plStatus.textContent = 'Done — the response returned to the client.';
+        plNote.className = 'pl-note';
+        plNote.textContent = 'Each box ran twice: once inward (request), once outward (response).';
+        return;
+      }
+      var item = seq[i];
+      clearStates();
+      item.el.classList.add(item.phase);
+      plStatus.textContent = item.label;
+      plNote.className = 'pl-note ' + item.phase;
+      plNote.textContent = item.note;
+      setTimeout(function(){ step(seq, i+1); }, 760);
+    }
+    sendBtn.addEventListener('click', function(){
+      if(running) return;
+      running = true; sendBtn.disabled = true;
+      var seq = [], k;
+      for(k=0;k<stations.length;k++){
+        seq.push({ el:stations[k], phase:'in', label:'Request →  '+nameOf(stations[k]), note:stations[k].getAttribute('data-in') });
+      }
+      for(k=stations.length-1;k>=0;k--){
+        seq.push({ el:stations[k], phase:'out', label:'Response ←  '+nameOf(stations[k]), note:stations[k].getAttribute('data-out') });
+      }
+      step(seq, 0);
+    });
+  }
+
+  /* search */
+  var input = document.getElementById('q');
+  var meta = document.getElementById('qmeta');
+  var noresult = document.getElementById('noresult');
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-text]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  function clearSearch(){ input.value=''; runSearch(); input.focus(); }
+  function runSearch(){
+    var qv = input.value.trim().toLowerCase();
+    if(!qv){
+      units.forEach(function(u){ u.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      meta.textContent=''; noresult.classList.remove('show'); return;
+    }
+    var hits = 0;
+    units.forEach(function(u){
+      var match = u.getAttribute('data-text').indexOf(qv) !== -1;
+      u.classList.toggle('hidden', !match); if(match) hits++;
+    });
+    sections.forEach(function(s){
+      var owned = s.querySelectorAll('[data-text]');
+      if(owned.length===0){ s.classList.add('hidden'); return; }
+      var anyVisible = Array.prototype.some.call(owned, function(u){ return !u.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !anyVisible);
+    });
+    meta.innerHTML = hits + ' match' + (hits===1?'':'es') + ' · <a id="clr">clear</a>';
+    var clr = document.getElementById('clr'); if(clr) clr.addEventListener('click', clearSearch);
+    noresult.classList.toggle('show', hits===0);
+  }
+  input.addEventListener('input', runSearch);
+  var clearLink = document.getElementById('clearLink');
+  if(clearLink) clearLink.addEventListener('click', clearSearch);
+
+  /* scroll-spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  function spy(){
+    var y = window.scrollY + 90, current = ids[0];
+    for(var i=0;i<ids.length;i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.classList.contains('hidden') && el.offsetTop <= y) current = ids[i];
+    }
+    if((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4){
+      for(var j=ids.length-1;j>=0;j--){
+        var le = document.getElementById(ids[j]);
+        if(le && !le.classList.contains('hidden')){ current = ids[j]; break; }
+      }
+    }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){ if(!ticking){ window.requestAnimationFrame(function(){ spy(); ticking=false; }); ticking=true; } });
+  spy();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){ var open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open?'true':'false'); });
+  navLinks.addEventListener('click', function(e){ if(e.target.tagName==='A' && window.innerWidth<=860){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+
+
+</body></html>

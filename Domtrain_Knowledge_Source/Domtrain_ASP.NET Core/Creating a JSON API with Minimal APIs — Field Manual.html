@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating a JSON API with Minimal APIs — Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Creating a JSON API with Minimal APIs — Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-2:#ece6d8; --panel:#fbf9f3;
+    --ink:#1b1a15; --ink-soft:#56513f; --ink-faint:#8c866f;
+    --line:#d9d2bf; --line-soft:#e6e0d0;
+    --teal:#0d7a6c; --teal-deep:#0a5b50; --teal-soft:#dcebe6;
+    --amber:#a8541a; --amber-soft:#f2e4d2;
+    --code-bg:#201e18; --code-fg:#e9e3d3;
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:34px 34px;background-position:-1px -1px}
+  .wrap{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+
+  nav{position:sticky;top:0;align-self:flex-start;width:268px;flex:none;height:100vh;padding:30px 20px 28px 30px;border-right:1px solid var(--line);background:rgba(244,241,232,.78);backdrop-filter:blur(4px);overflow-y:auto}
+  .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+  .brand .k{color:var(--teal)}
+  .stack-tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+  .search{margin:20px 0 6px}
+  .search input{width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px 8px 28px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c866f' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:8px center;background-size:14px}
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .search-meta{font-size:11px;color:var(--ink-faint);margin-top:6px;min-height:14px}
+  .search-meta a{color:var(--teal);cursor:pointer;text-decoration:underline}
+  .nav-links{list-style:none;margin-top:14px}
+  .nav-links li{margin:1px 0}
+  .nav-links a{display:block;text-decoration:none;color:var(--ink-soft);font-size:13.5px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+  .nav-links a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-right:8px}
+  .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links a.active{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600}
+  .nav-links a.active .n{color:var(--teal)}
+  .nav-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+  main{flex:1;min-width:0;padding:54px 56px 120px}
+  section{margin-bottom:60px;scroll-margin-top:24px}
+  section.hidden,[data-text].hidden{display:none}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,4.1vw,47px);line-height:1.05;letter-spacing:-.018em;margin:14px 0 0}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin-top:18px;line-height:1.55}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(23px,3vw,31px);line-height:1.1;letter-spacing:-.012em;margin-bottom:6px}
+  h2 .h2n{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-right:12px;vertical-align:.18em}
+  .sec-sub{color:var(--ink-soft);max-width:66ch;margin-bottom:22px;font-size:15.5px}
+  .subhead{font-family:var(--display);font-size:17px;margin:26px 0 10px;font-weight:600}
+  code.inl,.lede code,.sec-sub code,.point code,.col li code,.qa .a-inner code,.term dd code,.vp-meta code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  .points{display:grid;gap:12px;margin-top:6px}
+  .point{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start}
+  .point .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+  .point.amberdot .dot{background:var(--amber)}
+  .point h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .point p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+
+  .define{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;padding:16px 20px;margin:8px 0 20px}
+  .define.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+  .define .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600}
+  .define.amber .label{color:var(--amber)}
+  .define p{font-family:var(--display);font-size:18px;line-height:1.45;color:var(--ink);margin-top:6px}
+  .define .key{background:#fff6c9;padding:0 4px;border-radius:3px}
+
+  /* roadmap chips */
+  .road{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+  .road span{font-family:var(--mono);font-size:11.5px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 13px;color:var(--ink-soft)}
+  .road span b{color:var(--teal-deep);font-weight:600}
+
+  /* interactive CRUD verb explorer (signature) */
+  .verbs{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+  .verb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .vchip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink-soft);transition:all .15s}
+  .vchip:hover{border-color:var(--teal)}
+  .vchip .vm{font-weight:600;color:var(--amber);margin-right:6px}
+  .vchip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .vchip.active .vm{color:#bfe9e0}
+  .vchip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .verb-panel{display:none}
+  .verb-panel.show{display:block}
+  .vp-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+  .vp-meta .cell{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .vp-meta .ml{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:3px}
+  .vp-meta .mv{font-size:13px;color:var(--ink);font-weight:500;line-height:1.4}
+  .vp-meta .mv.ok{color:var(--teal-deep)} .vp-meta .mv.warn{color:var(--amber)}
+
+  /* compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .col .head{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .col.a .head{background:var(--teal-soft)} .col.b .head{background:var(--amber-soft)}
+  .col .head .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .col.a .kicker{color:var(--teal-deep)} .col.b .kicker{color:var(--amber)}
+  .col .head h3{font-family:var(--display);font-size:18px;font-weight:600;margin-top:3px}
+  .col ul{list-style:none;padding:14px 18px}
+  .col li{font-size:14px;color:var(--ink-soft);padding:7px 0 7px 20px;position:relative;line-height:1.5;border-bottom:1px dashed var(--line-soft)}
+  .col li:last-child{border-bottom:0}
+  .col li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px}
+  .col.a li::before{background:var(--teal)} .col.b li::before{background:var(--amber)}
+  .col li b{color:var(--ink);font-weight:600}
+
+  /* verb table */
+  .tbl{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13.6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tbl th,.tbl td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+  .tbl thead th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl tbody tr:nth-child(odd){background:var(--panel)}
+  .tbl .verb{font-family:var(--mono);font-weight:600;color:var(--teal-deep)}
+  .tbl .code{font-family:var(--mono);font-size:12.5px}
+
+  /* code */
+  figure.code{margin:18px 0 4px;border-radius:10px;overflow:hidden;border:1px solid #000}
+  figure.code figcaption{background:#15130e;color:#bdb6a2;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  figure.code figcaption .tagm{color:var(--teal);font-size:10px;border:1px solid #3a362b;border-radius:4px;padding:2px 6px}
+  pre.cs{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13.4px;line-height:1.62;padding:16px 18px;overflow-x:auto;margin:0}
+  pre.cs .c-com{color:#7e8a6e;font-style:italic}
+  pre.cs .c-str{color:#d9a05b}
+  pre.cs .c-kw{color:#5fb3a3}
+  pre.cs .c-typ{color:#e0c87a}
+  .code-note{font-size:12.5px;color:var(--ink-faint);margin-top:8px;font-style:italic}
+
+  /* glossary */
+  .terms{display:grid;gap:10px;margin-top:6px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .term .t-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .term dt{font-family:var(--display);font-size:16px;font-weight:600}
+  .term .jump{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .term .jump:hover{background:var(--teal-soft)}
+  .term dd{font-size:13.8px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+
+  /* flashcards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;text-align:left;font-family:inherit;cursor:pointer;color:inherit;width:100%;transition:border-color .15s}
+  .qa:hover{border-color:var(--teal)}
+  .qa:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .qa .q{padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+  .qa .q .mark{flex:none;font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:600;margin-top:1px}
+  .qa .q .qt{font-size:14.5px;font-weight:600;line-height:1.4}
+  .qa .hint{margin-left:auto;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .28s ease;border-top:0 solid var(--line-soft)}
+  .qa[aria-expanded="true"] .a{max-height:380px;border-top-width:1px}
+  .qa .a-inner{padding:13px 16px 15px 39px;font-size:13.8px;color:var(--ink-soft);line-height:1.55}
+
+  .noresult{display:none;color:var(--ink-soft);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  .noresult.show{display:block}
+  footer.page{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.page b{color:var(--ink-soft)}
+
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .wrap{flex-direction:column}
+    nav{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+    .nav-links{display:none;margin-top:12px}
+    .nav-links.open{display:block}
+    .menu-btn{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+    main{padding:30px 20px 90px}
+    .compare,.cards{grid-template-columns:1fr}
+    .vp-meta{grid-template-columns:1fr 1fr}
+    .tbl{display:block;overflow-x:auto;white-space:nowrap}
+    pre.cs{white-space:pre-wrap;overflow-wrap:break-word;font-size:12.8px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Creating a JSON API<br><span class="k">with Minimal APIs</span></div>
+    <span class="stack-tag">FIELD MANUAL · STUDY SUMMARY</span>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this manual…" aria-label="Search this manual" autocomplete="off">
+      <div class="search-meta" id="qmeta"></div>
+    </div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#overview" class="active"><span class="n">01</span>Overview</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#setup"><span class="n">02</span>Project &amp; data setup</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#crud"><span class="n">03</span>The CRUD endpoints</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#binding"><span class="n">04</span>Model binding</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#records"><span class="n">05</span>Records &amp; <code>with</code></a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#async"><span class="n">06</span>async / await</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#verbs"><span class="n">07</span>HTTP verb semantics</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#gotcha"><span class="n">08</span>HTTPS &amp; auth gotcha</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#glossary"><span class="n">09</span>Glossary</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#recall"><span class="n">10</span>Self-check</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Sections</button>
+    <div class="nav-foot">Source: Dometrain — <i>Building Minimal APIs: Creating a JSON API</i>. Summarised in my own words for study.</div>
+  </nav>
+
+  <main>
+    <!-- 01 -->
+    <section id="overview">
+      <div class="eyebrow">Field manual · Minimal APIs</div>
+      <h1>A full CRUD JSON API, the lean way.</h1>
+      <p class="lede">Minimal APIs let you build a <b>create / read / update / delete</b> JSON service with almost no ceremony — no controllers, just <code>app.MapGet</code>, <code>MapPost</code>, <code>MapPut</code>, and <code>MapDelete</code> wired straight onto the app. This module builds one for a <code>Customers</code> resource.</p>
+      <div class="road" data-text="roadmap module overview json apis http verbs iresult model binding validation best practices route groups">
+        <span><b>HTTP verbs</b> for CRUD</span>
+        <span>Responses with <b>IResult</b></span>
+        <span><b>Model binding</b> &amp; validation</span>
+        <span>Web API <b>best practices</b></span>
+        <span>Organising with <b>route groups</b></span>
+      </div>
+      <p class="code-note">Validation, best practices, and route groups are previewed here and covered in depth later in the course.</p>
+    </section>
+
+    <!-- 02 -->
+    <section id="setup">
+      <h2><span class="h2n">02</span>Project &amp; data setup</h2>
+      <p class="sec-sub">Start with a blank solution, then add an ASP.NET Core Web API project (<b>uncheck "use controllers"</b>). Model the domain as <b>records</b>, back it with a simple in-memory service, and register that service for dependency injection.</p>
+
+      <figure class="code" data-text="model records customer project guid id company name list projects domain">
+        <figcaption><span>The model — records</span><span class="tagm">C# · domain types</span></figcaption>
+        <pre class="cs" data-code="public record Customer(Guid Id, string CompanyName, List&lt;Project&gt; Projects);
+
+public record Project(Guid Id, string ProjectName, Guid CustomerId);"><span class="c-kw">public</span> <span class="c-kw">record</span> <span class="c-typ">Customer</span>(<span class="c-typ">Guid</span> <span class="c-typ">Id</span>, <span class="c-kw">string</span> <span class="c-typ">CompanyName</span>, <span class="c-typ">List</span>&lt;<span class="c-typ">Project</span>&gt; <span class="c-typ">Projects</span>);
+
+<span class="c-kw">public</span> <span class="c-kw">record</span> <span class="c-typ">Project</span>(<span class="c-typ">Guid</span> <span class="c-typ">Id</span>, <span class="c-kw">string</span> <span class="c-typ">ProjectName</span>, <span class="c-typ">Guid</span> <span class="c-typ">CustomerId</span>);</pre>
+      </figure>
+
+      <figure class="code" data-text="in memory service customer data list async getbyidasync task fromresult firstordefault singleton seed acme contoso">
+        <figcaption><span>A simple in-memory data service</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="public class CustomerData
+{
+    private readonly List&lt;Customer&gt; _customers;
+
+    public CustomerData() =&gt; _customers = new()
+    {
+        new Customer(Guid.NewGuid(), &quot;Acme&quot;, new()),
+        new Customer(Guid.NewGuid(), &quot;Contoso&quot;, new())
+    };
+
+    public Task&lt;List&lt;Customer&gt;&gt; ListAsync() =&gt; Task.FromResult(_customers);
+
+    public Task&lt;Customer?&gt; GetByIdAsync(Guid id) =&gt;
+        Task.FromResult(_customers.FirstOrDefault(c =&gt; c.Id == id));
+
+    // AddAsync / UpdateAsync / DeleteAsync mutate the in-memory list.
+}"><span class="c-kw">public</span> <span class="c-kw">class</span> <span class="c-typ">CustomerData</span>
+{
+    <span class="c-kw">private</span> <span class="c-kw">readonly</span> <span class="c-typ">List</span>&lt;<span class="c-typ">Customer</span>&gt; _customers;
+
+    <span class="c-kw">public</span> <span class="c-typ">CustomerData</span>() =&gt; _customers = <span class="c-kw">new</span>()
+    {
+        <span class="c-kw">new</span> <span class="c-typ">Customer</span>(<span class="c-typ">Guid</span>.<span class="c-typ">NewGuid</span>(), <span class="c-str">"Acme"</span>, <span class="c-kw">new</span>()),
+        <span class="c-kw">new</span> <span class="c-typ">Customer</span>(<span class="c-typ">Guid</span>.<span class="c-typ">NewGuid</span>(), <span class="c-str">"Contoso"</span>, <span class="c-kw">new</span>())
+    };
+
+    <span class="c-kw">public</span> <span class="c-typ">Task</span>&lt;<span class="c-typ">List</span>&lt;<span class="c-typ">Customer</span>&gt;&gt; <span class="c-typ">ListAsync</span>() =&gt; <span class="c-typ">Task</span>.<span class="c-typ">FromResult</span>(_customers);
+
+    <span class="c-kw">public</span> <span class="c-typ">Task</span>&lt;<span class="c-typ">Customer</span>?&gt; <span class="c-typ">GetByIdAsync</span>(<span class="c-typ">Guid</span> id) =&gt;
+        <span class="c-typ">Task</span>.<span class="c-typ">FromResult</span>(_customers.<span class="c-typ">FirstOrDefault</span>(c =&gt; c.<span class="c-typ">Id</span> == id));
+
+    <span class="c-com">// AddAsync / UpdateAsync / DeleteAsync mutate the in-memory list.</span>
+}</pre>
+      </figure>
+
+      <div class="points">
+        <div class="point" data-text="dependency injection register builder services add singleton lifetime one instance app lifetime">
+          <span class="dot"></span><div><h4>Register the service for DI</h4><p>The app only knows about <code>CustomerData</code> if you register it: <code>builder.Services.AddSingleton&lt;CustomerData&gt;()</code>. A <b>singleton</b> lives for the whole app run, so the in-memory list persists between requests (and resets on restart).</p></div>
+        </div>
+        <div class="point amberdot" data-text="service lifetime singleton scoped transient covered later">
+          <span class="dot"></span><div><h4>Lifetimes, briefly</h4><p>Singleton is one of a few lifetimes (also scoped and transient) — the differences are covered later. Singleton fits this in-memory demo.</p></div>
+        </div>
+        <div class="point" data-text="http file testing get request accept application json variables hostname port launch settings instead of swagger">
+          <span class="dot"></span><div><h4>Test with an .http file</h4><p>Instead of Swagger in the browser, fire requests from an <code>.http</code> file using variables for host and port (the HTTP port from <code>launchSettings.json</code>).</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="http file get request variables hostname port accept application json testing">
+        <figcaption><span>app.http — testing without the browser</span><span class="tagm">HTTP request file</span></figcaption>
+        <pre class="cs">@hostname = localhost
+@port = 5199
+@host = {{hostname}}:{{port}}
+
+GET http://{{host}}/customers
+Accept: application/json</pre>
+      </figure>
+    </section>
+
+    <!-- 03 -->
+    <section id="crud">
+      <h2><span class="h2n">03</span>The CRUD endpoints</h2>
+      <p class="sec-sub">Five endpoints cover create, read, update, and delete. Pick a verb to see what it binds, the status codes it returns, and the code behind it.</p>
+
+      <div class="verbs" data-text="crud endpoints mapget mappost mapput mapdelete customers results ok created notfound nocontent route constraint guid">
+        <div class="verb-chips" id="vchips">
+          <button class="vchip active" data-verb="list"><span class="vm">GET</span>/customers</button>
+          <button class="vchip" data-verb="byid"><span class="vm">GET</span>/customers/{id}</button>
+          <button class="vchip" data-verb="post"><span class="vm">POST</span>/customers</button>
+          <button class="vchip" data-verb="put"><span class="vm">PUT</span>/customers/{id}</button>
+          <button class="vchip" data-verb="delete"><span class="vm">DELETE</span>/customers/{id}</button>
+        </div>
+
+        <div class="verb-panel show" id="vp-list">
+          <div class="vp-meta">
+            <div class="cell"><span class="ml">Purpose</span><span class="mv">List all customers</span></div>
+            <div class="cell"><span class="ml">Binds from</span><span class="mv"><code>CustomerData</code> (DI)</span></div>
+            <div class="cell"><span class="ml">Success</span><span class="mv ok">200 OK + list</span></div>
+            <div class="cell"><span class="ml">On failure</span><span class="mv">— (empty list is fine)</span></div>
+          </div>
+          <figure class="code"><figcaption><span>MapGet — list</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="app.MapGet(&quot;/customers&quot;, async (CustomerData data) =&gt;
+{
+    var customers = await data.ListAsync();
+    return Results.Ok(customers);
+})
+.WithName(&quot;ListCustomers&quot;)
+.WithOpenApi();">app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers"</span>, <span class="c-kw">async</span> (<span class="c-typ">CustomerData</span> data) =&gt;
+{
+    <span class="c-kw">var</span> customers = <span class="c-kw">await</span> data.<span class="c-typ">ListAsync</span>();
+    <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">Ok</span>(customers);
+})
+.<span class="c-typ">WithName</span>(<span class="c-str">"ListCustomers"</span>)
+.<span class="c-typ">WithOpenApi</span>();</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-byid">
+          <div class="vp-meta">
+            <div class="cell"><span class="ml">Purpose</span><span class="mv">Read one customer</span></div>
+            <div class="cell"><span class="ml">Binds from</span><span class="mv"><code>id</code> route · <code>CustomerData</code> DI</span></div>
+            <div class="cell"><span class="ml">Success</span><span class="mv ok">200 OK</span></div>
+            <div class="cell"><span class="ml">On failure</span><span class="mv warn">404 Not Found</span></div>
+          </div>
+          <figure class="code"><figcaption><span>MapGet — by id (with :guid constraint)</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="// {id:guid} only matches a real GUID — /customers/abc won&#39;t reach here.
+app.MapGet(&quot;/customers/{id:guid}&quot;, async (Guid id, CustomerData data) =&gt;
+    await data.GetByIdAsync(id) is Customer customer
+        ? Results.Ok(customer)
+        : Results.NotFound());"><span class="c-com">// {id:guid} only matches a real GUID — /customers/abc won't reach here.</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers/{id:guid}"</span>, <span class="c-kw">async</span> (<span class="c-typ">Guid</span> id, <span class="c-typ">CustomerData</span> data) =&gt;
+    <span class="c-kw">await</span> data.<span class="c-typ">GetByIdAsync</span>(id) <span class="c-kw">is</span> <span class="c-typ">Customer</span> customer
+        ? <span class="c-typ">Results</span>.<span class="c-typ">Ok</span>(customer)
+        : <span class="c-typ">Results</span>.<span class="c-typ">NotFound</span>());</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-post">
+          <div class="vp-meta">
+            <div class="cell"><span class="ml">Purpose</span><span class="mv">Create a customer</span></div>
+            <div class="cell"><span class="ml">Binds from</span><span class="mv"><code>Customer</code> body · DI</span></div>
+            <div class="cell"><span class="ml">Success</span><span class="mv ok">201 Created + Location</span></div>
+            <div class="cell"><span class="ml">On failure</span><span class="mv">— (validate later)</span></div>
+          </div>
+          <figure class="code"><figcaption><span>MapPost — create (server generates the id)</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="app.MapPost(&quot;/customers&quot;, async (Customer customer, CustomerData data) =&gt;
+{
+    var newCustomer = customer with
+    {
+        Id = Guid.NewGuid(),
+        Projects = new List&lt;Project&gt;()
+    };
+    await data.AddAsync(newCustomer);
+    return Results.Created($&quot;/customers/{newCustomer.Id}&quot;, newCustomer);
+});">app.<span class="c-typ">MapPost</span>(<span class="c-str">"/customers"</span>, <span class="c-kw">async</span> (<span class="c-typ">Customer</span> customer, <span class="c-typ">CustomerData</span> data) =&gt;
+{
+    <span class="c-kw">var</span> newCustomer = customer <span class="c-kw">with</span>
+    {
+        <span class="c-typ">Id</span> = <span class="c-typ">Guid</span>.<span class="c-typ">NewGuid</span>(),
+        <span class="c-typ">Projects</span> = <span class="c-kw">new</span> <span class="c-typ">List</span>&lt;<span class="c-typ">Project</span>&gt;()
+    };
+    <span class="c-kw">await</span> data.<span class="c-typ">AddAsync</span>(newCustomer);
+    <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">Created</span>($<span class="c-str">"/customers/{newCustomer.Id}"</span>, newCustomer);
+});</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-put">
+          <div class="vp-meta">
+            <div class="cell"><span class="ml">Purpose</span><span class="mv">Replace a customer</span></div>
+            <div class="cell"><span class="ml">Binds from</span><span class="mv"><code>id</code> route · body · DI</span></div>
+            <div class="cell"><span class="ml">Success</span><span class="mv ok">200 OK + updated</span></div>
+            <div class="cell"><span class="ml">On failure</span><span class="mv warn">404 Not Found</span></div>
+          </div>
+          <figure class="code"><figcaption><span>MapPut — full replacement</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="app.MapPut(&quot;/customers/{id:guid}&quot;, async (Guid id, Customer customer, CustomerData data) =&gt;
+{
+    if (await data.GetByIdAsync(id) is not Customer existing)
+        return Results.NotFound();
+
+    var updated = existing with
+    {
+        CompanyName = customer.CompanyName,
+        Projects = customer.Projects ?? new List&lt;Project&gt;()
+    };
+    await data.UpdateAsync(updated);
+    return Results.Ok(updated);
+});">app.<span class="c-typ">MapPut</span>(<span class="c-str">"/customers/{id:guid}"</span>, <span class="c-kw">async</span> (<span class="c-typ">Guid</span> id, <span class="c-typ">Customer</span> customer, <span class="c-typ">CustomerData</span> data) =&gt;
+{
+    <span class="c-kw">if</span> (<span class="c-kw">await</span> data.<span class="c-typ">GetByIdAsync</span>(id) <span class="c-kw">is</span> <span class="c-kw">not</span> <span class="c-typ">Customer</span> existing)
+        <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">NotFound</span>();
+
+    <span class="c-kw">var</span> updated = existing <span class="c-kw">with</span>
+    {
+        <span class="c-typ">CompanyName</span> = customer.<span class="c-typ">CompanyName</span>,
+        <span class="c-typ">Projects</span> = customer.<span class="c-typ">Projects</span> ?? <span class="c-kw">new</span> <span class="c-typ">List</span>&lt;<span class="c-typ">Project</span>&gt;()
+    };
+    <span class="c-kw">await</span> data.<span class="c-typ">UpdateAsync</span>(updated);
+    <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">Ok</span>(updated);
+});</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-delete">
+          <div class="vp-meta">
+            <div class="cell"><span class="ml">Purpose</span><span class="mv">Delete a customer</span></div>
+            <div class="cell"><span class="ml">Binds from</span><span class="mv"><code>id</code> route · DI</span></div>
+            <div class="cell"><span class="ml">Success</span><span class="mv ok">204 No Content</span></div>
+            <div class="cell"><span class="ml">On failure</span><span class="mv warn">404 Not Found</span></div>
+          </div>
+          <figure class="code"><figcaption><span>MapDelete — 404 if missing, else 204</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="app.MapDelete(&quot;/customers/{id:guid}&quot;, async (Guid id, CustomerData data) =&gt;
+{
+    if (await data.GetByIdAsync(id) is null)
+        return Results.NotFound();
+
+    await data.DeleteAsync(id);
+    return Results.NoContent();
+});">app.<span class="c-typ">MapDelete</span>(<span class="c-str">"/customers/{id:guid}"</span>, <span class="c-kw">async</span> (<span class="c-typ">Guid</span> id, <span class="c-typ">CustomerData</span> data) =&gt;
+{
+    <span class="c-kw">if</span> (<span class="c-kw">await</span> data.<span class="c-typ">GetByIdAsync</span>(id) <span class="c-kw">is</span> <span class="c-kw">null</span>)
+        <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">NotFound</span>();
+
+    <span class="c-kw">await</span> data.<span class="c-typ">DeleteAsync</span>(id);
+    <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">NoContent</span>();
+});</pre></figure>
+        </div>
+      </div>
+      <p class="code-note">Snippets are illustrative — tidied from the live-coded demo. Each endpoint returns an <code>IResult</code> via the <code>Results</code> helpers.</p>
+    </section>
+
+    <!-- 04 -->
+    <section id="binding">
+      <h2><span class="h2n">04</span>Model binding</h2>
+      <p class="sec-sub">A minimal-API handler can take several parameters, and ASP.NET Core figures out <b>where each one comes from</b> — no attributes required.</p>
+      <div class="points">
+        <div class="point" data-text="model binding route value id template curly braces">
+          <span class="dot"></span><div><h4>Route values</h4><p>A parameter whose name matches a route token (e.g. <code>{id}</code>) is bound from the URL.</p></div>
+        </div>
+        <div class="point" data-text="model binding request body complex type customer json default">
+          <span class="dot"></span><div><h4>The request body</h4><p>A complex type like <code>Customer</code> is read from the JSON body by default.</p></div>
+        </div>
+        <div class="point amberdot" data-text="model binding services dependency injection registered customerdata smart enough infer">
+          <span class="dot"></span><div><h4>Registered services</h4><p>A type registered in DI (like <code>CustomerData</code>) is supplied from the service container. Minimal APIs are smart enough to tell these three apart.</p></div>
+        </div>
+      </div>
+      <div class="define" data-text="put handler three parameters id route customer body customerdata service injected example">
+        <span class="label">Example: the PUT handler's three parameters</span>
+        <p><code>id</code> comes from the <span class="key">route</span>, <code>customer</code> from the <span class="key">body</span>, and <code>CustomerData</code> is <span class="key">injected</span>.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="records">
+      <h2><span class="h2n">05</span>Records &amp; the <code>with</code> keyword</h2>
+      <p class="sec-sub">The model uses <b>records</b> — concise, value-style types. Their <code>with</code> expression makes a copy with a few properties changed, which is perfect for create and update.</p>
+      <div class="points">
+        <div class="point" data-text="with keyword copy record change properties immutable create new guid server generated">
+          <span class="dot"></span><div><h4>On create</h4><p>Take the posted customer but force a fresh server-side id: <code>customer with { Id = Guid.NewGuid() }</code>. Only accept the fields you actually want (e.g. the name), not client-supplied ids.</p></div>
+        </div>
+        <div class="point" data-text="with keyword update existing record replace company name projects full replacement">
+          <span class="dot"></span><div><h4>On update</h4><p>Copy the existing record and overwrite the incoming fields: <code>existing with { CompanyName = customer.CompanyName, ... }</code>, then save it back.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="async">
+      <h2><span class="h2n">06</span>async / await &amp; scalability</h2>
+      <p class="sec-sub">The handlers are <code>async</code> because a real data layer would be. Here's why that matters even though the demo data is in memory.</p>
+      <div class="points">
+        <div class="point" data-text="async await task return type wraps await works any method returns task">
+          <span class="dot"></span><div><h4><code>await</code> needs a <code>Task</code></h4><p>An <code>async</code> handler returns a <code>Task</code> wrapping its result, and <code>await</code> works with any method that returns a <code>Task</code>.</p></div>
+        </div>
+        <div class="point" data-text="task fromresult no await overhead async method return completed value synchronous">
+          <span class="dot"></span><div><h4>No real awaiting? Use <code>Task.FromResult</code></h4><p>If you're not actually awaiting anything, wrap the value in <code>Task.FromResult(...)</code> and drop <code>async</code> — it avoids the small overhead an <code>async</code> method adds.</p></div>
+        </div>
+        <div class="point amberdot" data-text="scalability thread pool released await frees thread serve other requests database external call">
+          <span class="dot"></span><div><h4>Why it scales</h4><p>At an <code>await</code> on real I/O, the thread is released back to the pool to serve other requests while the work completes — instead of sitting idle, blocking. That's the scalability win.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section id="verbs">
+      <h2><span class="h2n">07</span>HTTP verb semantics</h2>
+      <p class="sec-sub">Each verb has expected behaviour and status codes. Honour them so clients (and caches) can trust your API.</p>
+      <table class="tbl" data-text="http verbs get post put delete patch safe cacheable idempotent status codes 200 201 204 404 location header">
+        <thead><tr><th>Verb</th><th>Use</th><th>Notes</th><th>Success</th><th>Missing</th></tr></thead>
+        <tbody>
+          <tr><td class="verb">GET</td><td>read</td><td>Safe &amp; cacheable — must not change state</td><td class="code">200</td><td class="code">404</td></tr>
+          <tr><td class="verb">POST</td><td>create</td><td>Not safe; don't cache or send "on spec"</td><td class="code">200 / 201 + Location</td><td>—</td></tr>
+          <tr><td class="verb">PUT</td><td>replace</td><td>Body = the <b>entire</b> resource (all properties)</td><td class="code">200</td><td class="code">404</td></tr>
+          <tr><td class="verb">DELETE</td><td>remove</td><td>Check it exists first</td><td class="code">204</td><td class="code">404</td></tr>
+          <tr><td class="verb">PATCH</td><td>partial</td><td>Change a single property</td><td class="code">200</td><td class="code">404</td></tr>
+        </tbody>
+      </table>
+      <div class="points" style="margin-top:18px">
+        <div class="point" data-text="get safe repeat cache prefetch no state change 200 404">
+          <span class="dot"></span><div><h4>GET is safe</h4><p>Fetching data should be repeatable, cacheable, even pre-fetchable. Never let a GET change state. Success is 200; a missing id or unmapped path is 404.</p></div>
+        </div>
+        <div class="point amberdot" data-text="post 201 created location header server generated id client does not know">
+          <span class="dot"></span><div><h4>POST &amp; the Location header</h4><p>A 201 Created should include a <code>Location</code> header pointing at the new resource — especially useful when the server generates the id.</p></div>
+        </div>
+        <div class="point" data-text="put full replacement include id every property child collections replace remove match">
+          <span class="dot"></span><div><h4>PUT is a full replacement</h4><p>Send every property, including child collections. Whatever you omit gets removed to match the body you provided — it's not a partial patch.</p></div>
+        </div>
+        <div class="point" data-text="delete 404 not found 204 no content client state consistent existence check">
+          <span class="dot"></span><div><h4>DELETE: 404 then 204</h4><p>If the resource doesn't exist, return 404 so the client can fix its state; if it did exist and you removed it, return 204 No Content.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section id="gotcha">
+      <h2><span class="h2n">08</span>Gotcha: HTTPS redirection &amp; the auth header</h2>
+      <p class="sec-sub">A subtle one worth filing away now, because it's maddening to debug later.</p>
+      <div class="define amber" data-text="usehttpsredirection middleware forwards headers except authorization header by design auth disappears http to https">
+        <span class="label">Watch out</span>
+        <p><code>UseHttpsRedirection</code> redirects HTTP requests to HTTPS and copies your headers across — <b>except the <span class="key">Authorization</span> header</b>, which it drops by design.</p>
+      </div>
+      <div class="points">
+        <div class="point amberdot" data-text="authorization header not forwarded debugging auth never passed http https port other headers work">
+          <span class="dot"></span><div><h4>Symptom</h4><p>Auth "never arrives" even though you can see the header on the request, while every other header (even a custom <code>Authorization2</code>) comes through fine. The redirect from HTTP→HTTPS stripped the real one.</p></div>
+        </div>
+        <div class="point" data-text="fix call endpoints over https directly avoid redirect auth header preserved">
+          <span class="dot"></span><div><h4>Takeaway</h4><p>If authorization mysteriously isn't being passed, suspect the HTTP→HTTPS redirect — call the HTTPS endpoint directly so the header is preserved.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section id="glossary">
+      <h2><span class="h2n">09</span>Glossary</h2>
+      <p class="sec-sub">The terms from this module, in one place. Use the sidebar search to jump to one.</p>
+      <dl class="terms">
+        <div class="term" data-text="minimal api mapget mappost mapput mapdelete no controllers json endpoints">
+          <div class="t-row"><dt>Minimal API</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#overview">01 →</a></div>
+          <dd>HTTP endpoints defined directly on the app with <code>MapGet/Post/Put/Delete</code> — no controllers.</dd>
+        </div>
+        <div class="term" data-text="crud create read update delete post get put delete verbs">
+          <div class="t-row"><dt>CRUD</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#crud">03 →</a></div>
+          <dd>Create, Read, Update, Delete — mapped to POST, GET, PUT, DELETE.</dd>
+        </div>
+        <div class="term" data-text="iresult results ok notfound created nocontent helper status codes">
+          <div class="t-row"><dt>IResult / Results</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#crud">03 →</a></div>
+          <dd>The return type for an endpoint; <code>Results.Ok</code>, <code>NotFound</code>, <code>Created</code>, <code>NoContent</code> build the right HTTP response.</dd>
+        </div>
+        <div class="term" data-text="model binding route body services dependency injection infer parameters">
+          <div class="t-row"><dt>Model binding</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#binding">04 →</a></div>
+          <dd>How a handler's parameters are filled: from route values, the request body, or registered services.</dd>
+        </div>
+        <div class="term" data-text="dependency injection di builder services register supply">
+          <div class="t-row"><dt>Dependency injection</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#setup">02 →</a></div>
+          <dd>Registering a service (e.g. <code>AddSingleton&lt;CustomerData&gt;</code>) so the framework supplies it to endpoints.</dd>
+        </div>
+        <div class="term" data-text="service lifetime singleton scoped transient one instance app run">
+          <div class="t-row"><dt>Service lifetime</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#setup">02 →</a></div>
+          <dd>How long a registered service lives: singleton (whole app), scoped (per request), or transient.</dd>
+        </div>
+        <div class="term" data-text="record with keyword immutable copy change properties value type">
+          <div class="t-row"><dt>record &amp; <code>with</code></dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#records">05 →</a></div>
+          <dd>A concise value-style type; <code>with</code> makes a copy with some properties changed.</dd>
+        </div>
+        <div class="term" data-text="async await task fromresult scalability thread pool">
+          <div class="t-row"><dt>async / await</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#async">06 →</a></div>
+          <dd>Returns a <code>Task</code>; <code>await</code> frees the thread during I/O, improving scalability. Use <code>Task.FromResult</code> when nothing is awaited.</dd>
+        </div>
+        <div class="term" data-text="route constraint guid id only match falls through 404">
+          <div class="t-row"><dt>Route constraint</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#crud">03 →</a></div>
+          <dd><code>{id:guid}</code> only matches when the segment is a GUID; otherwise the route doesn't match.</dd>
+        </div>
+        <div class="term" data-text="firstordefault default null reference type value type zero linq">
+          <div class="t-row"><dt>FirstOrDefault / default</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#setup">02 →</a></div>
+          <dd>Returns the first match, or <code>default</code> when none — null for reference types, 0 for value types.</dd>
+        </div>
+        <div class="term" data-text="http file testing requests variables host port accept browser swagger">
+          <div class="t-row"><dt>.http file</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#setup">02 →</a></div>
+          <dd>A request file to test endpoints from the editor, with variables for host and port.</dd>
+        </div>
+        <div class="term" data-text="status codes 200 ok 201 created 204 no content 404 not found location header">
+          <div class="t-row"><dt>Status codes</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#verbs">07 →</a></div>
+          <dd>200 OK, 201 Created (+ Location), 204 No Content, 404 Not Found — the core set for CRUD.</dd>
+        </div>
+        <div class="term" data-text="safe idempotent get cacheable repeatable no state change verbs">
+          <div class="t-row"><dt>Safe / idempotent</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#verbs">07 →</a></div>
+          <dd>GET is "safe" (no state change, cacheable); PUT and DELETE are idempotent — repeating them lands the same state.</dd>
+        </div>
+        <div class="term" data-text="usehttpsredirection authorization header not forwarded http https middleware">
+          <div class="t-row"><dt>UseHttpsRedirection</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-json-field-manual.html#gotcha">08 →</a></div>
+          <dd>Middleware that redirects HTTP→HTTPS — and drops the Authorization header by design.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 10 -->
+    <section id="recall">
+      <h2><span class="h2n">10</span>Self-check</h2>
+      <p class="sec-sub">Active recall beats re-reading. Answer out loud, then tap a card to check. Search filters these too.</p>
+      <div class="cards" id="cards">
+        <button class="qa" aria-expanded="false" data-text="crud verbs create read update delete post get put delete">
+          <span class="q"><span class="mark">Q1</span><span class="qt">How does CRUD map to HTTP verbs?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Create = POST, Read = GET, Update = PUT, Delete = DELETE.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="model binding where parameters come from route body services infer">
+          <span class="q"><span class="mark">Q2</span><span class="qt">How does a handler know where each parameter comes from?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">It infers: route tokens (e.g. <code>{id}</code>), the JSON body (a complex type), and registered services (DI).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="service lifetime singleton one instance whole app run">
+          <span class="q"><span class="mark">Q3</span><span class="qt">Which lifetime keeps one instance for the whole app?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Singleton — so the in-memory list survives between requests (and resets on restart).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="register builder services di otherwise app does not know service">
+          <span class="q"><span class="mark">Q4</span><span class="qt">Why register <code>CustomerData</code> with <code>builder.Services</code>?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">So DI can supply it to endpoints — otherwise the app has no idea the service exists.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="results ok notfound created nocontent status codes 200 404 201 204">
+          <span class="q"><span class="mark">Q5</span><span class="qt">What do Results.Ok / NotFound / Created / NoContent return?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">200, 404, 201 (with a Location header), and 204.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="delete status 204 no content 404 if missing">
+          <span class="q"><span class="mark">Q6</span><span class="qt">What should a successful DELETE return?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">204 No Content — and 404 first if the resource didn't exist.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="201 created location header server generates id client unknown">
+          <span class="q"><span class="mark">Q7</span><span class="qt">What does a 201 Created include, and why?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">A Location header pointing to the new resource — useful when the server generates the id.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="put full replacement entire resource every property child collections">
+          <span class="q"><span class="mark">Q8</span><span class="qt">What does PUT expect in the body?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The entire replacement resource — every property, including child collections, not just the changed fields.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="get safe no state change cacheable repeatable">
+          <span class="q"><span class="mark">Q9</span><span class="qt">Should a GET ever change state?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">No — GET is safe, repeatable, and cacheable. Never mutate state on a GET.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="with keyword record copy change properties immutable update">
+          <span class="q"><span class="mark">Q10</span><span class="qt">What does the <code>with</code> keyword do on a record?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Creates a copy with some properties changed — used to set a server GUID on create or apply an update.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="task fromresult avoid async overhead not awaiting">
+          <span class="q"><span class="mark">Q11</span><span class="qt">When would you use <code>Task.FromResult</code> over <code>async</code>?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">When you aren't actually awaiting anything — it returns a completed Task without the overhead of an async method.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="await scalability thread released pool serve other requests io">
+          <span class="q"><span class="mark">Q12</span><span class="qt">How does <code>await</code> improve scalability?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">At the await on real I/O, the thread is released back to the pool to serve other requests instead of blocking.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="firstordefault default null reference type zero value type">
+          <span class="q"><span class="mark">Q13</span><span class="qt">What does <code>FirstOrDefault</code> return when nothing matches?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner"><code>default</code> — null for reference types (like a class), 0 for value types.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="route constraint guid only match falls through 404">
+          <span class="q"><span class="mark">Q14</span><span class="qt">What does <code>{id:guid}</code> do?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The route only matches when the segment is a GUID; otherwise it doesn't match (→ 404).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="authorization header usehttpsredirection not forwarded by design">
+          <span class="q"><span class="mark">Q15</span><span class="qt">Which header does <code>UseHttpsRedirection</code> NOT forward?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The Authorization header — dropped by design when redirecting HTTP→HTTPS, so auth can mysteriously "disappear".</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="four verbs get post put delete patch single property">
+          <span class="q"><span class="mark">Q16</span><span class="qt">Which four verbs does the course stick to — and what's PATCH for?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">GET, POST, PUT, DELETE. PATCH updates a single property when you don't want a full replacement.</span></span>
+        </button>
+      </div>
+      <div class="noresult" id="noresult">No matches. <a id="clearLink" style="color:var(--teal);cursor:pointer;text-decoration:underline">Clear search</a> to see everything again.</div>
+    </section>
+
+    <footer class="page">
+      <b>About this manual.</b> A study summary of Dometrain's <i>Building Minimal APIs — Creating a JSON API</i> module, written in my own words for reinforcement — not a transcript. Code snippets are illustrative, tidied from the live-coded demo.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* C# highlighter (escapes HTML first, then tokenises) */
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var KW = /^(public|private|protected|internal|sealed|record|class|struct|interface|readonly|static|async|await|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace|is|not|with|params|default|int|string|bool|double|float|decimal|long|short|byte|char|object)$/;
+  function highlight(code){
+    code = esc(code);
+    var token = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b[A-Za-z_][A-Za-z0-9_]*\b/g;
+    return code.replace(token, function(m){
+      if(m.indexOf("//")===0) return '<span class="c-com">'+m+'</span>';
+      if(m.charAt(0)==='"') return '<span class="c-str">'+m+'</span>';
+      if(KW.test(m)) return '<span class="c-kw">'+m+'</span>';
+      if(/^[A-Z]/.test(m)) return '<span class="c-typ">'+m+'</span>';
+      return m;
+    });
+  }
+  document.querySelectorAll('pre.cs[data-code]').forEach(function(pre){
+    pre.innerHTML = highlight(pre.getAttribute('data-code'));
+  });
+
+  /* flashcards */
+  document.querySelectorAll('.qa').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.setAttribute('aria-expanded', card.getAttribute('aria-expanded')==='true' ? 'false':'true');
+    });
+  });
+
+  /* CRUD verb explorer */
+  var vchips = Array.prototype.slice.call(document.querySelectorAll('.vchip'));
+  vchips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      vchips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var v = chip.getAttribute('data-verb');
+      document.querySelectorAll('.verb-panel').forEach(function(p){
+        p.classList.toggle('show', p.id === 'vp-' + v);
+      });
+    });
+  });
+
+  /* search */
+  var input = document.getElementById('q');
+  var meta = document.getElementById('qmeta');
+  var noresult = document.getElementById('noresult');
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-text]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  function clearSearch(){ input.value=''; runSearch(); input.focus(); }
+  function runSearch(){
+    var qv = input.value.trim().toLowerCase();
+    if(!qv){
+      units.forEach(function(u){ u.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      meta.textContent=''; noresult.classList.remove('show'); return;
+    }
+    var hits = 0;
+    units.forEach(function(u){
+      var match = u.getAttribute('data-text').indexOf(qv) !== -1;
+      u.classList.toggle('hidden', !match); if(match) hits++;
+    });
+    sections.forEach(function(s){
+      var owned = s.querySelectorAll('[data-text]');
+      if(owned.length===0){ s.classList.add('hidden'); return; }
+      var anyVisible = Array.prototype.some.call(owned, function(u){ return !u.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !anyVisible);
+    });
+    meta.innerHTML = hits + ' match' + (hits===1?'':'es') + ' · <a id="clr">clear</a>';
+    var clr = document.getElementById('clr'); if(clr) clr.addEventListener('click', clearSearch);
+    noresult.classList.toggle('show', hits===0);
+  }
+  input.addEventListener('input', runSearch);
+  var clearLink = document.getElementById('clearLink');
+  if(clearLink) clearLink.addEventListener('click', clearSearch);
+
+  /* scroll-spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  function spy(){
+    var y = window.scrollY + 90, current = ids[0];
+    for(var i=0;i<ids.length;i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.classList.contains('hidden') && el.offsetTop <= y) current = ids[i];
+    }
+    if((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4){
+      for(var j=ids.length-1;j>=0;j--){
+        var le = document.getElementById(ids[j]);
+        if(le && !le.classList.contains('hidden')){ current = ids[j]; break; }
+      }
+    }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){ if(!ticking){ window.requestAnimationFrame(function(){ spy(); ticking=false; }); ticking=true; } });
+  spy();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){ var open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open?'true':'false'); });
+  navLinks.addEventListener('click', function(e){ if(e.target.tagName==='A' && window.innerWidth<=860){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+
+
+</body></html>

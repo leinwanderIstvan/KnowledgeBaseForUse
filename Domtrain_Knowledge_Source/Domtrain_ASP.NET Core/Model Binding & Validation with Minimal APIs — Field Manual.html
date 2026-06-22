@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Binding &amp; Validation with Minimal APIs — Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Model Binding &amp; Validation with Minimal APIs — Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-2:#ece6d8; --panel:#fbf9f3;
+    --ink:#1b1a15; --ink-soft:#56513f; --ink-faint:#8c866f;
+    --line:#d9d2bf; --line-soft:#e6e0d0;
+    --teal:#0d7a6c; --teal-deep:#0a5b50; --teal-soft:#dcebe6;
+    --amber:#a8541a; --amber-soft:#f2e4d2;
+    --code-bg:#201e18; --code-fg:#e9e3d3;
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:34px 34px;background-position:-1px -1px}
+  .wrap{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+
+  nav{position:sticky;top:0;align-self:flex-start;width:270px;flex:none;height:100vh;padding:30px 20px 28px 30px;border-right:1px solid var(--line);background:rgba(244,241,232,.78);backdrop-filter:blur(4px);overflow-y:auto}
+  .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+  .brand .k{color:var(--teal)}
+  .stack-tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+  .search{margin:20px 0 6px}
+  .search input{width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px 8px 28px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c866f' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:8px center;background-size:14px}
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .search-meta{font-size:11px;color:var(--ink-faint);margin-top:6px;min-height:14px}
+  .search-meta a{color:var(--teal);cursor:pointer;text-decoration:underline}
+  .nav-links{list-style:none;margin-top:14px}
+  .nav-links li{margin:1px 0}
+  .nav-links a{display:block;text-decoration:none;color:var(--ink-soft);font-size:13.5px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+  .nav-links a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-right:8px}
+  .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links a.active{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600}
+  .nav-links a.active .n{color:var(--teal)}
+  .nav-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+  main{flex:1;min-width:0;padding:54px 56px 120px}
+  section{margin-bottom:60px;scroll-margin-top:24px}
+  section.hidden,[data-text].hidden{display:none}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(29px,3.9vw,46px);line-height:1.06;letter-spacing:-.018em;margin:14px 0 0}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin-top:18px;line-height:1.55}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(23px,3vw,31px);line-height:1.1;letter-spacing:-.012em;margin-bottom:6px}
+  h2 .h2n{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-right:12px;vertical-align:.18em}
+  .sec-sub{color:var(--ink-soft);max-width:66ch;margin-bottom:22px;font-size:15.5px}
+  .subhead{font-family:var(--display);font-size:17px;margin:26px 0 10px;font-weight:600}
+  code.inl,.lede code,.sec-sub code,.point code,.qa .a-inner code,.term dd code,.vp-meta code,.define p code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  .points{display:grid;gap:12px;margin-top:6px}
+  .points.two{grid-template-columns:1fr 1fr}
+  .point{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start}
+  .point .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+  .point.amberdot .dot{background:var(--amber)}
+  .point h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .point p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+
+  .define{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;padding:16px 20px;margin:8px 0 20px}
+  .define.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+  .define .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600}
+  .define.amber .label{color:var(--amber)}
+  .define p{font-family:var(--display);font-size:18px;line-height:1.45;color:var(--ink);margin-top:6px}
+  .define .key{background:#fff6c9;padding:0 4px;border-radius:3px}
+  .define.amber p{font-size:16px;font-family:var(--sans)}
+
+  /* interactive ladder explorer (signature) */
+  .verbs{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}
+  .verb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .vchip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink-soft);transition:all .15s}
+  .vchip:hover{border-color:var(--teal)}
+  .vchip .vm{font-weight:600;color:var(--amber);margin-right:6px}
+  .vchip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .vchip.active .vm{color:#bfe9e0}
+  .vchip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .verb-panel{display:none}
+  .verb-panel.show{display:block}
+  .vp-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+  .vp-meta .cell{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+  .vp-meta .cell.up{border-left:3px solid var(--teal)}
+  .vp-meta .cell.warn{border-left:3px solid var(--amber)}
+  .vp-meta .ml{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:3px}
+  .vp-meta .mv{font-size:13px;color:var(--ink);line-height:1.45}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13.8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .tbl th,.tbl td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft)}
+  .tbl thead th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl tbody tr:nth-child(odd){background:var(--panel)}
+  .tbl .code{font-family:var(--mono);font-size:12.5px;color:var(--teal-deep)}
+
+  /* code */
+  figure.code{margin:18px 0 4px;border-radius:10px;overflow:hidden;border:1px solid #000}
+  figure.code figcaption{background:#15130e;color:#bdb6a2;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  figure.code figcaption .tagm{color:var(--teal);font-size:10px;border:1px solid #3a362b;border-radius:4px;padding:2px 6px}
+  pre.cs{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13.4px;line-height:1.62;padding:16px 18px;overflow-x:auto;margin:0}
+  pre.cs .c-com{color:#7e8a6e;font-style:italic}
+  pre.cs .c-str{color:#d9a05b}
+  pre.cs .c-kw{color:#5fb3a3}
+  pre.cs .c-typ{color:#e0c87a}
+  .code-note{font-size:12.5px;color:var(--ink-faint);margin-top:8px;font-style:italic}
+
+  /* glossary */
+  .terms{display:grid;gap:10px;margin-top:6px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .term .t-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .term dt{font-family:var(--display);font-size:16px;font-weight:600}
+  .term .jump{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .term .jump:hover{background:var(--teal-soft)}
+  .term dd{font-size:13.8px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+
+  /* flashcards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;text-align:left;font-family:inherit;cursor:pointer;color:inherit;width:100%;transition:border-color .15s}
+  .qa:hover{border-color:var(--teal)}
+  .qa:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .qa .q{padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+  .qa .q .mark{flex:none;font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:600;margin-top:1px}
+  .qa .q .qt{font-size:14.5px;font-weight:600;line-height:1.4}
+  .qa .hint{margin-left:auto;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .28s ease;border-top:0 solid var(--line-soft)}
+  .qa[aria-expanded="true"] .a{max-height:400px;border-top-width:1px}
+  .qa .a-inner{padding:13px 16px 15px 39px;font-size:13.8px;color:var(--ink-soft);line-height:1.55}
+
+  .noresult{display:none;color:var(--ink-soft);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  .noresult.show{display:block}
+  footer.page{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.page b{color:var(--ink-soft)}
+
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .wrap{flex-direction:column}
+    nav{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+    .nav-links{display:none;margin-top:12px}
+    .nav-links.open{display:block}
+    .menu-btn{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+    main{padding:30px 20px 90px}
+    .cards,.points.two,.vp-meta{grid-template-columns:1fr}
+    .tbl{display:block;overflow-x:auto}
+    pre.cs{white-space:pre-wrap;overflow-wrap:break-word;font-size:12.7px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Model Binding &amp; Validation<br><span class="k">with Minimal APIs</span></div>
+    <span class="stack-tag">FIELD MANUAL · PART 2</span>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this manual…" aria-label="Search this manual" autocomplete="off">
+      <div class="search-meta" id="qmeta"></div>
+    </div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#iresult" class=""><span class="n">01</span>IResult &amp; responses</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#typed" class=""><span class="n">02</span>TypedResults</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#ladder" class=""><span class="n">03</span>The validation ladder</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#binding" class=""><span class="n">04</span>Model binding</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#asparams" class="active"><span class="n">05</span>Hints &amp; [AsParameters]</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#philosophy"><span class="n">06</span>Validation philosophy</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#annotations"><span class="n">07</span>Annotations &amp; validators</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#glossary"><span class="n">08</span>Glossary</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#recall"><span class="n">09</span>Self-check</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Sections</button>
+    <div class="nav-foot">Source: Dometrain — <i>Building Minimal APIs</i>, Part 2: Model Binding &amp; Validation. Summarised in my own words for study.</div>
+  </nav>
+
+  <main>
+    <!-- 01 -->
+    <section id="iresult">
+      <div class="eyebrow">Field manual · Minimal APIs · Part 2</div>
+      <h1>Control what you return — and what you accept.</h1>
+      <p class="lede">This is the meat of minimal APIs: shaping responses with <b>IResult</b>, binding incoming data to your parameters, and validating it well. Start with the return type — minimal APIs return an <code>IResult</code>, the lean equivalent of MVC's <code>IActionResult</code>.</p>
+
+      <table class="tbl" data-text="iresult default behavior return void task string dto model 200 ok plain text json serialize">
+        <thead><tr><th>If you return…</th><th>…you get</th></tr></thead>
+        <tbody>
+          <tr><td class="code">void / Task</td><td>an empty <b>200 OK</b></td></tr>
+          <tr><td class="code">string</td><td>200 OK + plain text</td></tr>
+          <tr><td class="code">a model / DTO</td><td>200 OK + the object serialized to JSON</td></tr>
+          <tr><td class="code">IResult</td><td><b>whatever you choose</b> — 200, 400, 404, …</td></tr>
+        </tbody>
+      </table>
+
+      <div class="define" data-text="use iresult everywhere flexibility return non success codes bad request 404 happy path 200">
+        <span class="label">Why IResult</span>
+        <p>The default mappings only ever give you a 200. Returning an <span class="key">IResult</span> lets one endpoint return both happy-path success <i>and</i> failure codes like <code>400</code> or <code>404</code>.</p>
+      </div>
+
+      <figure class="code" data-text="teapot 418 results text status code return anything custom response brew coffee">
+        <figcaption><span>You can return literally anything (the famous 418)</span><span class="tagm">C# · for fun</span></figcaption>
+        <pre class="cs" data-code="app.MapGet(&quot;/brew-coffee&quot;, () =&gt;
+    Results.Text(&quot;I&#39;m a teapot — can&#39;t brew coffee.&quot;, &quot;text/plain&quot;, statusCode: 418));">app.<span class="c-typ">MapGet</span>(<span class="c-str">"/brew-coffee"</span>, () =&gt;
+    <span class="c-typ">Results</span>.<span class="c-typ">Text</span>(<span class="c-str">"I'm a teapot — can't brew coffee."</span>, <span class="c-str">"text/plain"</span>, statusCode: 418));</pre>
+      </figure>
+      <p class="code-note">418 "I'm a teapot" is a long-running HTTP joke. The point: you fully compose the response — status code, content type, and body.</p>
+    </section>
+
+    <!-- 02 -->
+    <section id="typed">
+      <h2><span class="h2n">02</span>TypedResults</h2>
+      <p class="sec-sub">Since .NET 7 there's a strongly-typed companion to <code>Results</code>. Prefer it whenever you know the type you're returning.</p>
+      <figure class="code" data-text="typedresults ok notfound strongly typed generic infer customer net 7 compile time testing">
+        <figcaption><span>Results → TypedResults</span><span class="tagm">C# · .NET 7+</span></figcaption>
+        <pre class="cs" data-code="// TypedResults.Ok infers Ok&lt;Customer&gt; — the body type is known.
+app.MapGet(&quot;/customers/{id:guid}&quot;, async (Guid id, CustomerData data) =&gt;
+    await data.GetByIdAsync(id) is Customer customer
+        ? TypedResults.Ok(customer)
+        : TypedResults.NotFound());"><span class="c-com">// TypedResults.Ok infers Ok&lt;Customer&gt; — the body type is known.</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers/{id:guid}"</span>, <span class="c-kw">async</span> (<span class="c-typ">Guid</span> id, <span class="c-typ">CustomerData</span> data) =&gt;
+    <span class="c-kw">await</span> data.<span class="c-typ">GetByIdAsync</span>(id) <span class="c-kw">is</span> <span class="c-typ">Customer</span> customer
+        ? <span class="c-typ">TypedResults</span>.<span class="c-typ">Ok</span>(customer)
+        : <span class="c-typ">TypedResults</span>.<span class="c-typ">NotFound</span>());</pre>
+      </figure>
+      <div class="points two" style="margin-top:14px">
+        <div class="point" data-text="typedresults benefit compile time protection testability known body type">
+          <span class="dot"></span><div><h4>Why prefer it</h4><p>The return type is known at compile time, so endpoints are easier to test and you get more compile-time protection.</p></div>
+        </div>
+        <div class="point amberdot" data-text="typedresults no runtime difference same behavior">
+          <span class="dot"></span><div><h4>No runtime change</h4><p>It behaves exactly like <code>Results</code> at runtime — the win is purely at compile time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="ladder">
+      <h2><span class="h2n">03</span>The validation ladder</h2>
+      <p class="sec-sub">The course refactors validation from a quick inline check up to a reusable validator. Step through the rungs — each fixes a weakness of the one before.</p>
+
+      <div class="verbs" data-text="validation ladder badrequest problem details problemdetails validationproblem typedresults endpoint filter iendpointfilter data annotations refactor reusable">
+        <div class="verb-chips" id="vchips">
+          <button class="vchip active" data-step="l1"><span class="vm">L1</span>Inline check</button>
+          <button class="vchip" data-step="l2"><span class="vm">L2</span>Per-field</button>
+          <button class="vchip" data-step="l3"><span class="vm">L3</span>ProblemDetails</button>
+          <button class="vchip" data-step="l4"><span class="vm">L4</span>Filter method</button>
+          <button class="vchip" data-step="l5"><span class="vm">L5</span>Filter class</button>
+          <button class="vchip" data-step="l6"><span class="vm">L6</span>Annotations</button>
+        </div>
+
+        <div class="verb-panel show" id="vp-l1">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Does</span><span class="mv">Returns a 400 with a plain message.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">One message, no field info; can't list several problems.</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L1 — inline BadRequest</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="if (string.IsNullOrEmpty(customer.CompanyName))
+    return Results.BadRequest(&quot;Company name is required.&quot;);"><span class="c-kw">if</span> (<span class="c-kw">string</span>.<span class="c-typ">IsNullOrEmpty</span>(customer.<span class="c-typ">CompanyName</span>))
+    <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">BadRequest</span>(<span class="c-str">"Company name is required."</span>);</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-l2">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Improves</span><span class="mv">Says <i>which</i> field was wrong via an anonymous object.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">Ad-hoc shape — not a standard clients can rely on.</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L2 — per-field anonymous object</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="return Results.BadRequest(new { CompanyName = &quot;Company name is required.&quot; });"><span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">BadRequest</span>(<span class="c-kw">new</span> { <span class="c-typ">CompanyName</span> = <span class="c-str">"Company name is required."</span> });</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-l3">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Improves</span><span class="mv">Standard RFC ProblemDetails: type, title, status, errors.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">Still inline and duplicated across POST and PUT.</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L3 — Results.ValidationProblem</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="return Results.ValidationProblem(new Dictionary&lt;string, string[]&gt;
+{
+    [&quot;CompanyName&quot;] = [&quot;Company name is required.&quot;]
+});"><span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">ValidationProblem</span>(<span class="c-kw">new</span> <span class="c-typ">Dictionary</span>&lt;<span class="c-kw">string</span>, <span class="c-kw">string</span>[]&gt;
+{
+    [<span class="c-str">"CompanyName"</span>] = [<span class="c-str">"Company name is required."</span>]
+});</pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-l4">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Improves</span><span class="mv">Pulls validation out of the endpoint; attach in one line.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">Argument index differs per endpoint, so one helper each.</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L4 — helper-method endpoint filter</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="static async ValueTask&lt;object?&gt; ValidateAddCustomer(
+    EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+{
+    var customer = context.GetArgument&lt;Customer&gt;(0);   // index matters!
+
+    if (string.IsNullOrEmpty(customer.CompanyName))
+        return Results.ValidationProblem(new Dictionary&lt;string, string[]&gt;
+        {
+            [&quot;CompanyName&quot;] = [&quot;Company name is required.&quot;]
+        });
+
+    return await next(context);
+}
+
+// app.MapPost(&quot;/customers&quot;, ...).AddEndpointFilter(ValidateAddCustomer);"><span class="c-kw">static</span> <span class="c-kw">async</span> <span class="c-typ">ValueTask</span>&lt;<span class="c-kw">object</span>?&gt; <span class="c-typ">ValidateAddCustomer</span>(
+    <span class="c-typ">EndpointFilterInvocationContext</span> context, <span class="c-typ">EndpointFilterDelegate</span> next)
+{
+    <span class="c-kw">var</span> customer = context.<span class="c-typ">GetArgument</span>&lt;<span class="c-typ">Customer</span>&gt;(0);   <span class="c-com">// index matters!</span>
+
+    <span class="c-kw">if</span> (<span class="c-kw">string</span>.<span class="c-typ">IsNullOrEmpty</span>(customer.<span class="c-typ">CompanyName</span>))
+        <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">ValidationProblem</span>(<span class="c-kw">new</span> <span class="c-typ">Dictionary</span>&lt;<span class="c-kw">string</span>, <span class="c-kw">string</span>[]&gt;
+        {
+            [<span class="c-str">"CompanyName"</span>] = [<span class="c-str">"Company name is required."</span>]
+        });
+
+    <span class="c-kw">return</span> <span class="c-kw">await</span> next(context);
+}
+
+<span class="c-com">// app.MapPost("/customers", ...).AddEndpointFilter(ValidateAddCustomer);</span></pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-l5">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Improves</span><span class="mv">Finds the arg by <i>type</i>, so one validator covers every endpoint.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">Still attached per endpoint (libraries automate that later).</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L5 — IEndpointFilter class (one per model)</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="public class ValidateCustomer : IEndpointFilter
+{
+    public async ValueTask&lt;object?&gt; InvokeAsync(
+        EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        var customer = context.Arguments.OfType&lt;Customer&gt;().FirstOrDefault();
+
+        if (customer is not null &amp;&amp; string.IsNullOrEmpty(customer.CompanyName))
+            return Results.ValidationProblem(new Dictionary&lt;string, string[]&gt;
+            {
+                [&quot;CompanyName&quot;] = [&quot;Company name is required.&quot;]
+            });
+
+        return await next(context);
+    }
+}
+
+// .AddEndpointFilter&lt;ValidateCustomer&gt;() on both POST and PUT"><span class="c-kw">public</span> <span class="c-kw">class</span> <span class="c-typ">ValidateCustomer</span> : <span class="c-typ">IEndpointFilter</span>
+{
+    <span class="c-kw">public</span> <span class="c-kw">async</span> <span class="c-typ">ValueTask</span>&lt;<span class="c-kw">object</span>?&gt; <span class="c-typ">InvokeAsync</span>(
+        <span class="c-typ">EndpointFilterInvocationContext</span> context, <span class="c-typ">EndpointFilterDelegate</span> next)
+    {
+        <span class="c-kw">var</span> customer = context.<span class="c-typ">Arguments</span>.<span class="c-typ">OfType</span>&lt;<span class="c-typ">Customer</span>&gt;().<span class="c-typ">FirstOrDefault</span>();
+
+        <span class="c-kw">if</span> (customer <span class="c-kw">is</span> <span class="c-kw">not</span> <span class="c-kw">null</span> &amp;&amp; <span class="c-kw">string</span>.<span class="c-typ">IsNullOrEmpty</span>(customer.<span class="c-typ">CompanyName</span>))
+            <span class="c-kw">return</span> <span class="c-typ">Results</span>.<span class="c-typ">ValidationProblem</span>(<span class="c-kw">new</span> <span class="c-typ">Dictionary</span>&lt;<span class="c-kw">string</span>, <span class="c-kw">string</span>[]&gt;
+            {
+                [<span class="c-str">"CompanyName"</span>] = [<span class="c-str">"Company name is required."</span>]
+            });
+
+        <span class="c-kw">return</span> <span class="c-kw">await</span> next(context);
+    }
+}
+
+<span class="c-com">// .AddEndpointFilter&lt;ValidateCustomer&gt;() on both POST and PUT</span></pre></figure>
+        </div>
+
+        <div class="verb-panel" id="vp-l6">
+          <div class="vp-meta">
+            <div class="cell up"><span class="ml">Improves</span><span class="mv">Declarative rules; <code>.WithParameterValidation()</code> runs them.</span></div>
+            <div class="cell warn"><span class="ml">Weakness</span><span class="mv">Nothing runs automatically — you still wire it up.</span></div>
+          </div>
+          <figure class="code"><figcaption><span>L6 — data annotations + a NuGet package</span><span class="tagm">C# · illustrative</span></figcaption>
+          <pre class="cs" data-code="public record Customer(
+    Guid Id,
+    [Required, MinLength(10)] string CompanyName,
+    List&lt;Project&gt; Projects);
+
+// MinimalApis.Extensions (Damian Edwards) runs the annotations:
+app.MapPut(&quot;/customers/{id:guid}&quot;, /* ... */).WithParameterValidation();"><span class="c-kw">public</span> <span class="c-kw">record</span> <span class="c-typ">Customer</span>(
+    <span class="c-typ">Guid</span> <span class="c-typ">Id</span>,
+    [<span class="c-typ">Required</span>, <span class="c-typ">MinLength</span>(10)] <span class="c-kw">string</span> <span class="c-typ">CompanyName</span>,
+    <span class="c-typ">List</span>&lt;<span class="c-typ">Project</span>&gt; <span class="c-typ">Projects</span>);
+
+<span class="c-com">// MinimalApis.Extensions (Damian Edwards) runs the annotations:</span>
+app.<span class="c-typ">MapPut</span>(<span class="c-str">"/customers/{id:guid}"</span>, /* ... */).<span class="c-typ">WithParameterValidation</span>();</pre></figure>
+        </div>
+      </div>
+      <p class="code-note">Snippets are illustrative, tidied from the live-coded refactor. Each rung returns a <i>problem</i> — never throws.</p>
+    </section>
+
+    <!-- 04 -->
+    <section id="binding">
+      <h2><span class="h2n">04</span>Model binding</h2>
+      <p class="sec-sub"><b>Model binding</b> is how ASP.NET Core takes the pieces of an incoming request and fills your endpoint's parameters. It pulls from several sources.</p>
+      <div class="points two">
+        <div class="point" data-text="model binding source route values id template">
+          <span class="dot"></span><div><h4>Route values</h4><p>Tokens like <code>{id}</code> in the path.</p></div>
+        </div>
+        <div class="point" data-text="model binding source query string count color matching names">
+          <span class="dot"></span><div><h4>Query string</h4><p><code>?count=10&amp;color=blue</code>, bound to matching parameter names.</p></div>
+        </div>
+        <div class="point" data-text="model binding source request headers values">
+          <span class="dot"></span><div><h4>Headers</h4><p>Request header values are fair game too.</p></div>
+        </div>
+        <div class="point" data-text="model binding source body json post put complex type">
+          <span class="dot"></span><div><h4>The body</h4><p>JSON, usually for POST/PUT — the complex type.</p></div>
+        </div>
+        <div class="point" data-text="model binding source dependency injection services registered">
+          <span class="dot"></span><div><h4>DI services</h4><p>Registered services are supplied from the container.</p></div>
+        </div>
+        <div class="point amberdot" data-text="model binding source custom behavior bindasync">
+          <span class="dot"></span><div><h4>Custom binders</h4><p>You can define your own binding behaviour when needed.</p></div>
+        </div>
+      </div>
+
+      <div class="subhead">Simple types, optionals &amp; defaults</div>
+      <figure class="code" data-text="simple type tryparse string out bool optional nullable default value c sharp 12 net 8">
+        <figcaption><span>What makes a type bindable, and how to default it</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="// A type is a bindable &quot;simple type&quot; if it has a TryParse:
+public static bool TryParse(string? value, out MyType result) { /* ... */ }
+
+// Optional — use a nullable type:
+app.MapGet(&quot;/customers&quot;, (int? count) =&gt; /* count may be null */);
+
+// Default value (C# 12 / .NET 8) — no null-check needed:
+app.MapGet(&quot;/customers&quot;, (int count = 10) =&gt; /* count defaults to 10 */);"><span class="c-com">// A type is a bindable "simple type" if it has a TryParse:</span>
+<span class="c-kw">public</span> <span class="c-kw">static</span> <span class="c-kw">bool</span> <span class="c-typ">TryParse</span>(<span class="c-kw">string</span>? value, <span class="c-kw">out</span> <span class="c-typ">MyType</span> result) { /* ... */ }
+
+<span class="c-com">// Optional — use a nullable type:</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers"</span>, (<span class="c-kw">int</span>? count) =&gt; /* count may be <span class="c-kw">null</span> */);
+
+<span class="c-com">// Default value (C# 12 / .NET 8) — no null-check needed:</span>
+app.<span class="c-typ">MapGet</span>(<span class="c-str">"/customers"</span>, (<span class="c-kw">int</span> count = 10) =&gt; /* count defaults to 10 */);</pre>
+      </figure>
+
+      <div class="define" data-text="well known types httpcontext httprequest httpresponse cancellation token claims principal iformfile stream pipereader file upload">
+        <span class="label">Always available to ask for</span>
+        <p><code>HttpContext</code>, <code>HttpRequest</code>/<code>HttpResponse</code>, <code>CancellationToken</code>, <code>ClaimsPrincipal</code> (auth) — plus <code>IFormFile</code> for uploads and <code>Stream</code>/<code>PipeReader</code> for large payloads.</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="asparams">
+      <h2><span class="h2n">05</span>Binding hints &amp; <code>[AsParameters]</code></h2>
+      <p class="sec-sub">Attributes can make binding explicit, and <code>[AsParameters]</code> can bundle several parameters into one type.</p>
+      <div class="points">
+        <div class="point" data-text="from route from body attributes hints explicit binding only when needed default">
+          <span class="dot"></span><div><h4>Hints — only if you need them</h4><p><code>[FromRoute]</code>, <code>[FromBody]</code>, etc. force a source. These are already the defaults, so usually unnecessary — handy as occasional hints.</p></div>
+        </div>
+        <div class="point amberdot" data-text="asparameters as parameters net 7 group parameters object record struct shorter signature metadata validation">
+          <span class="dot"></span><div><h4><code>[AsParameters]</code> (.NET 7)</h4><p>Bundle a handler's parameters onto a type. Shortens the signature, and gives one place to hang metadata — and, later, validation.</p></div>
+        </div>
+      </div>
+      <figure class="code" data-text="asparameters as parameters record struct put request from route id customer customerdata request.data request.id">
+        <figcaption><span>Grouping parameters with [AsParameters]</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="public readonly record struct PutRequest(
+    [FromRoute] Guid Id, Customer Customer, CustomerData Data);
+
+app.MapPut(&quot;/customers/{id:guid}&quot;, async ([AsParameters] PutRequest request) =&gt;
+{
+    // reference request.Id, request.Customer, request.Data
+});"><span class="c-kw">public</span> <span class="c-kw">readonly</span> <span class="c-kw">record</span> <span class="c-kw">struct</span> <span class="c-typ">PutRequest</span>(
+    [<span class="c-typ">FromRoute</span>] <span class="c-typ">Guid</span> <span class="c-typ">Id</span>, <span class="c-typ">Customer</span> <span class="c-typ">Customer</span>, <span class="c-typ">CustomerData</span> <span class="c-typ">Data</span>);
+
+app.<span class="c-typ">MapPut</span>(<span class="c-str">"/customers/{id:guid}"</span>, <span class="c-kw">async</span> ([<span class="c-typ">AsParameters</span>] <span class="c-typ">PutRequest</span> request) =&gt;
+{
+    <span class="c-com">// reference request.Id, request.Customer, request.Data</span>
+});</pre>
+      </figure>
+    </section>
+
+    <!-- 06 -->
+    <section id="philosophy">
+      <h2><span class="h2n">06</span>Validation philosophy</h2>
+      <p class="sec-sub">A short but important mental model that shapes every approach above.</p>
+      <div class="define amber" data-text="validation invalid expected not exceptional do not throw exceptions anti pattern expensive performance return problem">
+        <span class="label">The rule</span>
+        <p>Invalid input is <b>expected, not exceptional</b> — so return a problem, don't throw. Using exceptions for validation is an anti-pattern: expensive, slow, and simply not an exceptional situation.</p>
+      </div>
+      <div class="points two">
+        <div class="point" data-text="validation sanitize inputs prevent garbage database security correct format ranges">
+          <span class="dot"></span><div><h4>Why validate</h4><p>Sanitise inputs so garbage never reaches the database; enforce correct formats and ranges — there's a security angle too.</p></div>
+        </div>
+        <div class="point" data-text="validation normal code path return problem no exceptions every approach">
+          <span class="dot"></span><div><h4>Notice the pattern</h4><p>Every approach on the ladder <i>returns</i> a problem through normal code paths. None of them throw.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section id="annotations">
+      <h2><span class="h2n">07</span>Annotations &amp; validators</h2>
+      <p class="sec-sub">Data annotations declare rules on your types — but minimal APIs run nothing for you. You choose the engine.</p>
+      <div class="points">
+        <div class="point" data-text="data annotations required stringlength minlength maxlength range regularexpression emailaddress phone creditcard url system componentmodel">
+          <span class="dot"></span><div><h4>The annotation catalogue</h4><p>From <code>System.ComponentModel.DataAnnotations</code>: <code>[Required]</code>, <code>[StringLength]</code>/<code>[MinLength]</code>/<code>[MaxLength]</code>, <code>[Range]</code>, <code>[RegularExpression]</code>, and shape-checkers <code>[EmailAddress]</code>, <code>[Phone]</code>, <code>[CreditCard]</code>, <code>[Url]</code> (they verify format, not real existence).</p></div>
+        </div>
+        <div class="point amberdot" data-text="minimal apis no automatic validation by design wire it up yourself">
+          <span class="dot"></span><div><h4>Nothing runs by default</h4><p>By design, minimal APIs do <b>no</b> validation on their own — so the team doesn't lock you into one engine. You wire it up.</p></div>
+        </div>
+        <div class="point" data-text="ivalidatableobject custom validation validate method as parameters type">
+          <span class="dot"></span><div><h4>Custom rules: <code>IValidatableObject</code></h4><p>Implement it on your (often <code>[AsParameters]</code>) type to add hand-written rules — e.g. "company name can't be NimblePros".</p></div>
+        </div>
+        <div class="point" data-text="minimalapis extensions damian edwards withparametervalidation nuget fluentvalidation de facto standard">
+          <span class="dot"></span><div><h4>Libraries that help</h4><p><b>MinimalApis.Extensions</b> (Damian Edwards) adds <code>.WithParameterValidation()</code> to run annotations. <b>FluentValidation</b> is the de-facto-standard validation package.</p></div>
+        </div>
+      </div>
+
+      <figure class="code" data-text="ivalidatableobject validate validationresult validationcontext custom rule nimblepros yield return nameof">
+        <figcaption><span>Custom validation with IValidatableObject</span><span class="tagm">C# · illustrative</span></figcaption>
+        <pre class="cs" data-code="public readonly record struct PutRequest(
+    [FromRoute] Guid Id, Customer Customer, CustomerData Data) : IValidatableObject
+{
+    public IEnumerable&lt;ValidationResult&gt; Validate(ValidationContext context)
+    {
+        if (Customer.CompanyName == &quot;NimblePros&quot;)
+            yield return new ValidationResult(
+                &quot;Company name cannot be NimblePros.&quot;,
+                [nameof(Customer.CompanyName)]);
+    }
+}"><span class="c-kw">public</span> <span class="c-kw">readonly</span> <span class="c-kw">record</span> <span class="c-kw">struct</span> <span class="c-typ">PutRequest</span>(
+    [<span class="c-typ">FromRoute</span>] <span class="c-typ">Guid</span> <span class="c-typ">Id</span>, <span class="c-typ">Customer</span> <span class="c-typ">Customer</span>, <span class="c-typ">CustomerData</span> <span class="c-typ">Data</span>) : <span class="c-typ">IValidatableObject</span>
+{
+    <span class="c-kw">public</span> <span class="c-typ">IEnumerable</span>&lt;<span class="c-typ">ValidationResult</span>&gt; <span class="c-typ">Validate</span>(<span class="c-typ">ValidationContext</span> context)
+    {
+        <span class="c-kw">if</span> (<span class="c-typ">Customer</span>.<span class="c-typ">CompanyName</span> == <span class="c-str">"NimblePros"</span>)
+            <span class="c-kw">yield</span> <span class="c-kw">return</span> <span class="c-kw">new</span> <span class="c-typ">ValidationResult</span>(
+                <span class="c-str">"Company name cannot be NimblePros."</span>,
+                [<span class="c-kw">nameof</span>(<span class="c-typ">Customer</span>.<span class="c-typ">CompanyName</span>)]);
+    }
+}</pre>
+      </figure>
+    </section>
+
+    <!-- 08 -->
+    <section id="glossary">
+      <h2><span class="h2n">08</span>Glossary</h2>
+      <p class="sec-sub">The terms from Part 2, in one place. Use the sidebar search to jump to one.</p>
+      <dl class="terms">
+        <div class="term" data-text="iresult abstraction return type minimal api iactionresult mvc">
+          <div class="t-row"><dt>IResult</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#iresult">01 →</a></div>
+          <dd>The return abstraction for a minimal-API endpoint — the lean equivalent of MVC's <code>IActionResult</code>.</dd>
+        </div>
+        <div class="term" data-text="typedresults strongly typed generic net 7 ok notfound compile time">
+          <div class="t-row"><dt>TypedResults</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#typed">02 →</a></div>
+          <dd>Strongly-typed result helpers (.NET 7+); the body type is known at compile time. Prefer over <code>Results</code> when you know the type.</dd>
+        </div>
+        <div class="term" data-text="problemdetails rfc standard validation error type title status errors">
+          <div class="t-row"><dt>ProblemDetails</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#ladder">03 →</a></div>
+          <dd>A standard (RFC) error body — type, title, status, and an errors map — that clients understand.</dd>
+        </div>
+        <div class="term" data-text="results validationproblem dictionary string array errors bad request">
+          <div class="t-row"><dt>ValidationProblem</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#ladder">03 →</a></div>
+          <dd><code>Results.ValidationProblem</code> returns ProblemDetails from a <code>Dictionary&lt;string, string[]&gt;</code> of field errors.</dd>
+        </div>
+        <div class="term" data-text="endpoint filter run around endpoint validate call next addendpointfilter">
+          <div class="t-row"><dt>Endpoint filter</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#ladder">03 →</a></div>
+          <dd>Logic that runs around an endpoint (validate, then call <code>next</code>); attached with <code>.AddEndpointFilter(...)</code>.</dd>
+        </div>
+        <div class="term" data-text="iendpointfilter class invokeasync one per model oftype firstordefault">
+          <div class="t-row"><dt>IEndpointFilter</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#ladder">03 →</a></div>
+          <dd>A reusable filter class; finds its argument by type, so one validator covers many endpoints.</dd>
+        </div>
+        <div class="term" data-text="model binding request data parameters route query header body services">
+          <div class="t-row"><dt>Model binding</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#binding">04 →</a></div>
+          <dd>Filling endpoint parameters from request data — route, query string, headers, body, DI, or custom binders.</dd>
+        </div>
+        <div class="term" data-text="simple type tryparse string out bool bindable">
+          <div class="t-row"><dt>Simple type / TryParse</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#binding">04 →</a></div>
+          <dd>A type bindable from a string because it has a <code>TryParse</code>; add one to make your own type bindable.</dd>
+        </div>
+        <div class="term" data-text="well known types httpcontext cancellation token claims principal iformfile stream">
+          <div class="t-row"><dt>Well-known types</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#binding">04 →</a></div>
+          <dd>Types always available to a handler: <code>HttpContext</code>, <code>CancellationToken</code>, <code>ClaimsPrincipal</code>, <code>IFormFile</code>, streams.</dd>
+        </div>
+        <div class="term" data-text="asparameters as parameters net 7 group parameters record struct metadata">
+          <div class="t-row"><dt>[AsParameters]</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#asparams">05 →</a></div>
+          <dd>Bundles several handler parameters onto one type (often a record struct) for a shorter signature and a home for metadata.</dd>
+        </div>
+        <div class="term" data-text="data annotations required stringlength range emailaddress url system componentmodel">
+          <div class="t-row"><dt>Data annotations</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#annotations">07 →</a></div>
+          <dd>Declarative validation attributes like <code>[Required]</code>, <code>[StringLength]</code>, <code>[Range]</code>, <code>[EmailAddress]</code>.</dd>
+        </div>
+        <div class="term" data-text="ivalidatableobject custom validation validate method rules">
+          <div class="t-row"><dt>IValidatableObject</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#annotations">07 →</a></div>
+          <dd>An interface for hand-written validation rules on a type, beyond what annotations express.</dd>
+        </div>
+        <div class="term" data-text="minimalapis extensions withparametervalidation fluentvalidation nuget damian edwards">
+          <div class="t-row"><dt>Validation libraries</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#annotations">07 →</a></div>
+          <dd>MinimalApis.Extensions (<code>.WithParameterValidation()</code>) runs annotations; FluentValidation is the popular standard.</dd>
+        </div>
+        <div class="term" data-text="no automatic validation minimal apis wire up yourself by design">
+          <div class="t-row"><dt>"Nothing is automatic"</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/minimal-apis-binding-validation-field-manual.html#annotations">07 →</a></div>
+          <dd>Minimal APIs run no validation by design; every approach must be wired up by you.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 09 -->
+    <section id="recall">
+      <h2><span class="h2n">09</span>Self-check</h2>
+      <p class="sec-sub">Active recall beats re-reading. Answer out loud, then tap a card to check. Search filters these too.</p>
+      <div class="cards" id="cards">
+        <button class="qa" aria-expanded="false" data-text="minimal api return iresult abstraction iactionresult">
+          <span class="q"><span class="mark">Q1</span><span class="qt">What does a minimal-API endpoint return, and what's it called?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">An <code>IResult</code> — the minimal-API equivalent of MVC's <code>IActionResult</code>.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="default behavior void task string dto 200 plain text json">
+          <span class="q"><span class="mark">Q2</span><span class="qt">Without IResult, what do void/Task, a string, and a DTO return?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">An empty 200; 200 + plain text; and 200 + the object serialized to JSON.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="why iresult flexibility non success codes 400 404">
+          <span class="q"><span class="mark">Q3</span><span class="qt">Why return an IResult instead of the raw type?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Flexibility — one endpoint can return failure codes (400, 404) as well as the happy-path 200.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="typedresults strongly typed net 7 testing compile time">
+          <span class="q"><span class="mark">Q4</span><span class="qt">What are TypedResults, and when do you prefer them?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Strongly-typed result helpers (.NET 7+) — prefer them whenever you know the return type, for testability and compile-time safety. Same runtime behavior.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="validation error format problemdetails rfc standard clients understand">
+          <span class="q"><span class="mark">Q5</span><span class="qt">What's the recommended validation-error format, and why?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">ProblemDetails (an RFC standard) via <code>Results.ValidationProblem</code> — type, title, status, errors that clients understand.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="endpoint filter attach addendpointfilter validate call next">
+          <span class="q"><span class="mark">Q6</span><span class="qt">What's an endpoint filter, and how do you attach one?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Logic that runs around an endpoint (validate, then call <code>next</code>); attach it with <code>.AddEndpointFilter(...)</code>.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="getargument index gotcha helper method post 0 put 1 one per endpoint">
+          <span class="q"><span class="mark">Q7</span><span class="qt">What's the gotcha with a helper-method filter using <code>GetArgument&lt;T&gt;(index)</code>?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The argument index differs per endpoint (customer is index 0 on POST, 1 on PUT) — so you need one helper per endpoint.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="iendpointfilter class oftype firstordefault find argument by type one validator">
+          <span class="q"><span class="mark">Q8</span><span class="qt">How does an <code>IEndpointFilter</code> class avoid that?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">It finds the argument by type — <code>context.Arguments.OfType&lt;Customer&gt;().FirstOrDefault()</code> — so one validator covers every endpoint.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="model binding process request data bind parameters model types">
+          <span class="q"><span class="mark">Q9</span><span class="qt">What is model binding?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The process of taking request data and binding it to your endpoint's parameters / model types.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="binding sources route query header body services custom">
+          <span class="q"><span class="mark">Q10</span><span class="qt">Name the model-binding sources.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Route values, query string, headers, the body (JSON), DI services, and custom binders.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="simple type tryparse string out bool bindable own type">
+          <span class="q"><span class="mark">Q11</span><span class="qt">What makes a type a bindable "simple type"?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">It has a <code>TryParse</code> — <code>static bool TryParse(string, out T)</code>. Add one to make your own type bindable.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="optional nullable default value int count 10 c sharp 12 net 8">
+          <span class="q"><span class="mark">Q12</span><span class="qt">How do you make a parameter optional, or give it a default?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">A nullable type (<code>int?</code>) makes it optional; a default value (<code>int count = 10</code>) since C# 12 / .NET 8 avoids null-checks.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="as parameters group parameters type record struct shorter signature metadata">
+          <span class="q"><span class="mark">Q13</span><span class="qt">What does <code>[AsParameters]</code> do?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Bundles several endpoint parameters onto one type (e.g. a record struct) — shorter signature, plus a home for metadata and validation.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="why not throw exceptions validation expected not exceptional expensive return problem">
+          <span class="q"><span class="mark">Q14</span><span class="qt">Why not throw exceptions for validation?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Invalid input is expected, not exceptional; exceptions are expensive and overkill — return a problem instead.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="data annotations automatic minimal apis no validation by design wire up ivalidatableobject withparametervalidation">
+          <span class="q"><span class="mark">Q15</span><span class="qt">Do data annotations run automatically in minimal APIs?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">No — minimal APIs do no validation by design. You wire it up (IValidatableObject, <code>.WithParameterValidation()</code>, or FluentValidation).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="fluentvalidation de facto standard validation nuget package">
+          <span class="q"><span class="mark">Q16</span><span class="qt">What's the de-facto-standard validation NuGet package?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">FluentValidation — by far the most popular choice for validation in ASP.NET Core.</span></span>
+        </button>
+      </div>
+      <div class="noresult" id="noresult">No matches. <a id="clearLink" style="color:var(--teal);cursor:pointer;text-decoration:underline">Clear search</a> to see everything again.</div>
+    </section>
+
+    <footer class="page">
+      <b>About this manual.</b> A study summary of Part 2 (Model Binding &amp; Validation) of Dometrain's <i>Building Minimal APIs</i> module, written in my own words for reinforcement — not a transcript. Code snippets are illustrative, tidied from the live-coded demo.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* C# highlighter (escapes HTML first, then tokenises) */
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var KW = /^(public|private|protected|internal|sealed|record|class|struct|interface|enum|readonly|static|async|await|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace|is|not|with|params|default|out|in|as|yield|int|string|bool|double|float|decimal|long|short|byte|char|object)$/;
+  function highlight(code){
+    code = esc(code);
+    var token = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b[A-Za-z_][A-Za-z0-9_]*\b/g;
+    return code.replace(token, function(m){
+      if(m.indexOf("//")===0) return '<span class="c-com">'+m+'</span>';
+      if(m.charAt(0)==='"') return '<span class="c-str">'+m+'</span>';
+      if(KW.test(m)) return '<span class="c-kw">'+m+'</span>';
+      if(/^[A-Z]/.test(m)) return '<span class="c-typ">'+m+'</span>';
+      return m;
+    });
+  }
+  document.querySelectorAll('pre.cs[data-code]').forEach(function(pre){
+    pre.innerHTML = highlight(pre.getAttribute('data-code'));
+  });
+
+  /* flashcards */
+  document.querySelectorAll('.qa').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.setAttribute('aria-expanded', card.getAttribute('aria-expanded')==='true' ? 'false':'true');
+    });
+  });
+
+  /* validation ladder explorer */
+  var vchips = Array.prototype.slice.call(document.querySelectorAll('.vchip'));
+  vchips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      vchips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var st = chip.getAttribute('data-step');
+      document.querySelectorAll('.verb-panel').forEach(function(p){
+        p.classList.toggle('show', p.id === 'vp-' + st);
+      });
+    });
+  });
+
+  /* search */
+  var input = document.getElementById('q');
+  var meta = document.getElementById('qmeta');
+  var noresult = document.getElementById('noresult');
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-text]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  function clearSearch(){ input.value=''; runSearch(); input.focus(); }
+  function runSearch(){
+    var qv = input.value.trim().toLowerCase();
+    if(!qv){
+      units.forEach(function(u){ u.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      meta.textContent=''; noresult.classList.remove('show'); return;
+    }
+    var hits = 0;
+    units.forEach(function(u){
+      var match = u.getAttribute('data-text').indexOf(qv) !== -1;
+      u.classList.toggle('hidden', !match); if(match) hits++;
+    });
+    sections.forEach(function(s){
+      var owned = s.querySelectorAll('[data-text]');
+      if(owned.length===0){ s.classList.add('hidden'); return; }
+      var anyVisible = Array.prototype.some.call(owned, function(u){ return !u.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !anyVisible);
+    });
+    meta.innerHTML = hits + ' match' + (hits===1?'':'es') + ' · <a id="clr">clear</a>';
+    var clr = document.getElementById('clr'); if(clr) clr.addEventListener('click', clearSearch);
+    noresult.classList.toggle('show', hits===0);
+  }
+  input.addEventListener('input', runSearch);
+  var clearLink = document.getElementById('clearLink');
+  if(clearLink) clearLink.addEventListener('click', clearSearch);
+
+  /* scroll-spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  function spy(){
+    var y = window.scrollY + 90, current = ids[0];
+    for(var i=0;i<ids.length;i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.classList.contains('hidden') && el.offsetTop <= y) current = ids[i];
+    }
+    if((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4){
+      for(var j=ids.length-1;j>=0;j--){
+        var le = document.getElementById(ids[j]);
+        if(le && !le.classList.contains('hidden')){ current = ids[j]; break; }
+      }
+    }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){ if(!ticking){ window.requestAnimationFrame(function(){ spy(); ticking=false; }); ticking=true; } });
+  spy();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){ var open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open?'true':'false'); });
+  navLinks.addEventListener('click', function(e){ if(e.target.tagName==='A' && window.innerWidth<=860){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+
+
+</body></html>

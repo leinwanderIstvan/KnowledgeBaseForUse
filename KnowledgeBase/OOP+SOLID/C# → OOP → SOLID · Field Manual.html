@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#worked -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# → OOP → SOLID · Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./C# → OOP → SOLID · Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f0e6;
+    --paper-2:#efe9db;
+    --card:#fbf8f1;
+    --ink:#1e2629;
+    --ink-soft:#4f5b60;
+    --ink-faint:#7c878c;
+    --teal-deep:#0c5249;
+    --teal:#11857a;
+    --teal-bright:#27b3a2;
+    --rust:#b1522a;
+    --amber:#c98a1e;
+    --line:rgba(30,38,41,.12);
+    --line-strong:rgba(30,38,41,.22);
+    --code-bg:#19211f;
+    --code-ink:#d8e2dd;
+    --code-com:#6f8079;
+    --code-key:#5fd3b6;
+    --code-type:#7fb2ff;
+    --code-str:#e0b96a;
+    --code-num:#d98c7a;
+    --shadow:0 1px 2px rgba(30,38,41,.06),0 8px 24px rgba(30,38,41,.07);
+    --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal-bright);color:#06201c}
+
+  /* ---------- Layout ---------- */
+  .shell{display:grid;grid-template-columns:262px minmax(0,1fr);gap:0;max-width:1240px;margin:0 auto}
+  .sidebar{
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:34px 22px 40px;border-right:1px solid var(--line);
+    background:linear-gradient(180deg,var(--paper-2),var(--paper));
+  }
+  .content{padding:0 clamp(20px,5vw,72px)}
+  main{max-width:var(--maxw);margin:0 auto;padding-bottom:120px}
+
+  /* ---------- Sidebar nav ---------- */
+  .brandmark{font-family:'Fraunces',serif;font-weight:600;font-size:1.18rem;letter-spacing:-.01em;line-height:1.15;margin:0 0 4px}
+  .brandmark em{font-style:italic;color:var(--teal)}
+  .brand-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:26px}
+  nav.toc{font-size:.86rem}
+  nav.toc a{display:block;color:var(--ink-soft);text-decoration:none;padding:5px 10px;border-radius:7px;border-left:2px solid transparent;transition:all .16s ease}
+  nav.toc a:hover{color:var(--ink);background:rgba(17,133,122,.07)}
+  nav.toc a.active{color:var(--teal-deep);background:rgba(17,133,122,.12);border-left-color:var(--teal);font-weight:600}
+  nav.toc .grp{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin:20px 0 6px;padding-left:10px;font-weight:600}
+  nav.toc a.sub{padding-left:22px;font-size:.82rem}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 36px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:20px}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.3rem,5.4vw,3.5rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px}
+  h1 .chain{display:inline-flex;align-items:baseline;gap:.18em;flex-wrap:wrap}
+  h1 .lk{color:var(--teal)}
+  h1 .arr{color:var(--ink-faint);font-family:'Hanken Grotesk',sans-serif;font-weight:400;font-size:.62em}
+  .lede{font-size:1.16rem;color:var(--ink-soft);max-width:42ch;line-height:1.6}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .pill{font-size:.74rem;font-family:'JetBrains Mono',monospace;letter-spacing:.02em;color:var(--teal-deep);background:rgba(17,133,122,.1);border:1px solid rgba(17,133,122,.22);padding:4px 11px;border-radius:100px}
+
+  /* ---------- The map ---------- */
+  .map{margin:40px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:var(--shadow)}
+  .map-h{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:600;margin:0 0 4px}
+  .map-sub{font-size:.88rem;color:var(--ink-faint);margin:0 0 22px}
+  .layers{display:grid;gap:14px}
+  .layer{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+  .layer-tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:7px;text-align:center;font-weight:500}
+  .l1 .layer-tag{background:var(--ink)}
+  .l2 .layer-tag{background:var(--teal)}
+  .l3 .layer-tag{background:var(--rust)}
+  .layer-body strong{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;display:block;margin-bottom:2px}
+  .layer-body span{font-size:.88rem;color:var(--ink-soft)}
+  .map-flow{text-align:center;color:var(--ink-faint);font-size:1.3rem;line-height:1;margin:2px 0}
+  .map-note{margin:20px 0 0;font-size:.9rem;color:var(--ink-soft);padding-top:18px;border-top:1px dashed var(--line-strong)}
+  .map-note b{color:var(--teal-deep);font-weight:600}
+
+  /* ---------- Sections ---------- */
+  section{padding:54px 0 8px;scroll-margin-top:24px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--teal);letter-spacing:.06em;font-weight:500}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.25rem);line-height:1.1;letter-spacing:-.015em;margin:6px 0 14px}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.32rem;letter-spacing:-.01em;margin:38px 0 10px}
+  h4{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:1rem;margin:26px 0 8px;letter-spacing:.01em}
+  p{margin:0 0 16px}
+  .section-lede{font-size:1.08rem;color:var(--ink-soft);max-width:56ch}
+  strong{font-weight:600;color:var(--ink)}
+  a.inline{color:var(--teal-deep);text-decoration:underline;text-decoration-color:rgba(17,133,122,.35);text-underline-offset:2px}
+
+  /* ---------- Pillar cards ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .pcard .pk{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:500}
+  .pcard h4{margin:6px 0 8px;font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600}
+  .pcard p{font-size:.92rem;color:var(--ink-soft);margin:0}
+  .pcard .ctab{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  .ctag{font-family:'JetBrains Mono',monospace;font-size:.7rem;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft);padding:3px 8px;border-radius:6px}
+
+  /* ---------- Construct → pillar table ---------- */
+  .tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+  thead th{background:var(--paper-2);text-align:left;padding:11px 14px;font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);border-bottom:1px solid var(--line-strong)}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  td code,.section-lede code,p code,li code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:rgba(17,133,122,.09);color:var(--teal-deep);padding:1px 5px;border-radius:5px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .d-enc{background:#11857a}.d-abs{background:#7a55c9}.d-inh{background:#c98a1e}.d-poly{background:#b1522a}
+
+  /* ---------- Code blocks ---------- */
+  pre{margin:16px 0;background:var(--code-bg);border-radius:12px;padding:18px 20px;overflow-x:auto;border:1px solid #2a3431;position:relative}
+  pre code{font-family:'JetBrains Mono',monospace;font-size:.84rem;line-height:1.65;color:var(--code-ink);white-space:pre;display:block}
+  .code-cap{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:18px 0 -8px;padding-left:2px}
+  .tok-com{color:var(--code-com);font-style:italic}
+  .tok-key{color:var(--code-key)}
+  .tok-type{color:var(--code-type)}
+  .tok-str{color:var(--code-str)}
+  .tok-num{color:var(--code-num)}
+
+  /* ---------- Before/After ---------- */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+  .ba .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .ba .col-h{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:9px 14px}
+  .ba .bad .col-h{background:rgba(177,82,42,.12);color:var(--rust)}
+  .ba .good .col-h{background:rgba(17,133,122,.12);color:var(--teal-deep)}
+  .ba pre{margin:0;border:none;border-radius:0;background:var(--code-bg)}
+
+  /* ---------- Callouts ---------- */
+  .note{display:grid;grid-template-columns:auto 1fr;gap:13px;margin:22px 0;padding:16px 18px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line);font-size:.93rem}
+  .note .ic{font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;color:var(--teal);line-height:1.3}
+  .note.warn{background:rgba(177,82,42,.07);border-color:rgba(177,82,42,.25)}
+  .note.warn .ic{color:var(--rust)}
+  .note p{margin:0}
+  .note strong{color:inherit}
+
+  /* ---------- SOLID anchor strip ---------- */
+  .solid-key{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;margin:8px 0 18px;padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .solid-letter{font-family:'Fraunces',serif;font-weight:700;font-size:2.1rem;color:var(--teal);line-height:1;text-align:center}
+  .solid-key .lean{font-size:.82rem;color:var(--ink-faint);margin-top:6px}
+  .solid-key .lean b{color:var(--teal-deep);font-weight:600}
+
+  /* ---------- Flashcards ---------- */
+  .deck-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .deck-count{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ink-faint)}
+  .deck{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+  .flip{background:none;border:none;padding:0;font:inherit;text-align:left;cursor:pointer;perspective:1000px;min-height:148px}
+  .flip-inner{position:relative;width:100%;height:100%;min-height:148px;transition:transform .5s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .flip[aria-pressed="true"] .flip-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:13px;padding:18px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .face.q{background:var(--card)}
+  .face.a{background:var(--teal-deep);color:#eafaf6;transform:rotateY(180deg);border-color:var(--teal-deep)}
+  .face .lab{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;opacity:.7}
+  .face.q .lab{color:var(--teal)}
+  .face .txt{font-size:.95rem;line-height:1.45}
+  .face.q .txt{font-family:'Fraunces',serif;font-weight:500;font-size:1.02rem;color:var(--ink)}
+  .face.a code{background:rgba(255,255,255,.16);color:#bff3e8;padding:1px 5px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.86em}
+  .flip:focus-visible{outline:3px solid var(--teal-bright);outline-offset:3px;border-radius:13px}
+
+  /* ---------- Decision list ---------- */
+  ul.clean{list-style:none;padding:0;margin:16px 0}
+  ul.clean li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"→";position:absolute;left:2px;color:var(--teal);font-weight:600}
+  ul.clean li b{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--ink-faint);font-size:.86rem}
+  footer b{color:var(--ink-soft)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .shell{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:20px}
+    nav.toc{column-count:2;column-gap:18px}
+    nav.toc .grp{break-inside:avoid}
+    .pillars,.deck,.ba{grid-template-columns:1fr}
+    .layer{grid-template-columns:90px 1fr;gap:12px}
+    .hero{padding:44px 0 30px}
+  }
+  :focus-visible{outline:3px solid var(--teal-bright);outline-offset:2px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <p class="brandmark">The Connected<br><em>Field Manual</em></p>
+    <p class="brand-sub">C# · OOP · SOLID</p>
+    <nav class="toc" id="toc">
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#top" class="">Overview</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#map" class="">The map</a>
+      <div class="grp">Part I · C# → OOP</div>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#pillars" class="sub">The four pillars</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#catalog" class="sub">Construct catalog</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#encapsulation" class="sub">Encapsulation</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#abstraction" class="sub">Abstraction</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#inheritance" class="sub">Inheritance</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#polymorphism" class="sub">Polymorphism</a>
+      <div class="grp">Part II · OOP → SOLID</div>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#solid" class="sub">Why SOLID exists</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#srp" class="sub">S · Single Responsibility</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#ocp" class="sub">O · Open/Closed</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#lsp" class="sub">L · Liskov</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#isp" class="sub">I · Interface Segregation</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#dip" class="sub">D · Dependency Inversion</a>
+      <div class="grp">Part III · Together</div>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#worked" class="sub active">One worked refactor</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#decide" class="sub">Decision shortcuts</a>
+      <a href="file:///C:/Users/leinw/Downloads/csharp-oop-solid-field-manual.html#cards" class="sub">Flashcards</a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <main>
+      <header class="hero" id="top">
+        <p class="eyebrow">Reference · pick up when uncertain</p>
+        <h1>
+          <span class="chain">
+            <span class="lk">C#</span><span class="arr">gives you the tools</span>
+          </span><br>
+          <span class="chain">
+            <span class="lk">OOP</span><span class="arr">tells you how to wield them</span>
+          </span><br>
+          <span class="chain">
+            <span class="lk">SOLID</span><span class="arr">keeps you honest</span>
+          </span>
+        </h1>
+        <p class="lede">Not three separate topics — one continuous idea. Each C# keyword exists to serve an OOP pillar; each SOLID principle is a discipline for using those pillars without making a mess.</p>
+        <div class="meta-row">
+          <span class="pill">C# 14</span>
+          <span class="pill">.NET 10</span>
+          <span class="pill">4 pillars</span>
+          <span class="pill">5 principles</span>
+        </div>
+      </header>
+
+      <!-- THE MAP -->
+      <div class="map" id="map">
+        <p class="map-h">The whole picture on one screen</p>
+        <p class="map-sub">Read it top to bottom. Each layer is built out of the one above it.</p>
+        <div class="layers">
+          <div class="layer l1">
+            <span class="layer-tag">Layer 1 · Language</span>
+            <div class="layer-body"><strong>C# constructs</strong><span><code>class</code>, <code>record</code>, <code>struct</code>, <code>interface</code>, properties, <code>virtual</code>, generics — the raw vocabulary.</span></div>
+          </div>
+          <div class="map-flow">↓ <span style="font-size:.7rem;color:var(--ink-faint)">these constructs <i>express</i> the pillars</span></div>
+          <div class="layer l2">
+            <span class="layer-tag">Layer 2 · Paradigm</span>
+            <div class="layer-body"><strong>The four OOP pillars</strong><span>Encapsulation · Abstraction · Inheritance · Polymorphism — <i>what</i> you are trying to achieve.</span></div>
+          </div>
+          <div class="map-flow">↓ <span style="font-size:.7rem;color:var(--ink-faint)">these pillars are <i>disciplined</i> by the principles</span></div>
+          <div class="layer l3">
+            <span class="layer-tag">Layer 3 · Discipline</span>
+            <div class="layer-body"><strong>SOLID</strong><span>Five rules for using the pillars so code stays changeable. Each rule guards a specific pillar.</span></div>
+          </div>
+        </div>
+        <p class="map-note"><b>The one sentence to remember:</b> SOLID is not above OOP and OOP is not above C#. They are the same craft seen at three zoom levels — a keyword, the intent behind it, and the rule that stops the intent from rotting.</p>
+      </div>
+
+      <!-- ============ PART I ============ -->
+      <section id="pillars">
+        <span class="sec-num">PART I · 01</span>
+        <h2>The four pillars, defined once</h2>
+        <p class="section-lede">Every OOP feature in C# serves one (sometimes two) of these. Learn them as <em>goals</em>, not features, and the keywords stop being a list to memorise.</p>
+        <div class="pillars">
+          <div class="pcard">
+            <span class="pk">Pillar 01</span>
+            <h4>Encapsulation</h4>
+            <p>Bundle state with the behaviour that guards it, and hide the internals so invariants can't be broken from outside.</p>
+            <div class="ctab"><span class="ctag">private</span><span class="ctag">{ get; init; }</span><span class="ctag">field</span><span class="ctag">required</span></div>
+          </div>
+          <div class="pcard">
+            <span class="pk">Pillar 02</span>
+            <h4>Abstraction</h4>
+            <p>Expose <em>what</em> a thing does, hide <em>how</em>. Model the contract, leave the mechanism replaceable.</p>
+            <div class="ctab"><span class="ctag">interface</span><span class="ctag">abstract</span><span class="ctag">public API</span></div>
+          </div>
+          <div class="pcard">
+            <span class="pk">Pillar 03</span>
+            <h4>Inheritance</h4>
+            <p>Share structure and behaviour through an "is-a" relationship — a derived type <em>is</em> a kind of its base.</p>
+            <div class="ctab"><span class="ctag">: BaseType</span><span class="ctag">base()</span><span class="ctag">abstract class</span></div>
+          </div>
+          <div class="pcard">
+            <span class="pk">Pillar 04</span>
+            <h4>Polymorphism</h4>
+            <p>One name, many behaviours. Call through a shared shape and let the real type decide what runs.</p>
+            <div class="ctab"><span class="ctag">virtual / override</span><span class="ctag">&lt;T&gt;</span><span class="ctag">overload</span></div>
+          </div>
+        </div>
+        <div class="note">
+          <span class="ic">◆</span>
+          <p>A useful test when you read any C# keyword: <strong>"Which pillar is this here to serve?"</strong> If you can answer that, you understand the keyword. If a keyword serves none, it's plumbing (e.g. <code>using</code>, <code>namespace</code>) — fine, but not OOP.</p>
+        </div>
+      </section>
+
+      <section id="catalog">
+        <span class="sec-num">PART I · 02</span>
+        <h2>The construct catalog</h2>
+        <p class="section-lede">Every object-shaped thing C# gives you, and the pillar it primarily expresses. The coloured dot is its main job.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>C# construct</th><th>Primary pillar</th><th>What it actually buys you</th></tr></thead>
+            <tbody>
+              <tr><td><code>class</code></td><td><span class="dot d-enc"></span>Encapsulation</td><td>Reference type that bundles mutable state + behaviour + identity. The default object.</td></tr>
+              <tr><td><code>record</code></td><td><span class="dot d-enc"></span>Encapsulation</td><td>Reference type with value-based equality. For data you compare by content, not identity.</td></tr>
+              <tr><td><code>struct</code> / <code>record struct</code></td><td><span class="dot d-enc"></span>Encapsulation</td><td>Value type — copied, lives on the stack/inline. Small, immutable-ish data.</td></tr>
+              <tr><td><code>interface</code></td><td><span class="dot d-abs"></span>Abstraction</td><td>A pure contract with no implementation state. The shape SOLID leans on hardest.</td></tr>
+              <tr><td><code>abstract class</code></td><td><span class="dot d-abs"></span>Abstraction <span style="color:var(--ink-faint)">+</span> <span class="dot d-inh"></span>Inheritance</td><td>Partial implementation + required holes. Shares code <em>and</em> forces a contract.</td></tr>
+              <tr><td>access modifiers</td><td><span class="dot d-enc"></span>Encapsulation</td><td><code>private</code> → <code>file</code> → <code>protected</code> → <code>internal</code> → <code>public</code>. The walls of the box.</td></tr>
+              <tr><td>properties (<code>field</code>)</td><td><span class="dot d-enc"></span>Encapsulation</td><td>Controlled access to state. C# 14's <code>field</code> adds logic without an explicit backing field.</td></tr>
+              <tr><td><code>virtual</code>/<code>override</code></td><td><span class="dot d-poly"></span>Polymorphism</td><td>Runtime dispatch through a base reference. The classic "many forms."</td></tr>
+              <tr><td><code>sealed</code></td><td><span class="dot d-inh"></span>Inheritance</td><td>Closes the door. Says "stop deriving / overriding here" — a design statement.</td></tr>
+              <tr><td>generics <code>&lt;T&gt;</code></td><td><span class="dot d-poly"></span>Polymorphism</td><td>Parametric polymorphism — one definition, many types, no casting, no boxing.</td></tr>
+              <tr><td>method overloading</td><td><span class="dot d-poly"></span>Polymorphism</td><td>Ad-hoc polymorphism — same name, different parameter shapes, chosen at compile time.</td></tr>
+              <tr><td><code>enum</code></td><td><span class="dot d-abs"></span>Abstraction</td><td>A named, closed set of values. (Watch it: enums + <code>switch</code> often fight OCP — see Part II.)</td></tr>
+              <tr><td><code>delegate</code> / <code>event</code></td><td><span class="dot d-poly"></span>Polymorphism</td><td>Behaviour as a value. A method-shaped abstraction you can pass around.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:.86rem;color:var(--ink-faint)">Most constructs lean on one pillar but quietly support others. <code>abstract class</code> is the honest exception — it's built to do two jobs at once, which is exactly why it's easy to misuse.</p>
+      </section>
+
+      <!-- ENCAPSULATION -->
+      <section id="encapsulation">
+        <span class="sec-num">PART I · 03</span>
+        <h2><span class="dot d-enc" style="width:12px;height:12px"></span>Encapsulation in C#</h2>
+        <p class="section-lede">The goal: no caller can put your object into an invalid state. The state and the rules that protect it live in the same box, behind a wall.</p>
+        <p>Plain public fields hand out the keys to your invariants. Properties let you <em>guard</em> them. C# 14's <code>field</code> keyword finally lets you add that guard without hand-writing a backing field — closing the gap between auto-properties and full properties.</p>
+        <p class="code-cap">C# 14 — the field keyword guards an invariant</p>
+        <pre><code class="cs"><span class="tok-key">public</span> <span class="tok-key">class</span> <span class="tok-type">BankAccount</span>
+{
+    <span class="tok-com">// C# 14: 'field' is the compiler-generated backing field.</span>
+    <span class="tok-com">// No explicit private decimal _balance; needed.</span>
+    <span class="tok-key">public</span> <span class="tok-key">decimal</span> <span class="tok-type">Balance</span>
+    {
+        <span class="tok-key">get</span>;
+        <span class="tok-key">private</span> <span class="tok-key">set</span> =&gt; <span class="tok-key">field</span> = value &gt;= <span class="tok-num">0</span>
+            ? value
+            : <span class="tok-key">throw</span> <span class="tok-key">new</span> <span class="tok-type">ArgumentOutOfRangeException</span>(<span class="tok-key">nameof</span>(value));
+    }
+
+    <span class="tok-key">public</span> <span class="tok-key">required</span> <span class="tok-key">string</span> <span class="tok-type">Owner</span> { <span class="tok-key">get</span>; <span class="tok-key">init</span>; }   <span class="tok-com">// set once, then frozen</span>
+
+    <span class="tok-key">public</span> <span class="tok-key">void</span> <span class="tok-type">Withdraw</span>(<span class="tok-key">decimal</span> amount)
+    {
+        <span class="tok-key">if</span> (amount &gt; <span class="tok-type">Balance</span>)
+            <span class="tok-key">throw</span> <span class="tok-key">new</span> <span class="tok-type">InvalidOperationException</span>(<span class="tok-str">"Insufficient funds."</span>);
+        <span class="tok-type">Balance</span> -= amount;                         <span class="tok-com">// the guard runs here too</span>
+    }
+}</code></pre>
+        <p>Three encapsulation tools doing their jobs: <code>private set</code> closes the wall, <code>field</code> holds the protected state, <code>required</code> + <code>init</code> make <code>Owner</code> mandatory-at-construction then immutable. Nothing outside can corrupt a <code>BankAccount</code>.</p>
+        <div class="note"><span class="ic">◆</span><p><strong>The link forward:</strong> good encapsulation is what makes the <strong>S</strong> in SOLID even possible. If a class's state is exposed, every other class becomes a "reason to change" it — and Single Responsibility collapses.</p></div>
+      </section>
+
+      <!-- ABSTRACTION -->
+      <section id="abstraction">
+        <span class="sec-num">PART I · 04</span>
+        <h2><span class="dot d-abs" style="width:12px;height:12px"></span>Abstraction in C#</h2>
+        <p class="section-lede">Encapsulation hides data; abstraction hides <em>mechanism</em>. You name a capability and refuse to say how it's done — so the "how" stays swappable.</p>
+        <p>An <code>interface</code> is abstraction in its purest form: a contract with zero implementation. Anyone can fulfil it however they like.</p>
+        <p class="code-cap">An interface names the capability, not the mechanism</p>
+        <pre><code class="cs"><span class="tok-key">public</span> <span class="tok-key">interface</span> <span class="tok-type">IPriceFeed</span>
+{
+    <span class="tok-type">Task</span>&lt;<span class="tok-key">decimal</span>&gt; <span class="tok-type">GetPriceAsync</span>(<span class="tok-key">string</span> ticker, <span class="tok-type">CancellationToken</span> ct = <span class="tok-key">default</span>);
+}
+
+<span class="tok-com">// One mechanism: live HTTP. Another could be cached, or a test fake.</span>
+<span class="tok-key">public</span> <span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">FinnhubPriceFeed</span>(<span class="tok-type">HttpClient</span> http) : <span class="tok-type">IPriceFeed</span>
+{
+    <span class="tok-key">public</span> <span class="tok-key">async</span> <span class="tok-type">Task</span>&lt;<span class="tok-key">decimal</span>&gt; <span class="tok-type">GetPriceAsync</span>(<span class="tok-key">string</span> ticker, <span class="tok-type">CancellationToken</span> ct = <span class="tok-key">default</span>)
+    {
+        <span class="tok-key">var</span> dto = <span class="tok-key">await</span> http.<span class="tok-type">GetFromJsonAsync</span>&lt;<span class="tok-type">QuoteDto</span>&gt;(<span class="tok-str">$"/quote?symbol={ticker}"</span>, ct);
+        <span class="tok-key">return</span> dto?.<span class="tok-type">Current</span> ?? <span class="tok-key">throw</span> <span class="tok-key">new</span> <span class="tok-type">PriceUnavailableException</span>(ticker);
+    }
+}</code></pre>
+        <p>Callers depend on <code>IPriceFeed</code> — the idea of "something that gives me a price." Whether it's Finnhub, a cache, or a stub is invisible and replaceable. That replaceability is the entire payoff.</p>
+        <div class="note"><span class="ic">◆</span><p><strong>The link forward:</strong> abstraction is the raw material for three of the five SOLID principles — <strong>O</strong> (extend via new implementations), <strong>I</strong> (keep the contract small), and <strong>D</strong> (depend on the contract, never the concrete class).</p></div>
+      </section>
+
+      <!-- INHERITANCE -->
+      <section id="inheritance">
+        <span class="sec-num">PART I · 05</span>
+        <h2><span class="dot d-inh" style="width:12px;height:12px"></span>Inheritance in C#</h2>
+        <p class="section-lede">Share structure and behaviour down an "is-a" chain. Powerful, and the pillar most likely to hurt you — because "is-a" is a promise you have to keep.</p>
+        <p>An <code>abstract class</code> shares real code while leaving holes that derived types must fill. Use it when subtypes genuinely <em>are</em> kinds of one thing and share machinery.</p>
+        <p class="code-cap">A base that shares code and demands the rest</p>
+        <pre><code class="cs"><span class="tok-key">public</span> <span class="tok-key">abstract</span> <span class="tok-key">class</span> <span class="tok-type">Notification</span>
+{
+    <span class="tok-key">public</span> <span class="tok-key">required</span> <span class="tok-key">string</span> <span class="tok-type">Recipient</span> { <span class="tok-key">get</span>; <span class="tok-key">init</span>; }
+
+    <span class="tok-com">// Shared behaviour — every notification logs the same way.</span>
+    <span class="tok-key">public</span> <span class="tok-key">void</span> <span class="tok-type">Send</span>()
+    {
+        <span class="tok-type">Validate</span>();
+        <span class="tok-type">Deliver</span>();                 <span class="tok-com">// the hole each subtype fills</span>
+    }
+
+    <span class="tok-key">protected</span> <span class="tok-key">virtual</span> <span class="tok-key">void</span> <span class="tok-type">Validate</span>()
+    {
+        <span class="tok-key">if</span> (<span class="tok-key">string</span>.<span class="tok-type">IsNullOrWhiteSpace</span>(<span class="tok-type">Recipient</span>))
+            <span class="tok-key">throw</span> <span class="tok-key">new</span> <span class="tok-type">InvalidOperationException</span>(<span class="tok-str">"No recipient."</span>);
+    }
+
+    <span class="tok-key">protected</span> <span class="tok-key">abstract</span> <span class="tok-key">void</span> <span class="tok-type">Deliver</span>();   <span class="tok-com">// MUST be implemented</span>
+}
+
+<span class="tok-key">public</span> <span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">EmailNotification</span> : <span class="tok-type">Notification</span>
+{
+    <span class="tok-key">protected</span> <span class="tok-key">override</span> <span class="tok-key">void</span> <span class="tok-type">Deliver</span>() { <span class="tok-com">/* SMTP send */</span> }
+}</code></pre>
+        <div class="note warn"><span class="ic">▲</span><p><strong>Inheritance trap:</strong> reach for it only for true "is-a". For "has-a" or "uses-a", prefer <strong>composition</strong> (hold a dependency as a field). Deep hierarchies are where Liskov violations breed — which is exactly what the <strong>L</strong> principle exists to police.</p></div>
+      </section>
+
+      <!-- POLYMORPHISM -->
+      <section id="polymorphism">
+        <span class="sec-num">PART I · 06</span>
+        <h2><span class="dot d-poly" style="width:12px;height:12px"></span>Polymorphism in C#</h2>
+        <p class="section-lede">One shape, many behaviours. C# gives you three flavours — knowing which you're using clears up most confusion.</p>
+        <ul class="clean">
+          <li><b>Subtype (runtime):</b> call through a base or interface reference; the actual object decides what runs. <code>virtual</code>/<code>override</code> and interface dispatch.</li>
+          <li><b>Parametric (compile time):</b> generics <code>&lt;T&gt;</code> — one algorithm over many types, type-safe and allocation-free.</li>
+          <li><b>Ad-hoc (compile time):</b> method/operator overloading — same name resolved by argument shape.</li>
+        </ul>
+        <p class="code-cap">Subtype polymorphism — caller knows nothing about concrete types</p>
+        <pre><code class="cs"><span class="tok-key">public</span> <span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">Dispatcher</span>(<span class="tok-type">IEnumerable</span>&lt;<span class="tok-type">Notification</span>&gt; pending)
+{
+    <span class="tok-key">public</span> <span class="tok-key">void</span> <span class="tok-type">Flush</span>()
+    {
+        <span class="tok-key">foreach</span> (<span class="tok-key">var</span> n <span class="tok-key">in</span> pending)
+            n.<span class="tok-type">Send</span>();          <span class="tok-com">// Email? SMS? Push? The object decides at runtime.</span>
+    }
+}</code></pre>
+        <p>Add a <code>SmsNotification</code> tomorrow and <code>Dispatcher</code> never changes. That property — new behaviour without editing old code — is literally the definition of the <strong>O</strong> principle. Polymorphism is the engine; Open/Closed is the rule that says "use the engine instead of an <code>if</code>-ladder."</p>
+        <div class="note"><span class="ic">◆</span><p><strong>The link forward:</strong> polymorphism powers <strong>O</strong> (extend by adding types) and is the thing <strong>L</strong> protects (substitution must actually be safe, not just compile).</p></div>
+      </section>
+
+      <!-- ============ PART II ============ -->
+      <section id="solid">
+        <span class="sec-num">PART II · 07</span>
+        <h2>Why SOLID exists at all</h2>
+        <p class="section-lede">OOP gives you four powerful tools. Used carelessly, those same tools produce rigid, fragile, tangled code. SOLID is five habits that keep the tools pointed at their purpose: <em>code you can change without fear.</em></p>
+        <p>The trick most explanations miss: <strong>each SOLID principle is attached to a specific pillar.</strong> It's not five random rules — it's one quality check per pillar, plus two for the pillar (abstraction) that does the most work.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Principle</th><th>Guards which pillar</th><th>In one line</th></tr></thead>
+            <tbody>
+              <tr><td><b>S</b> · Single Responsibility</td><td><span class="dot d-enc"></span>Encapsulation</td><td>One class, one reason to change.</td></tr>
+              <tr><td><b>O</b> · Open/Closed</td><td><span class="dot d-poly"></span>Polymorphism + <span class="dot d-abs"></span>Abstraction</td><td>Extend by adding types, not editing old ones.</td></tr>
+              <tr><td><b>L</b> · Liskov Substitution</td><td><span class="dot d-inh"></span>Inheritance + <span class="dot d-poly"></span>Polymorphism</td><td>A subtype must honour its base's promises.</td></tr>
+              <tr><td><b>I</b> · Interface Segregation</td><td><span class="dot d-abs"></span>Abstraction</td><td>Keep contracts small; don't force unused methods.</td></tr>
+              <tr><td><b>D</b> · Dependency Inversion</td><td><span class="dot d-abs"></span>Abstraction</td><td>Depend on interfaces, not concretes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SRP -->
+      <section id="srp">
+        <span class="sec-num">PART II · 08</span>
+        <h2>S · Single Responsibility</h2>
+        <div class="solid-key"><div class="solid-letter">S</div><div><div><b>A class should have one reason to change.</b></div><div class="lean">Guards <b>Encapsulation</b> — what you bundle into one box should share one job.</div></div></div>
+        <p>If a class loads data, formats a report, <em>and</em> emails it, three unrelated forces can break it. Split by responsibility; each piece changes for one reason only.</p>
+        <div class="ba">
+          <div class="col bad">
+            <div class="col-h">✗ One class, three reasons to change</div>
+            <pre><code class="cs"><span class="tok-key">class</span> <span class="tok-type">ReportService</span>
+{
+    <span class="tok-key">void</span> <span class="tok-type">Run</span>()
+    {
+        <span class="tok-key">var</span> rows = <span class="tok-type">Db</span>.<span class="tok-type">Query</span>(...);     <span class="tok-com">// storage changes</span>
+        <span class="tok-key">var</span> html = <span class="tok-type">Render</span>(rows);      <span class="tok-com">// layout changes</span>
+        <span class="tok-type">Smtp</span>.<span class="tok-type">Send</span>(html);              <span class="tok-com">// delivery changes</span>
+    }
+}</code></pre>
+          </div>
+          <div class="col good">
+            <div class="col-h">✓ Each reason isolated</div>
+            <pre><code class="cs"><span class="tok-key">class</span> <span class="tok-type">ReportService</span>(
+    <span class="tok-type">IReportData</span> data,
+    <span class="tok-type">IReportRenderer</span> renderer,
+    <span class="tok-type">IReportSender</span> sender)
+{
+    <span class="tok-key">void</span> <span class="tok-type">Run</span>()
+    {
+        <span class="tok-key">var</span> rows = data.<span class="tok-type">Load</span>();
+        <span class="tok-key">var</span> doc  = renderer.<span class="tok-type">Render</span>(rows);
+        sender.<span class="tok-type">Send</span>(doc);
+    }
+}</code></pre>
+          </div>
+        </div>
+        <p>Notice SRP didn't introduce new <em>OOP</em> — it just applied encapsulation honestly: one box, one concern. The collaborators arrive via <strong>D</strong> (constructor injection).</p>
+      </section>
+
+      <!-- OCP -->
+      <section id="ocp">
+        <span class="sec-num">PART II · 09</span>
+        <h2>O · Open/Closed</h2>
+        <div class="solid-key"><div class="solid-letter">O</div><div><div><b>Open for extension, closed for modification.</b></div><div class="lean">Guards <b>Polymorphism + Abstraction</b> — add new behaviour as a new type, don't reopen tested code.</div></div></div>
+        <p>The smell is a growing <code>switch</code> or <code>if/else</code> over a type code. Every new case edits the same method. Replace the ladder with polymorphism.</p>
+        <div class="ba">
+          <div class="col bad">
+            <div class="col-h">✗ Every new type edits this method</div>
+            <pre><code class="cs"><span class="tok-key">decimal</span> <span class="tok-type">Fee</span>(<span class="tok-type">Account</span> a) =&gt; a.<span class="tok-type">Kind</span> <span class="tok-key">switch</span>
+{
+    <span class="tok-type">Kind</span>.<span class="tok-type">Basic</span>   =&gt; <span class="tok-num">0m</span>,
+    <span class="tok-type">Kind</span>.<span class="tok-type">Premium</span> =&gt; <span class="tok-num">9.99m</span>,
+    <span class="tok-com">// add Kind.Pro → edit here, retest here</span>
+    _ =&gt; <span class="tok-key">throw</span> <span class="tok-key">new</span>()
+};</code></pre>
+          </div>
+          <div class="col good">
+            <div class="col-h">✓ New type = new class, zero edits</div>
+            <pre><code class="cs"><span class="tok-key">interface</span> <span class="tok-type">IAccountPlan</span> { <span class="tok-key">decimal</span> <span class="tok-type">Fee</span> { <span class="tok-key">get</span>; } }
+
+<span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">BasicPlan</span>   : <span class="tok-type">IAccountPlan</span> { <span class="tok-key">public</span> <span class="tok-key">decimal</span> <span class="tok-type">Fee</span> =&gt; <span class="tok-num">0m</span>; }
+<span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">PremiumPlan</span> : <span class="tok-type">IAccountPlan</span> { <span class="tok-key">public</span> <span class="tok-key">decimal</span> <span class="tok-type">Fee</span> =&gt; <span class="tok-num">9.99m</span>; }
+<span class="tok-com">// ProPlan : IAccountPlan — added without touching the above</span>
+</code></pre>
+          </div>
+        </div>
+        <div class="note"><span class="ic">◆</span><p>OCP is just <strong>polymorphism used on purpose</strong>. The <code>switch</code> version technically uses an enum (abstraction) but throws away the polymorphism that would make it extensible.</p></div>
+      </section>
+
+      <!-- LSP -->
+      <section id="lsp">
+        <span class="sec-num">PART II · 10</span>
+        <h2>L · Liskov Substitution</h2>
+        <div class="solid-key"><div class="solid-letter">L</div><div><div><b>A subtype must be usable anywhere its base is, without surprises.</b></div><div class="lean">Guards <b>Inheritance + Polymorphism</b> — it's the correctness contract that makes substitution <i>safe</i>, not just compilable.</div></div></div>
+        <p>Inheritance lets a subtype compile in the base's place. Liskov demands it also <em>behave</em> correctly there. Breaking it means polymorphism silently lies.</p>
+        <div class="ba">
+          <div class="col bad">
+            <div class="col-h">✗ Square "is-a" Rectangle — until it isn't</div>
+            <pre><code class="cs"><span class="tok-key">class</span> <span class="tok-type">Rectangle</span> { <span class="tok-key">public</span> <span class="tok-key">virtual</span> <span class="tok-key">int</span> <span class="tok-type">W</span> {<span class="tok-key">get</span>;<span class="tok-key">set</span>;}
+                  <span class="tok-key">public</span> <span class="tok-key">virtual</span> <span class="tok-key">int</span> <span class="tok-type">H</span> {<span class="tok-key">get</span>;<span class="tok-key">set</span>;} }
+
+<span class="tok-key">class</span> <span class="tok-type">Square</span> : <span class="tok-type">Rectangle</span>
+{
+    <span class="tok-key">public</span> <span class="tok-key">override</span> <span class="tok-key">int</span> <span class="tok-type">W</span> { <span class="tok-key">set</span> =&gt; <span class="tok-key">base</span>.<span class="tok-type">W</span> = <span class="tok-key">base</span>.<span class="tok-type">H</span> = value; }
+    <span class="tok-key">public</span> <span class="tok-key">override</span> <span class="tok-key">int</span> <span class="tok-type">H</span> { <span class="tok-key">set</span> =&gt; <span class="tok-key">base</span>.<span class="tok-type">W</span> = <span class="tok-key">base</span>.<span class="tok-type">H</span> = value; }
+}
+<span class="tok-com">// Code that sets W=5, H=4 and expects area 20</span>
+<span class="tok-com">// gets 16. Substitution broke a caller's assumption.</span></code></pre>
+          </div>
+          <div class="col good">
+            <div class="col-h">✓ Model the real relationship</div>
+            <pre><code class="cs"><span class="tok-key">interface</span> <span class="tok-type">IShape</span> { <span class="tok-key">int</span> <span class="tok-type">Area</span> { <span class="tok-key">get</span>; } }
+
+<span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">Rectangle</span>(<span class="tok-key">int</span> w, <span class="tok-key">int</span> h) : <span class="tok-type">IShape</span>
+{ <span class="tok-key">public</span> <span class="tok-key">int</span> <span class="tok-type">Area</span> =&gt; w * h; }
+
+<span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">Square</span>(<span class="tok-key">int</span> side) : <span class="tok-type">IShape</span>
+{ <span class="tok-key">public</span> <span class="tok-key">int</span> <span class="tok-type">Area</span> =&gt; side * side; }
+<span class="tok-com">// No false "is-a". Both honour IShape's only promise.</span></code></pre>
+          </div>
+        </div>
+        <p>The fix wasn't "inherit better" — it was to stop forcing a false "is-a" and use a shared <em>abstraction</em> instead. LSP is the principle that catches inheritance lying.</p>
+      </section>
+
+      <!-- ISP -->
+      <section id="isp">
+        <span class="sec-num">PART II · 11</span>
+        <h2>I · Interface Segregation</h2>
+        <div class="solid-key"><div class="solid-letter">I</div><div><div><b>No client should be forced to depend on methods it doesn't use.</b></div><div class="lean">Guards <b>Abstraction</b> — keep contracts role-sized, not kitchen-sink.</div></div></div>
+        <p>A fat interface forces implementers to stub methods they can't honour (often by throwing). Split it into the roles clients actually need.</p>
+        <div class="ba">
+          <div class="col bad">
+            <div class="col-h">✗ Fat contract forces fake methods</div>
+            <pre><code class="cs"><span class="tok-key">interface</span> <span class="tok-type">IRepository</span>&lt;<span class="tok-type">T</span>&gt;
+{
+    <span class="tok-type">T</span>   <span class="tok-type">Get</span>(<span class="tok-key">int</span> id);
+    <span class="tok-key">void</span> <span class="tok-type">Add</span>(<span class="tok-type">T</span> item);
+    <span class="tok-key">void</span> <span class="tok-type">Delete</span>(<span class="tok-key">int</span> id);
+    <span class="tok-key">void</span> <span class="tok-type">Archive</span>(<span class="tok-key">int</span> id);   <span class="tok-com">// read-only stores</span>
+    <span class="tok-key">void</span> <span class="tok-type">Restore</span>(<span class="tok-key">int</span> id);   <span class="tok-com">// can't honour these</span>
+}</code></pre>
+          </div>
+          <div class="col good">
+            <div class="col-h">✓ Roles a client can fully honour</div>
+            <pre><code class="cs"><span class="tok-key">interface</span> <span class="tok-type">IReadRepository</span>&lt;<span class="tok-type">T</span>&gt;  { <span class="tok-type">T</span> <span class="tok-type">Get</span>(<span class="tok-key">int</span> id); }
+<span class="tok-key">interface</span> <span class="tok-type">IWriteRepository</span>&lt;<span class="tok-type">T</span>&gt; { <span class="tok-key">void</span> <span class="tok-type">Add</span>(<span class="tok-type">T</span> item);
+                                <span class="tok-key">void</span> <span class="tok-type">Delete</span>(<span class="tok-key">int</span> id); }
+<span class="tok-com">// A read-only cache implements only IReadRepository.</span>
+<span class="tok-com">// No throw-as-stub. No lie.</span></code></pre>
+          </div>
+        </div>
+        <p>ISP is <strong>abstraction kept honest</strong>. A class throwing <code>NotSupportedException</code> from an interface method is usually an ISP violation wearing a disguise — and often an LSP one too.</p>
+      </section>
+
+      <!-- DIP -->
+      <section id="dip">
+        <span class="sec-num">PART II · 12</span>
+        <h2>D · Dependency Inversion</h2>
+        <div class="solid-key"><div class="solid-letter">D</div><div><div><b>Depend on abstractions; both high- and low-level code point at the interface.</b></div><div class="lean">Guards <b>Abstraction</b> — the principle that makes DI containers, testing, and swappable infrastructure possible.</div></div></div>
+        <p>High-level policy shouldn't hard-wire a concrete detail. Invert it: the policy declares a need (an interface); the detail is plugged in from outside.</p>
+        <div class="ba">
+          <div class="col bad">
+            <div class="col-h">✗ Policy nailed to a detail</div>
+            <pre><code class="cs"><span class="tok-key">class</span> <span class="tok-type">OrderService</span>
+{
+    <span class="tok-com">// 'new' welds you to SQL Server forever.</span>
+    <span class="tok-key">readonly</span> <span class="tok-type">SqlOrderRepo</span> _repo = <span class="tok-key">new</span>();
+    <span class="tok-com">// untestable, unswappable</span>
+}</code></pre>
+          </div>
+          <div class="col good">
+            <div class="col-h">✓ Policy depends on a promise</div>
+            <pre><code class="cs"><span class="tok-key">class</span> <span class="tok-type">OrderService</span>(<span class="tok-type">IOrderRepo</span> repo)
+{
+    <span class="tok-com">// any IOrderRepo: SQL, in-memory, a test fake.</span>
+    <span class="tok-key">public</span> <span class="tok-key">void</span> <span class="tok-type">Place</span>(<span class="tok-type">Order</span> o) =&gt; repo.<span class="tok-type">Save</span>(o);
+}
+<span class="tok-com">// Composition root wires the concrete type once.</span></code></pre>
+          </div>
+        </div>
+        <div class="note"><span class="ic">◆</span><p>DIP is the principle your whole <code>builder.Services.Add…</code> setup depends on. Register the interface → concrete mapping once at the composition root; every class just asks for the abstraction in its constructor.</p></div>
+      </section>
+
+      <!-- ============ PART III ============ -->
+      <section id="worked">
+        <span class="sec-num">PART III · 13</span>
+        <h2>One refactor, all five at once</h2>
+        <p class="section-lede">Principles in isolation feel academic. Here's a single naive class and the same job after every pillar and principle has done its work — so you can see them cooperate.</p>
+        <p class="code-cap">Before — one class, every pillar abused</p>
+        <pre><code class="cs"><span class="tok-com">// SRP: 3 jobs. OCP: switch grows forever. DIP: news everywhere.</span>
+<span class="tok-key">public</span> <span class="tok-key">class</span> <span class="tok-type">CheckoutManager</span>
+{
+    <span class="tok-key">public</span> <span class="tok-key">void</span> <span class="tok-type">Checkout</span>(<span class="tok-type">Cart</span> cart, <span class="tok-key">string</span> method)
+    {
+        <span class="tok-key">var</span> total = cart.<span class="tok-type">Items</span>.<span class="tok-type">Sum</span>(i =&gt; i.<span class="tok-type">Price</span>);     <span class="tok-com">// pricing</span>
+
+        <span class="tok-key">if</span> (method == <span class="tok-str">"card"</span>)        <span class="tok-key">new</span> <span class="tok-type">StripeClient</span>().<span class="tok-type">Charge</span>(total);
+        <span class="tok-key">else</span> <span class="tok-key">if</span> (method == <span class="tok-str">"paypal"</span>) <span class="tok-key">new</span> <span class="tok-type">PayPalClient</span>().<span class="tok-type">Charge</span>(total);
+        <span class="tok-com">// new method? edit this method, retest this method.</span>
+
+        <span class="tok-key">new</span> <span class="tok-type">SmtpClient</span>().<span class="tok-type">Send</span>(cart.<span class="tok-type">Email</span>, <span class="tok-str">"Order confirmed"</span>);  <span class="tok-com">// welded</span>
+        <span class="tok-key">new</span> <span class="tok-type">SqlConnection</span>().<span class="tok-type">Save</span>(cart);                        <span class="tok-com">// welded</span>
+    }
+}</code></pre>
+        <p class="code-cap">After — pillars expressed, principles enforced</p>
+        <pre><code class="cs"><span class="tok-com">// Abstraction (I, kept small) — each contract is one role.</span>
+<span class="tok-key">public</span> <span class="tok-key">interface</span> <span class="tok-type">IPaymentMethod</span> { <span class="tok-type">Task</span> <span class="tok-type">ChargeAsync</span>(<span class="tok-key">decimal</span> amount); }
+<span class="tok-key">public</span> <span class="tok-key">interface</span> <span class="tok-type">IOrderStore</span>    { <span class="tok-type">Task</span> <span class="tok-type">SaveAsync</span>(<span class="tok-type">Cart</span> cart); }
+<span class="tok-key">public</span> <span class="tok-key">interface</span> <span class="tok-type">IConfirmation</span>  { <span class="tok-type">Task</span> <span class="tok-type">NotifyAsync</span>(<span class="tok-type">Cart</span> cart); }
+
+<span class="tok-com">// Polymorphism + OCP — a new method is a new class, nothing here changes.</span>
+<span class="tok-key">public</span> <span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">CardPayment</span>(<span class="tok-type">IStripeApi</span> api) : <span class="tok-type">IPaymentMethod</span>
+{
+    <span class="tok-key">public</span> <span class="tok-type">Task</span> <span class="tok-type">ChargeAsync</span>(<span class="tok-key">decimal</span> amount) =&gt; api.<span class="tok-type">ChargeAsync</span>(amount);
+}
+
+<span class="tok-com">// SRP — CheckoutService only orchestrates. One reason to change.</span>
+<span class="tok-com">// DIP — it depends on the three promises, never on Stripe/SMTP/SQL.</span>
+<span class="tok-key">public</span> <span class="tok-key">sealed</span> <span class="tok-key">class</span> <span class="tok-type">CheckoutService</span>(
+    <span class="tok-type">IPaymentMethod</span> payment,
+    <span class="tok-type">IOrderStore</span> store,
+    <span class="tok-type">IConfirmation</span> confirmation)
+{
+    <span class="tok-key">public</span> <span class="tok-key">async</span> <span class="tok-type">Task</span> <span class="tok-type">CheckoutAsync</span>(<span class="tok-type">Cart</span> cart)
+    {
+        <span class="tok-key">var</span> total = cart.<span class="tok-type">Items</span>.<span class="tok-type">Sum</span>(i =&gt; i.<span class="tok-type">Price</span>);   <span class="tok-com">// could be its own ITotals</span>
+        <span class="tok-key">await</span> payment.<span class="tok-type">ChargeAsync</span>(total);           <span class="tok-com">// LSP: any IPaymentMethod is safe here</span>
+        <span class="tok-key">await</span> store.<span class="tok-type">SaveAsync</span>(cart);
+        <span class="tok-key">await</span> confirmation.<span class="tok-type">NotifyAsync</span>(cart);
+    }
+}</code></pre>
+        <ul class="clean">
+          <li><b>Encapsulation</b> → each class hides its own mechanism; <code>CheckoutService</code> can't see SQL or SMTP.</li>
+          <li><b>Abstraction + I</b> → three small, honest interfaces instead of one god-contract.</li>
+          <li><b>Polymorphism + O</b> → add <code>CryptoPayment : IPaymentMethod</code> and the service never reopens.</li>
+          <li><b>Inheritance + L</b> → any <code>IPaymentMethod</code> is genuinely substitutable; no fake "is-a".</li>
+          <li><b>D</b> → constructor injection; the composition root is the only place concretes appear.</li>
+        </ul>
+      </section>
+
+      <!-- DECISION -->
+      <section id="decide">
+        <span class="sec-num">PART III · 14</span>
+        <h2>Decision shortcuts</h2>
+        <p class="section-lede">The questions you actually ask mid-keystroke. Skim these when you're unsure which construct fits.</p>
+        <h4>class vs record vs struct</h4>
+        <ul class="clean">
+          <li><b>Identity matters, state mutates</b> (an <code>Order</code>, a <code>Customer</code>) → <code>class</code>.</li>
+          <li><b>Compared by content, mostly immutable</b> (a DTO, an event, a value) → <code>record</code>.</li>
+          <li><b>Small, immutable, copied cheaply</b> (a <code>Money</code>, a <code>Point</code>) → <code>readonly record struct</code>.</li>
+        </ul>
+        <h4>interface vs abstract class</h4>
+        <ul class="clean">
+          <li><b>Pure contract, multiple unrelated implementers, you want DIP/ISP</b> → <code>interface</code>. Default to this.</li>
+          <li><b>Genuine "is-a" family sharing real code + state</b> → <code>abstract class</code>. Use sparingly.</li>
+          <li>If you're unsure, start with an <code>interface</code> — it keeps more SOLID options open.</li>
+        </ul>
+        <h4>"Should I add an interface here?"</h4>
+        <ul class="clean">
+          <li><b>Will I swap, fake, or test this dependency?</b> Yes → interface (DIP). No → a concrete class is fine; don't abstract on spec.</li>
+          <li><b>Am I writing a <code>switch</code> over a type?</b> That's OCP calling — consider polymorphism instead.</li>
+          <li><b>Is my interface growing past ~4 members of mixed purpose?</b> Split it (ISP).</li>
+        </ul>
+      </section>
+
+      <!-- FLASHCARDS -->
+      <section id="cards">
+        <span class="sec-num">PART III · 15</span>
+        <div class="deck-head">
+          <div><span class="sec-num" style="display:none"></span><h2 style="margin:0">Flashcards</h2></div>
+          <span class="deck-count">tap a card to flip</span>
+        </div>
+        <p class="section-lede">Quick self-test on the connections. Click or press Enter on any card.</p>
+        <div class="deck" id="deck"><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 1</span><span class="txt">Which pillar does the <code>private</code> keyword serve, and why?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Encapsulation — it's a wall in the box, keeping callers from reaching state that protects an invariant.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 2</span><span class="txt">The <code>field</code> keyword (C# 14) supports which pillar?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Encapsulation. It lets a property add guarding logic without a hand-written backing field.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 3</span><span class="txt">What is the OOP engine behind the Open/Closed principle?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Polymorphism. OCP is just 'use polymorphism on purpose' instead of growing a <code>switch</code>.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 4</span><span class="txt">Liskov Substitution protects which two pillars?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Inheritance and Polymorphism — it's the correctness contract that makes substitution actually safe.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 5</span><span class="txt">A class throws <code>NotSupportedException</code> from an interface method. Which principle is violated?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Interface Segregation (and often Liskov too) — the contract is too fat for this client to honour.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 6</span><span class="txt">Why does Dependency Inversion lean entirely on abstraction?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Because depending on an <code>interface</code> instead of a concrete <code>new</code> is what makes code swappable, testable, and DI-friendly.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 7</span><span class="txt">Which pillar makes Single Responsibility possible?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Encapsulation. If state leaks, every other class becomes a reason to change yours, and SRP collapses.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 8</span><span class="txt">interface or abstract class when unsure?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Start with <code>interface</code> — it keeps DIP and ISP open and avoids forcing a false 'is-a'.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 9</span><span class="txt">What's the one-sentence relationship between C#, OOP and SOLID?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">A keyword serves a pillar; a pillar is policed by a principle. One craft at three zoom levels.</span></span></span></button><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="face q"><span class="lab">Q 10</span><span class="txt">You're writing a <code>switch</code> over a type code. Which principle is calling?</span></span><span class="face a"><span class="lab">Answer</span><span class="txt">Open/Closed — replace the ladder with polymorphic types so new cases don't edit old code.</span></span></span></button></div>
+      </section>
+
+      <footer>
+        <p><b>The Connected Field Manual</b> · C# 14 / .NET 10 · a reference for when the keywords blur together.</p>
+        <p>Mental model to keep: a keyword serves a <b>pillar</b>; a pillar is policed by a <b>principle</b>. C# → OOP → SOLID is one craft at three zoom levels.</p>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ---------- C# syntax highlighter ---------- */
+(function(){
+  const KEYWORDS = new Set(("abstract as async await base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach get goto if implicit in init int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref required return sbyte sealed set short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while where yield with field file scoped global nameof and or not when").split(" "));
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function highlight(src){
+    const re=/(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/)|(@?\$?"(?:[^"\\]|\\.)*"|\$@"(?:[^"]|"")*")|('(?:[^'\\]|\\.)*')|(\b\d[\d_]*(?:\.\d+)?[fFdDmMuUlL]*\b)|([A-Za-z_@][A-Za-z0-9_]*)|([\s\S])/g;
+    let out="",m;
+    while((m=re.exec(src))!==null){
+      if(m[1]!=null){out+='<span class="tok-com">'+esc(m[1])+'</span>';}
+      else if(m[2]!=null){out+='<span class="tok-com">'+esc(m[2])+'</span>';}
+      else if(m[3]!=null){out+='<span class="tok-str">'+esc(m[3])+'</span>';}
+      else if(m[4]!=null){out+='<span class="tok-str">'+esc(m[4])+'</span>';}
+      else if(m[5]!=null){out+='<span class="tok-num">'+esc(m[5])+'</span>';}
+      else if(m[6]!=null){
+        const w=m[6];
+        if(KEYWORDS.has(w)){out+='<span class="tok-key">'+esc(w)+'</span>';}
+        else if(/^[A-Z]/.test(w)){out+='<span class="tok-type">'+esc(w)+'</span>';}
+        else{out+=esc(w);}
+      }
+      else{out+=esc(m[7]);}
+    }
+    return out;
+  }
+  document.querySelectorAll('pre code.cs').forEach(el=>{
+    el.innerHTML=highlight(el.textContent);
+  });
+})();
+
+/* ---------- Scroll-spy ---------- */
+(function(){
+  const links=[...document.querySelectorAll('nav.toc a')];
+  const map=new Map();
+  links.forEach(a=>{const id=a.getAttribute('href').slice(1);const t=document.getElementById(id);if(t)map.set(t,a);});
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        const a=map.get(e.target);
+        if(a)a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-10% 0px -78% 0px',threshold:0});
+  map.forEach((a,t)=>obs.observe(t));
+})();
+
+/* ---------- Flashcards ---------- */
+(function(){
+  const cards=[
+    {q:"Which pillar does the <code>private</code> keyword serve, and why?",a:"Encapsulation — it's a wall in the box, keeping callers from reaching state that protects an invariant."},
+    {q:"The <code>field</code> keyword (C# 14) supports which pillar?",a:"Encapsulation. It lets a property add guarding logic without a hand-written backing field."},
+    {q:"What is the OOP engine behind the Open/Closed principle?",a:"Polymorphism. OCP is just 'use polymorphism on purpose' instead of growing a <code>switch</code>."},
+    {q:"Liskov Substitution protects which two pillars?",a:"Inheritance and Polymorphism — it's the correctness contract that makes substitution actually safe."},
+    {q:"A class throws <code>NotSupportedException</code> from an interface method. Which principle is violated?",a:"Interface Segregation (and often Liskov too) — the contract is too fat for this client to honour."},
+    {q:"Why does Dependency Inversion lean entirely on abstraction?",a:"Because depending on an <code>interface</code> instead of a concrete <code>new</code> is what makes code swappable, testable, and DI-friendly."},
+    {q:"Which pillar makes Single Responsibility possible?",a:"Encapsulation. If state leaks, every other class becomes a reason to change yours, and SRP collapses."},
+    {q:"interface or abstract class when unsure?",a:"Start with <code>interface</code> — it keeps DIP and ISP open and avoids forcing a false 'is-a'."},
+    {q:"What's the one-sentence relationship between C#, OOP and SOLID?",a:"A keyword serves a pillar; a pillar is policed by a principle. One craft at three zoom levels."},
+    {q:"You're writing a <code>switch</code> over a type code. Which principle is calling?",a:"Open/Closed — replace the ladder with polymorphic types so new cases don't edit old code."},
+  ];
+  const deck=document.getElementById('deck');
+  cards.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='flip';btn.type='button';btn.setAttribute('aria-pressed','false');
+    btn.innerHTML=
+      '<span class="flip-inner">'+
+        '<span class="face q"><span class="lab">Q '+(i+1)+'</span><span class="txt">'+c.q+'</span></span>'+
+        '<span class="face a"><span class="lab">Answer</span><span class="txt">'+c.a+'</span></span>'+
+      '</span>';
+    btn.addEventListener('click',()=>{
+      const on=btn.getAttribute('aria-pressed')==='true';
+      btn.setAttribute('aria-pressed',String(!on));
+    });
+    deck.appendChild(btn);
+  });
+})();
+</script>
+
+
+</body></html>

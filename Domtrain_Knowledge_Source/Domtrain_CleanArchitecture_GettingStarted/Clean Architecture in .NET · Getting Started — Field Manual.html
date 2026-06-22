@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<!-- saved from url=(0076)file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean Architecture in .NET · Getting Started — Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Clean Architecture in .NET · Getting Started — Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-2:#ece6d8; --panel:#fbf9f3;
+    --ink:#1b1a15; --ink-soft:#56513f; --ink-faint:#8c866f;
+    --line:#d9d2bf; --line-soft:#e6e0d0;
+    --teal:#0d7a6c; --teal-deep:#0a5b50; --teal-soft:#dcebe6;
+    --amber:#a8541a; --amber-soft:#f2e4d2;
+    --code-bg:#201e18; --code-fg:#e9e3d3;
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--paper);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:34px 34px; background-position:-1px -1px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+
+  /* nav rail */
+  nav{position:sticky;top:0;align-self:flex-start;width:262px;flex:none;height:100vh;padding:30px 20px 28px 30px;border-right:1px solid var(--line);background:rgba(244,241,232,.78);backdrop-filter:blur(4px);overflow-y:auto}
+  .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+  .brand .k{color:var(--teal)}
+  .stack-tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+  .search{margin:20px 0 6px}
+  .search input{width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px 8px 28px;outline:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c866f' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:8px center;background-size:14px}
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .search-meta{font-size:11px;color:var(--ink-faint);margin-top:6px;min-height:14px}
+  .search-meta a{color:var(--teal);cursor:pointer;text-decoration:underline}
+  .nav-links{list-style:none;margin-top:14px}
+  .nav-links li{margin:1px 0}
+  .nav-links a{display:block;text-decoration:none;color:var(--ink-soft);font-size:13.5px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+  .nav-links a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-right:8px}
+  .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links a.active{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600}
+  .nav-links a.active .n{color:var(--teal)}
+  .nav-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+  /* main */
+  main{flex:1;min-width:0;padding:54px 56px 120px}
+  section{margin-bottom:62px;scroll-margin-top:24px}
+  section.hidden,[data-text].hidden{display:none}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4vw,50px);line-height:1.04;letter-spacing:-.018em;margin:14px 0 0}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin-top:18px;line-height:1.55}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.012em;margin-bottom:6px}
+  h2 .h2n{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-right:12px;vertical-align:.18em}
+  .sec-sub{color:var(--ink-soft);max-width:64ch;margin-bottom:24px;font-size:15.5px}
+  .subhead{font-family:var(--display);font-size:17px;margin:26px 0 10px;font-weight:600}
+
+  .points{display:grid;gap:12px;margin-top:6px}
+  .point{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start}
+  .point .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+  .point.amberdot .dot{background:var(--amber)}
+  .point h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .point p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .point code,.lede code,.sec-sub code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  .define{border-left:3px solid var(--teal);background:var(--teal-soft);border-radius:0 10px 10px 0;padding:16px 20px;margin:8px 0 20px}
+  .define.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+  .define .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600}
+  .define.amber .label{color:var(--amber)}
+  .define p{font-family:var(--display);font-size:18px;line-height:1.45;color:var(--ink);margin-top:6px}
+  .define .key{background:#fff6c9;padding:0 4px;border-radius:3px}
+
+  /* rings diagram (signature) */
+  .rings-wrap{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:24px;align-items:center;margin:8px 0 4px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+  .rings svg{width:100%;height:auto;display:block}
+  .rings svg circle{transition:opacity .18s, stroke-width .18s}
+  .rings svg circle.dim{opacity:.32}
+  .rings svg circle.hot{stroke:var(--amber);stroke-width:3.5}
+  .layer-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:6px 13px;cursor:pointer;color:var(--ink-soft);transition:all .15s}
+  .chip:hover{border-color:var(--teal)}
+  .chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .chip.core.active{background:var(--teal)}
+  .chip.outer.active{background:var(--amber);border-color:var(--amber)}
+  .chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .layer-panel{min-height:96px}
+  .layer-panel .lp-tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:5px}
+  .layer-panel .lp-tag.core{background:var(--teal-soft);color:var(--teal-deep)}
+  .layer-panel .lp-tag.outer{background:var(--amber-soft);color:var(--amber)}
+  .layer-panel h4{font-family:var(--display);font-size:19px;font-weight:600;margin:9px 0 5px}
+  .layer-panel p{font-size:14px;color:var(--ink-soft);line-height:1.55}
+
+  /* two-column compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .col .head{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .col.layered .head{background:var(--amber-soft)}
+  .col.clean .head{background:var(--teal-soft)}
+  .col .head .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .col.layered .kicker{color:var(--amber)}
+  .col.clean .kicker{color:var(--teal-deep)}
+  .col .head h3{font-family:var(--display);font-size:19px;font-weight:600;margin-top:3px}
+  .col .head .alt{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+  .col ul{list-style:none;padding:14px 18px}
+  .col li{font-size:14px;color:var(--ink-soft);padding:7px 0 7px 20px;position:relative;line-height:1.5;border-bottom:1px dashed var(--line-soft)}
+  .col li:last-child{border-bottom:0}
+  .col li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px}
+  .col.layered li::before{background:var(--amber)}
+  .col.clean li::before{background:var(--teal)}
+  .col li b{color:var(--ink);font-weight:600}
+
+  /* code */
+  figure.code{margin:18px 0 4px;border-radius:10px;overflow:hidden;border:1px solid #000}
+  figure.code figcaption{background:#15130e;color:#bdb6a2;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  figure.code figcaption .tagm{color:var(--teal);font-size:10px;border:1px solid #3a362b;border-radius:4px;padding:2px 6px}
+  pre.cs{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13.6px;line-height:1.62;padding:16px 18px;overflow-x:auto;margin:0}
+  pre.cs .c-com{color:#7e8a6e;font-style:italic}
+  pre.cs .c-str{color:#d9a05b}
+  pre.cs .c-kw{color:#5fb3a3}
+  pre.cs .c-typ{color:#e0c87a}
+  .code-note{font-size:12.5px;color:var(--ink-faint);margin-top:8px;font-style:italic}
+
+  /* glossary */
+  .terms{display:grid;gap:10px;margin-top:6px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .term .t-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .term dt{font-family:var(--display);font-size:16px;font-weight:600}
+  .term .jump{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .term .jump:hover{background:var(--teal-soft)}
+  .term dd{font-size:13.8px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+
+  /* flashcards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;text-align:left;font-family:inherit;cursor:pointer;color:inherit;width:100%;transition:border-color .15s}
+  .qa:hover{border-color:var(--teal)}
+  .qa:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .qa .q{padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+  .qa .q .mark{flex:none;font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:600;margin-top:1px}
+  .qa .q .qt{font-size:14.5px;font-weight:600;line-height:1.4}
+  .qa .hint{margin-left:auto;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .28s ease;border-top:0 solid var(--line-soft)}
+  .qa[aria-expanded="true"] .a{max-height:340px;border-top-width:1px}
+  .qa .a-inner{padding:13px 16px 15px 39px;font-size:13.8px;color:var(--ink-soft);line-height:1.55}
+  .qa .a-inner code{font-family:var(--mono);font-size:12px;background:var(--paper-2);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  .noresult{display:none;color:var(--ink-soft);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  .noresult.show{display:block}
+  footer.page{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.page b{color:var(--ink-soft)}
+
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .wrap{flex-direction:column}
+    nav{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+    .nav-links{display:none;margin-top:12px}
+    .nav-links.open{display:block}
+    .menu-btn{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+    main{padding:30px 22px 90px}
+    .compare,.cards{grid-template-columns:1fr}
+    .rings-wrap{grid-template-columns:1fr}
+    pre.cs{white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Clean Architecture<br><span class="k">in .NET · Getting Started</span></div>
+    <span class="stack-tag">FIELD MANUAL · STUDY SUMMARY</span>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this manual…" aria-label="Search this manual" autocomplete="off">
+      <div class="search-meta" id="qmeta"></div>
+    </div>
+    <ul class="nav-links" id="navlinks">
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#arch" class="active"><span class="n">01</span>What is architecture?</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#patterns"><span class="n">02</span>Architectural patterns</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#layered"><span class="n">03</span>Layered (N-tier)</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#domain"><span class="n">04</span>Domain-centric</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean"><span class="n">05</span>Clean architecture</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#glossary"><span class="n">06</span>Glossary</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#recall"><span class="n">07</span>Self-check</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Sections</button>
+    <div class="nav-foot">Source: Dometrain — <i>Clean Architecture in .NET</i>, Getting Started section. Summarised in my own words for study.</div>
+  </nav>
+
+  <main>
+    <!-- 01 -->
+    <section id="arch">
+      <div class="eyebrow">Field manual · Clean Architecture</div>
+      <h1>Point every dependency at the core.</h1>
+      <p class="lede">Software architecture is simply <b>how we structure our software</b> — inside a file, across folders, or across logical components. A deliberate structure lets you reason about the codebase, recognise a component by its blueprint, and avoid the early decisions that are <b>costly to change later</b>.</p>
+
+      <div class="points">
+        <div class="point" data-text="architecture definition how structure software file folders logical components dimensions">
+          <span class="dot"></span><div><h4>Architecture lives at every scale</h4><p>How methods split inside a file, how files spread across folders, how logic divides into logical components — it's all architecture.</p></div>
+        </div>
+        <div class="point" data-text="architecture reason about codebase name application layer blueprint understand component">
+          <span class="dot"></span><div><h4>It lets you reason about the code</h4><p>You can name a whole region — "the application layer" — and understand it without diving in, because it follows a blueprint.</p></div>
+        </div>
+        <div class="point amberdot" data-text="architecture decisions costly to change foundation early get it right">
+          <span class="dot"></span><div><h4>Foundations are expensive to move</h4><p>Early architectural decisions are costly to change, so they're worth getting right when you lay the foundation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="patterns">
+      <h2><span class="h2n">02</span>Architectural patterns</h2>
+      <p class="sec-sub">Some problems in architecture keep recurring — so we reuse known solutions.</p>
+      <div class="define" data-text="architectural pattern definition richard taylor general reusable resolution commonly occurring problem given context">
+        <span class="label">Definition · Richard Taylor</span>
+        <p>A <span class="key">general, reusable resolution</span> to a commonly occurring problem in software architecture, within a given context.</p>
+      </div>
+      <div class="points">
+        <div class="point" data-text="examples architectural patterns n-tier layered hexagonal ports adapters microservices clean architecture">
+          <span class="dot"></span><div><h4>Structural patterns</h4><p>N-tier / layered, hexagonal (ports &amp; adapters), microservices, clean architecture, and so on.</p></div>
+        </div>
+        <div class="point" data-text="examples mvc mvp mvvm model view controller presenter viewmodel patterns">
+          <span class="dot"></span><div><h4>Presentation patterns</h4><p>MVC, MVP, and MVVM are architectural patterns too — just focused on the presentation side.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="layered">
+      <h2><span class="h2n">03</span>Layered / N-tier architecture</h2>
+      <p class="sec-sub">Extremely common, and successful in many apps — but it has one structural caveat worth understanding.</p>
+
+      <div class="points">
+        <div class="point" data-text="layered n-tier dependency arrow tier transitive access reference downwards">
+          <span class="dot"></span><div><h4>Layers depend downwards, transitively</h4><p>Tier 3 depends on tier 4, tier 2 on tier 3 — so an upper tier can reach <b>any</b> tier below it transitively.</p></div>
+        </div>
+        <div class="point" data-text="layered dotnet project reference solution enforce one way dependency separate projects">
+          <span class="dot"></span><div><h4>In .NET, a layer is usually a project</h4><p>Each tier is a <code>.csproj</code> in one solution, and the dependency is a project reference. Separate projects <i>enforce</i> the one-way dependency.</p></div>
+        </div>
+      </div>
+
+      <div class="subhead">The classic three tiers</div>
+      <div class="points">
+        <div class="point" data-text="presentation layer client user controller rest api ui spa razor pages">
+          <span class="dot"></span><div><h4>Presentation</h4><p>What the user interacts with — a controller for a REST API, or the UI (SPA, Razor pages).</p></div>
+        </div>
+        <div class="point" data-text="business logic layer core business rules application replace presentation framework">
+          <span class="dot"></span><div><h4>Business logic</h4><p>The core rules. Presentation depends on it, not the reverse — so you can swap the presentation framework freely.</p></div>
+        </div>
+        <div class="point" data-text="data access layer database interact responsible">
+          <span class="dot"></span><div><h4>Data access</h4><p>Responsible for talking to the database.</p></div>
+        </div>
+      </div>
+
+      <div class="define amber" data-text="layered caveat problem all arrows point database presentation can access database data access logic leaks business presentation">
+        <span class="label">The caveat</span>
+        <p>Every arrow points at the <span class="key">database</span>. Nothing stops the presentation layer reaching it — so over time, data-access logic leaks up into the business and even presentation layers.</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="domain">
+      <h2><span class="h2n">04</span>Domain-centric architecture</h2>
+      <p class="sec-sub">Flip the focus: put business logic — not the database — at the center.</p>
+      <div class="points">
+        <div class="point" data-text="domain centric goal business logic no dependency data access self contained">
+          <span class="dot"></span><div><h4>The goal</h4><p>Implement the business logic with <b>no dependency</b> on the data access layer, so it's self-contained.</p></div>
+        </div>
+        <div class="point" data-text="domain centric benefit swap data access technology framework like presentation testing">
+          <span class="dot"></span><div><h4>Why it helps</h4><p>If the core doesn't depend on data access, you can swap the data-access tech the same way you'd swap a presentation framework.</p></div>
+        </div>
+        <div class="point amberdot" data-text="domain centric architectures clean hexagonal ports adapters onion similar learn one">
+          <span class="dot"></span><div><h4>A family of three</h4><p>Clean, hexagonal (ports &amp; adapters), and onion architecture. Learn one and the others come easily — they're close cousins.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="clean">
+      <h2><span class="h2n">05</span>What is clean architecture?</h2>
+      <p class="sec-sub">A domain-centric pattern: business logic in the center, everything else pointing inward. Click a layer to see what lives there.</p>
+
+      <div class="rings-wrap" data-text="clean architecture concentric rings domain application core presentation infrastructure dependencies point inward">
+        <div class="rings">
+          <svg viewBox="0 0 360 300" role="img" aria-label="Concentric clean-architecture layers; all dependencies point inward toward the domain core">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="#a8541a"></path>
+              </marker>
+            </defs>
+            <circle id="r-outer" cx="170" cy="150" r="128" fill="#e8eef0" stroke="#cdd9d3" stroke-width="1.5"></circle>
+            <circle id="r-app" cx="170" cy="150" r="88" fill="#cfe4dd" stroke="#9cc7bb" stroke-width="1.5"></circle>
+            <circle id="r-domain" cx="170" cy="150" r="46" fill="#0d7a6c" stroke="#0a5b50" stroke-width="1.5"></circle>
+            <text x="170" y="150" text-anchor="middle" dy=".34em" font-size="13" font-weight="700" fill="#ffffff" font-family="&#39;Hanken Grotesk&#39;,sans-serif">Domain</text>
+            <text x="170" y="82" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0a5b50" font-family="&#39;Hanken Grotesk&#39;,sans-serif">Application</text>
+            <text x="170" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="#56513f" font-family="&#39;Hanken Grotesk&#39;,sans-serif">Presentation · Infrastructure</text>
+            <g stroke="#a8541a" stroke-width="2" fill="none" marker-end="url(#ah)">
+              <path d="M300 150 L228 150"></path>
+              <path d="M170 270 L170 208"></path>
+              <path d="M52 92 L120 128"></path>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="layer-chips" id="chips">
+            <button class="chip core active" data-ring="domain" data-kind="core" data-title="Domain layer" data-desc="The innermost core: the entities and business rules at the heart of the system. It depends on nothing outside itself.">Domain</button>
+            <button class="chip core" data-ring="app" data-kind="core" data-title="Application layer" data-desc="Application-specific business logic. Together with the domain it forms the core — and it&#39;s where the interfaces (contracts) the app needs are defined.">Application</button>
+            <button class="chip outer" data-ring="outer" data-kind="outer" data-title="Presentation layer" data-desc="What the client or user interacts with — controllers for a REST API, or the UI (SPA, Razor pages). It depends inward on the core.">Presentation</button>
+            <button class="chip outer" data-ring="outer" data-kind="outer" data-title="Infrastructure layer" data-desc="Talks to the database and the outside world, and provides the implementations for the core&#39;s interfaces. Swappable for tests or a new technology.">Infrastructure</button>
+          </div>
+          <div class="layer-panel" id="lpanel">
+            <span class="lp-tag core">Core</span>
+            <h4>Domain layer</h4>
+            <p>The innermost core: the entities and business rules at the heart of the system. It depends on nothing outside itself.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="define" data-text="clean architecture dependency rule layers point inwards inner layers business logic outer infrastructure interaction interfaces implementation">
+        <span class="label">The dependency rule</span>
+        <p>Layers only point <span class="key">inwards</span>. Inner layers hold the business logic; outer layers hold infrastructure and contact with the outside world. Inner layers <b>define interfaces</b>; outer layers <b>implement</b> them.</p>
+      </div>
+
+      <div class="compare">
+        <div class="col layered" data-text="layered architecture dependencies point database problem leaks">
+          <div class="head"><div class="kicker">Layered</div><h3>Arrows → database</h3><div class="alt">The DB sits at the bottom; everything can reach it.</div></div>
+          <ul>
+            <li>Core <b>depends on</b> data access.</li>
+            <li>Swapping the data-access tech is hard.</li>
+            <li>Data-access logic tends to leak upward.</li>
+          </ul>
+        </div>
+        <div class="col clean" data-text="clean architecture dependencies point core domain application interfaces swappable testable">
+          <div class="head"><div class="kicker">Clean</div><h3>Arrows → core</h3><div class="alt">The domain sits at the center; everything points in.</div></div>
+          <ul>
+            <li>Core <b>depends on nothing</b> outward.</li>
+            <li>Infrastructure is swappable behind interfaces.</li>
+            <li>The core stays testable in isolation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="code" data-text="dependency inversion interface application layer implementation infrastructure repository swappable unit test csharp">
+        <figcaption><span>Interfaces inward, implementation outward</span><span class="tagm">C# 14 · illustrative</span></figcaption>
+        <pre class="cs" data-code="// Inner layer (Application) declares the contract it needs.
+public interface IUserRepository
+{
+    Task&lt;User?&gt; GetByIdAsync(int id);
+}
+
+// Outer layer (Infrastructure) provides the implementation,
+// swappable for a unit test fake or a different database.
+public sealed class SqlUserRepository(AppDbContext db) : IUserRepository
+{
+    public async Task&lt;User?&gt; GetByIdAsync(int id)
+        =&gt; await db.Users.FindAsync(id);
+}"><span class="c-com">// Inner layer (Application) declares the contract it needs.</span>
+<span class="c-kw">public</span> <span class="c-kw">interface</span> <span class="c-typ">IUserRepository</span>
+{
+    <span class="c-typ">Task</span>&lt;<span class="c-typ">User</span>?&gt; <span class="c-typ">GetByIdAsync</span>(int id);
+}
+
+<span class="c-com">// Outer layer (Infrastructure) provides the implementation,</span>
+<span class="c-com">// swappable for a unit test fake or a different database.</span>
+<span class="c-kw">public</span> <span class="c-kw">sealed</span> <span class="c-kw">class</span> <span class="c-typ">SqlUserRepository</span>(<span class="c-typ">AppDbContext</span> db) : <span class="c-typ">IUserRepository</span>
+{
+    <span class="c-kw">public</span> <span class="c-kw">async</span> <span class="c-typ">Task</span>&lt;<span class="c-typ">User</span>?&gt; <span class="c-typ">GetByIdAsync</span>(int id)
+        =&gt; <span class="c-kw">await</span> db.<span class="c-typ">Users</span>.<span class="c-typ">FindAsync</span>(id);
+}</pre>
+      </figure>
+      <p class="code-note">Illustrative — not from the transcript. This is the mechanism that lets the core stay independent of the database: it depends on <code>IUserRepository</code>, never on the SQL implementation.</p>
+    </section>
+
+    <!-- 06 -->
+    <section id="glossary">
+      <h2><span class="h2n">06</span>Glossary</h2>
+      <p class="sec-sub">The terms from this section, in one place. Use the sidebar search to jump straight to one.</p>
+      <dl class="terms">
+        <div class="term" data-text="software architecture how structure software file folders components">
+          <div class="t-row"><dt>Software architecture</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#arch">01 →</a></div>
+          <dd>How we structure software — within a file, across folders, or across logical components.</dd>
+        </div>
+        <div class="term" data-text="architectural pattern reusable solution common problem context taylor">
+          <div class="t-row"><dt>Architectural pattern</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#patterns">02 →</a></div>
+          <dd>A general, reusable solution to a commonly occurring architecture problem within a given context.</dd>
+        </div>
+        <div class="term" data-text="layered n-tier architecture tiers projects dependency database">
+          <div class="t-row"><dt>Layered / N-tier</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#layered">03 →</a></div>
+          <dd>Logic split into stacked tiers, each depending downward. In .NET, usually one project per tier.</dd>
+        </div>
+        <div class="term" data-text="presentation layer client user controller ui razor spa">
+          <div class="t-row"><dt>Presentation layer</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#layered">03 →</a></div>
+          <dd>The part the user interacts with: a REST controller, or a UI such as a SPA or Razor pages.</dd>
+        </div>
+        <div class="term" data-text="data access layer database interaction persistence">
+          <div class="t-row"><dt>Data access layer</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#layered">03 →</a></div>
+          <dd>The tier responsible for interacting with the database.</dd>
+        </div>
+        <div class="term" data-text="domain centric architecture business logic center no dependency data access clean hexagonal ports adapters onion">
+          <div class="t-row"><dt>Domain-centric architecture</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#domain">04 →</a></div>
+          <dd>Any architecture that puts business logic at the center with no dependency on data access — e.g. clean, hexagonal, onion.</dd>
+        </div>
+        <div class="term" data-text="clean architecture domain centric dependency rule inwards core">
+          <div class="t-row"><dt>Clean architecture</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean">05 →</a></div>
+          <dd>A domain-centric pattern where every dependency points inward toward a core of domain + application layers.</dd>
+        </div>
+        <div class="term" data-text="domain layer core entities business rules innermost">
+          <div class="t-row"><dt>Domain layer</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean">05 →</a></div>
+          <dd>The innermost core — entities and business rules — with no outward dependencies.</dd>
+        </div>
+        <div class="term" data-text="application layer core use cases interfaces contracts defined">
+          <div class="t-row"><dt>Application layer</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean">05 →</a></div>
+          <dd>Application-specific logic that, with the domain, forms the core and defines the interfaces the app needs.</dd>
+        </div>
+        <div class="term" data-text="infrastructure layer database outside world implementation interfaces swappable">
+          <div class="t-row"><dt>Infrastructure layer</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean">05 →</a></div>
+          <dd>An outer layer that talks to the database and outside world and implements the core's interfaces.</dd>
+        </div>
+        <div class="term" data-text="dependency rule point inwards inner outer interfaces implementation">
+          <div class="t-row"><dt>Dependency rule</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/clean-architecture-dotnet-field-manual.html#clean">05 →</a></div>
+          <dd>Layers only point inwards; inner layers define interfaces, outer layers implement them.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 07 -->
+    <section id="recall">
+      <h2><span class="h2n">07</span>Self-check</h2>
+      <p class="sec-sub">Active recall beats re-reading. Answer out loud, then tap a card to check. Search filters these too.</p>
+      <div class="cards" id="cards">
+        <button class="qa" aria-expanded="false" data-text="what is software architecture how structure file folders components">
+          <span class="q"><span class="mark">Q1</span><span class="qt">What is software architecture?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">How we structure our software — within a file, across folders, or by splitting logic into logical components.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="why have architecture reason codebase blueprint costly change">
+          <span class="q"><span class="mark">Q2</span><span class="qt">Why bother having a defined architecture?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">It lets you reason about the codebase, recognise components by their blueprint — and early decisions are costly to change, so structure matters.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="define architectural pattern reusable solution common problem context">
+          <span class="q"><span class="mark">Q3</span><span class="qt">Define an architectural pattern.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">A general, reusable resolution to a commonly occurring problem in software architecture, within a given context (Richard Taylor).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="layered dotnet dependency project reference solution enforce">
+          <span class="q"><span class="mark">Q4</span><span class="qt">How is a layer dependency usually expressed in .NET?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">As a project reference between <code>.csproj</code> projects in one solution. Separate projects enforce the one-way (downward) dependency.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="three tiers presentation business logic data access">
+          <span class="q"><span class="mark">Q5</span><span class="qt">Name the three tiers of a 3-tier app.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Presentation, business logic, and data access.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="layered problem caveat dependencies point database leaks presentation">
+          <span class="q"><span class="mark">Q6</span><span class="qt">What's the core problem with layered architecture?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">All dependencies point at the database, so the presentation layer can reach it directly — and data-access logic leaks into the upper layers over time.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="domain centric shift focus business logic center no dependency">
+          <span class="q"><span class="mark">Q7</span><span class="qt">What does domain-centric architecture shift the focus to?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Business logic at the center, with no dependency on the data access layer.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="three domain centric architectures clean hexagonal onion">
+          <span class="q"><span class="mark">Q8</span><span class="qt">Name three domain-centric architectures.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Clean, hexagonal (ports &amp; adapters), and onion architecture.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="clean architecture core two layers domain application business logic">
+          <span class="q"><span class="mark">Q9</span><span class="qt">Which two layers form the core in clean architecture?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The domain layer and the application layer — together they hold the business logic.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="clean architecture dependency rule layers point inwards core">
+          <span class="q"><span class="mark">Q10</span><span class="qt">State the dependency rule of clean architecture.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Layers only point inwards — every dependency flows toward the core.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="core independent database interfaces inner implementation infrastructure dependency inversion">
+          <span class="q"><span class="mark">Q11</span><span class="qt">How does the core stay independent of the database?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Inner layers define interfaces; the infrastructure layer implements them. The core depends on the interface, never the implementation.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="benefit interfaces inward swap technology unit testing fakes">
+          <span class="q"><span class="mark">Q12</span><span class="qt">Why is "interfaces inward, implementations outward" useful?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">You can swap data-access technology or substitute fakes for unit tests without changing the core.</span></span>
+        </button>
+      </div>
+      <div class="noresult" id="noresult">No matches. <a id="clearLink" style="color:var(--teal);cursor:pointer;text-decoration:underline">Clear search</a> to see everything again.</div>
+    </section>
+
+    <footer class="page">
+      <b>About this manual.</b> A study summary of the Getting Started section of Dometrain's <i>Clean Architecture in .NET</i>, written in my own words for reinforcement — not a transcript. The C# snippet is illustrative.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* C# highlighter (escapes HTML first, then tokenises) */
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var KW = /^(public|private|protected|internal|sealed|record|class|struct|interface|readonly|static|async|await|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace)$/;
+  function highlight(code){
+    code = esc(code);
+    var token = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b[A-Za-z_][A-Za-z0-9_]*\b/g;
+    return code.replace(token, function(m){
+      if(m.indexOf("//")===0) return '<span class="c-com">'+m+'</span>';
+      if(m.charAt(0)==='"') return '<span class="c-str">'+m+'</span>';
+      if(KW.test(m)) return '<span class="c-kw">'+m+'</span>';
+      if(/^[A-Z]/.test(m)) return '<span class="c-typ">'+m+'</span>';
+      return m;
+    });
+  }
+  document.querySelectorAll('pre.cs[data-code]').forEach(function(pre){
+    pre.innerHTML = highlight(pre.getAttribute('data-code'));
+  });
+
+  /* flashcards */
+  document.querySelectorAll('.qa').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.setAttribute('aria-expanded', card.getAttribute('aria-expanded')==='true' ? 'false':'true');
+    });
+  });
+
+  /* layer chips + ring highlight */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var panel = document.getElementById('lpanel');
+  var ringEls = { domain:document.getElementById('r-domain'), app:document.getElementById('r-app'), outer:document.getElementById('r-outer') };
+  function selectChip(chip){
+    chips.forEach(function(c){ c.classList.remove('active'); });
+    chip.classList.add('active');
+    var kind = chip.getAttribute('data-kind');
+    panel.innerHTML = '<span class="lp-tag '+kind+'">'+(kind==='core'?'Core':'Outer')+'</span>'+
+      '<h4>'+chip.getAttribute('data-title')+'</h4>'+
+      '<p>'+chip.getAttribute('data-desc')+'</p>';
+    var ring = chip.getAttribute('data-ring');
+    Object.keys(ringEls).forEach(function(k){
+      var el = ringEls[k]; if(!el) return;
+      el.classList.toggle('hot', k===ring);
+      el.classList.toggle('dim', k!==ring);
+    });
+  }
+  chips.forEach(function(chip){ chip.addEventListener('click', function(){ selectChip(chip); }); });
+
+  /* search */
+  var input = document.getElementById('q');
+  var meta = document.getElementById('qmeta');
+  var noresult = document.getElementById('noresult');
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-text]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  function clearSearch(){ input.value=''; runSearch(); input.focus(); }
+  function runSearch(){
+    var qv = input.value.trim().toLowerCase();
+    if(!qv){
+      units.forEach(function(u){ u.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      meta.textContent=''; noresult.classList.remove('show'); return;
+    }
+    var hits = 0;
+    units.forEach(function(u){
+      var match = u.getAttribute('data-text').indexOf(qv) !== -1;
+      u.classList.toggle('hidden', !match); if(match) hits++;
+    });
+    sections.forEach(function(s){
+      var owned = s.querySelectorAll('[data-text]');
+      if(owned.length===0){ s.classList.add('hidden'); return; }
+      var anyVisible = Array.prototype.some.call(owned, function(u){ return !u.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !anyVisible);
+    });
+    meta.innerHTML = hits + ' match' + (hits===1?'':'es') + ' · <a id="clr">clear</a>';
+    var clr = document.getElementById('clr'); if(clr) clr.addEventListener('click', clearSearch);
+    noresult.classList.toggle('show', hits===0);
+  }
+  input.addEventListener('input', runSearch);
+  var clearLink = document.getElementById('clearLink');
+  if(clearLink) clearLink.addEventListener('click', clearSearch);
+
+  /* scroll-spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  function spy(){
+    var y = window.scrollY + 90, current = ids[0];
+    for(var i=0;i<ids.length;i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.classList.contains('hidden') && el.offsetTop <= y) current = ids[i];
+    }
+    if((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4){
+      for(var j=ids.length-1;j>=0;j--){
+        var le = document.getElementById(ids[j]);
+        if(le && !le.classList.contains('hidden')){ current = ids[j]; break; }
+      }
+    }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){ if(!ticking){ window.requestAnimationFrame(function(){ spy(); ticking=false; }); ticking=true; } });
+  spy();
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){ var open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open?'true':'false'); });
+  navLinks.addEventListener('click', function(e){ if(e.target.tagName==='A' && window.innerWidth<=860){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+
+
+</body></html>

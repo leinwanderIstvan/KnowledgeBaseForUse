@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<!-- saved from url=(0067)file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domain-Driven Design · Introduction — Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Domain-Driven Design · Introduction — Field Manual_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f1e8; --paper-2:#ece6d8; --panel:#fbf9f3;
+    --ink:#1b1a15; --ink-soft:#56513f; --ink-faint:#8c866f;
+    --line:#d9d2bf; --line-soft:#e6e0d0;
+    --teal:#0d7a6c; --teal-deep:#0a5b50; --teal-soft:#dcebe6;
+    --amber:#a8541a; --amber-soft:#f2e4d2;
+    --code-bg:#201e18; --code-fg:#e9e3d3;
+    --display:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--paper);
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:34px 34px; background-position:-1px -1px;
+  }
+  .wrap{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+
+  /* ---------- nav rail ---------- */
+  nav{
+    position:sticky;top:0;align-self:flex-start;width:262px;flex:none;
+    height:100vh;padding:30px 20px 28px 30px;border-right:1px solid var(--line);
+    background:rgba(244,241,232,.78);backdrop-filter:blur(4px);overflow-y:auto;
+  }
+  .brand{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+  .brand .k{color:var(--teal)}
+  .stack-tag{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-faint);border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+
+  .search{margin:20px 0 6px}
+  .search input{
+    width:100%;font-family:var(--sans);font-size:13px;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:7px;
+    padding:8px 10px 8px 28px;outline:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238c866f' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:8px center;background-size:14px;
+  }
+  .search input:focus{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft)}
+  .search-meta{font-size:11px;color:var(--ink-faint);margin-top:6px;min-height:14px}
+  .search-meta a{color:var(--teal);cursor:pointer;text-decoration:underline}
+
+  .nav-links{list-style:none;margin-top:14px}
+  .nav-links li{margin:1px 0}
+  .nav-links a{
+    display:block;text-decoration:none;color:var(--ink-soft);font-size:13.5px;
+    padding:6px 10px;border-radius:6px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s;
+  }
+  .nav-links a .n{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-right:8px}
+  .nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+  .nav-links a.active{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:600}
+  .nav-links a.active .n{color:var(--teal)}
+  .nav-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-faint);line-height:1.5}
+
+  /* ---------- main ---------- */
+  main{flex:1;min-width:0;padding:54px 56px 120px}
+  section{margin-bottom:62px;scroll-margin-top:24px}
+  section.hidden,[data-text].hidden{display:none}
+
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500}
+  h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4vw,50px);line-height:1.04;letter-spacing:-.018em;margin:14px 0 0}
+  .lede{font-size:18px;color:var(--ink-soft);max-width:62ch;margin-top:18px;line-height:1.55}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.012em;margin-bottom:6px}
+  h2 .h2n{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:500;margin-right:12px;vertical-align:.18em}
+  .sec-sub{color:var(--ink-soft);max-width:64ch;margin-bottom:24px;font-size:15.5px}
+
+  .points{display:grid;gap:12px;margin-top:6px}
+  .point{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px 17px;
+    display:flex;gap:13px;align-items:flex-start;
+  }
+  .point .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:8px}
+  .point.amberdot .dot{background:var(--amber)}
+  .point h4{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .point p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .point code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+
+  /* pull quote / definition */
+  .define{
+    border-left:3px solid var(--teal);background:var(--teal-soft);
+    border-radius:0 10px 10px 0;padding:16px 20px;margin:8px 0 20px;
+  }
+  .define .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:600}
+  .define p{font-family:var(--display);font-size:19px;line-height:1.45;color:var(--ink);margin-top:6px}
+  .define .key{background:#fff6c9;padding:0 4px;border-radius:3px}
+
+  /* nested sub-domain diagram (signature) */
+  .nest{margin:8px 0 4px}
+  .nest .layer{
+    border:1.5px solid var(--line);border-radius:12px;background:var(--panel);
+    padding:16px 18px;position:relative;
+  }
+  .nest .layer + .layer{margin-top:0}
+  .nest .l1{border-color:var(--teal)}
+  .nest .l2{border-color:var(--teal);margin:14px 0 0;background:#fff}
+  .nest .l3{border-color:var(--amber);margin:14px 0 0;background:var(--amber-soft)}
+  .nest .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;font-weight:600;margin-bottom:7px}
+  .nest .l1 .tag{background:var(--teal);color:#fff}
+  .nest .l2 .tag{background:var(--teal-soft);color:var(--teal-deep)}
+  .nest .l3 .tag{background:var(--amber);color:#fff}
+  .nest .ntitle{font-family:var(--display);font-size:17px;font-weight:600}
+  .nest .ndesc{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5}
+  .nest .arrow{text-align:center;color:var(--ink-faint);font-size:18px;line-height:1;margin:2px 0 -2px}
+  .nest-note{font-size:13px;color:var(--ink-faint);margin-top:12px;font-style:italic}
+
+  /* two-column compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .col{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+  .col .head{padding:14px 18px;border-bottom:1px solid var(--line)}
+  .col.strat .head{background:var(--teal-soft)}
+  .col.tact .head{background:var(--amber-soft)}
+  .col .head .kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  .col.strat .kicker{color:var(--teal-deep)}
+  .col.tact .kicker{color:var(--amber)}
+  .col .head h3{font-family:var(--display);font-size:19px;font-weight:600;margin-top:3px}
+  .col .head .alt{font-size:12.5px;color:var(--ink-soft);margin-top:2px}
+  .col ul{list-style:none;padding:14px 18px}
+  .col li{font-size:14px;color:var(--ink-soft);padding:7px 0 7px 20px;position:relative;line-height:1.5;border-bottom:1px dashed var(--line-soft)}
+  .col li:last-child{border-bottom:0}
+  .col li::before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px}
+  .col.strat li::before{background:var(--teal)}
+  .col.tact li::before{background:var(--amber)}
+  .col li b{color:var(--ink);font-weight:600}
+
+  /* code block */
+  figure.code{margin:18px 0 4px;border-radius:10px;overflow:hidden;border:1px solid #000}
+  figure.code figcaption{background:#15130e;color:#bdb6a2;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  figure.code figcaption .tagm{color:var(--teal);font-size:10px;border:1px solid #3a362b;border-radius:4px;padding:2px 6px}
+  pre.cs{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13.6px;line-height:1.62;padding:16px 18px;overflow-x:auto;margin:0}
+  pre.cs .c-com{color:#7e8a6e;font-style:italic}
+  pre.cs .c-str{color:#d9a05b}
+  pre.cs .c-kw{color:#5fb3a3}
+  pre.cs .c-typ{color:#e0c87a}
+  .code-note{font-size:12.5px;color:var(--ink-faint);margin-top:8px;font-style:italic}
+
+  /* glossary */
+  .terms{display:grid;gap:10px;margin-top:6px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .term .t-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+  .term dt{font-family:var(--display);font-size:16px;font-weight:600}
+  .term .jump{font-family:var(--mono);font-size:10.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .term .jump:hover{background:var(--teal-soft)}
+  .term dd{font-size:13.8px;color:var(--ink-soft);margin-top:5px;line-height:1.5}
+
+  /* flashcards */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .qa{
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;
+    text-align:left;font-family:inherit;cursor:pointer;color:inherit;width:100%;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .qa:hover{border-color:var(--teal)}
+  .qa:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .qa .q{padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+  .qa .q .mark{flex:none;font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:600;margin-top:1px}
+  .qa .q .qt{font-size:14.5px;font-weight:600;line-height:1.4}
+  .qa .a{max-height:0;overflow:hidden;transition:max-height .28s ease;border-top:0 solid var(--line-soft)}
+  .qa[aria-expanded="true"] .a{max-height:320px;border-top-width:1px}
+  .qa .a-inner{padding:13px 16px 15px 39px;font-size:13.8px;color:var(--ink-soft);line-height:1.55}
+  .qa .a-inner code{font-family:var(--mono);font-size:12px;background:var(--paper-2);border-radius:4px;padding:1px 5px;color:var(--teal-deep)}
+  .qa .hint{margin-left:auto;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+
+  .noresult{display:none;color:var(--ink-soft);font-size:15px;padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--panel)}
+  .noresult.show{display:block}
+
+  footer.page{border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--ink-faint);line-height:1.6}
+  footer.page b{color:var(--ink-soft)}
+
+  /* ---------- mobile ---------- */
+  .menu-btn{display:none}
+  @media (max-width:860px){
+    .wrap{flex-direction:column}
+    nav{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px}
+    .nav-links{display:none;margin-top:12px}
+    .nav-links.open{display:block}
+    .menu-btn{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+    main{padding:30px 22px 90px}
+    .compare,.cards{grid-template-columns:1fr}
+    pre.cs{white-space:pre-wrap;overflow-wrap:break-word;font-size:13px;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Domain-Driven Design<br><span class="k">· Introduction</span></div>
+    <span class="stack-tag">FIELD MANUAL · STUDY SUMMARY</span>
+
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this manual…" aria-label="Search this manual" autocomplete="off">
+      <div class="search-meta" id="qmeta"></div>
+    </div>
+
+    <ul class="nav-links" id="navlinks">
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#idea" class="active"><span class="n">01</span>The core idea</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#domain"><span class="n">02</span>What is a domain?</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#why"><span class="n">03</span>Why learn DDD</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#parts"><span class="n">04</span>Strategic vs tactical</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#glossary"><span class="n">05</span>Glossary</a></li>
+      <li><a href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#recall"><span class="n">06</span>Self-check</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">☰ Sections</button>
+
+    <div class="nav-foot">
+      Source: Dometrain — <i>Getting Started: Domain-Driven Design</i>, Introduction section. Summarised in my own words for study.
+    </div>
+  </nav>
+
+  <main>
+    <!-- 01 -->
+    <section id="idea">
+      <div class="eyebrow">Field manual · DDD introduction</div>
+      <h1>Make the code resemble the problem.</h1>
+      <p class="lede">Domain-Driven Design is an approach for building <b>complex</b> systems. The whole game is to shape your code, your architecture, and your vocabulary so they mirror the real problem space you work in. Under that umbrella sits a set of practices for exploring the domain <b>before</b> you start writing code.</p>
+
+      <div class="define" data-text="ddd definition core idea goal model problem space resemble domain number one goal terms diverge">
+        <span class="label">The #1 goal</span>
+        <p>Keep the <span class="key">domain</span> and the <span class="key">system</span> as similar as possible.</p>
+      </div>
+
+      <div class="points">
+        <div class="point" data-text="why ddd benefit better structure codebase">
+          <span class="dot"></span><div><h4>Better structure</h4><p>A codebase shaped like its domain has a structure that's easier to reason about.</p></div>
+        </div>
+        <div class="point" data-text="why ddd benefit maintain long run maintenance">
+          <span class="dot"></span><div><h4>Easier to maintain</h4><p>When the model tracks reality, changes land where you'd expect them to.</p></div>
+        </div>
+        <div class="point" data-text="why ddd benefit terms diverge vocabulary drift business language ubiquitous">
+          <span class="dot"></span><div><h4>Less vocabulary drift</h4><p>The words in the code stay aligned with the words the business actually uses.</p></div>
+        </div>
+        <div class="point" data-text="why ddd benefit enjoyable fun work">
+          <span class="dot"></span><div><h4>Nicer to work in</h4><p>A system that reflects the real world is simply more pleasant to build on over time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="domain">
+      <h2><span class="h2n">02</span>What is a domain?</h2>
+      <p class="sec-sub">Forget "territory ruled by a government." In software the useful sense is narrower and more practical.</p>
+
+      <div class="define" data-text="domain definition sphere of activity knowledge subject area program application logic logical boundary">
+        <span class="label">Definition</span>
+        <p>A domain is the subject area a program serves — the sphere of knowledge and activity around which the <span class="key">application logic</span> revolves.</p>
+      </div>
+
+      <div class="points">
+        <div class="point amberdot" data-text="domain key phrase application logic logical boundary revolves">
+          <span class="dot"></span><div><h4>The key phrase is "application logic"</h4><p>The domain is the <b>logical boundary</b> your logic lives inside — not a physical place or a whole academic field.</p></div>
+        </div>
+        <div class="point" data-text="subdomain sub-domain smaller specific niche turtles all the way down domains inside domains">
+          <span class="dot"></span><div><h4>Domains nest into sub-domains</h4><p>A big domain breaks into smaller, more specific ones. It's <code>turtles all the way down</code> — domains inside domains, each more niche than the last.</p></div>
+        </div>
+      </div>
+
+      <h4 style="font-family:var(--display);font-size:17px;margin:26px 0 10px">A worked example — Microsoft meeting intelligence</h4>
+      <div class="nest" data-text="example microsoft meeting intelligence teams meetings recap transcript topics chapters mentions insights subdomain">
+        <div class="layer l1">
+          <span class="tag">Domain</span>
+          <div class="ntitle">Meeting intelligence</div>
+          <div class="ndesc">Make the experience of meetings easier using machine-learning and AI features.</div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="layer l2">
+          <span class="tag">Sub-domain</span>
+          <div class="ntitle">Meeting intelligence inside Teams meetings</div>
+          <div class="ndesc">The same goal, scoped to one product — Teams — where people chat, schedule, and hold voice meetings.</div>
+        </div>
+        <div class="arrow">↓</div>
+        <div class="layer l3">
+          <span class="tag">Specific sub-domain</span>
+          <div class="ntitle">Recapping a meeting</div>
+          <div class="ndesc">For meetings you missed or only partly attended: turn the transcript into topics &amp; chapters, mentions, and insights so you can catch up.</div>
+        </div>
+        <div class="nest-note">Each layer is a domain in its own right — just narrower and more specific than the one above it.</div>
+      </div>
+
+      <div class="points" style="margin-top:24px">
+        <div class="point amberdot" data-text="domain constraints business rules leaving early minutes decision business decision">
+          <span class="dot"></span><div><h4>Domains carry business rules</h4><p>How many minutes before the end counts as "leaving early"? Five, ten, twenty? That's a <b>business decision</b>, not a technical one.</p></div>
+        </div>
+        <div class="point amberdot" data-text="domain edge case forwarded meeting participant attendee notify recap business rule">
+          <span class="dot"></span><div><h4>…and tricky edge cases</h4><p>If a meeting is forwarded to someone <i>after</i> it happened, are they a participant? Should they get a recap? The domain decides.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="why">
+      <h2><span class="h2n">03</span>Why learn &amp; practice DDD</h2>
+      <p class="sec-sub">DDD grew out of a specific, familiar pain — and pays back in more than just cleaner code.</p>
+
+      <div class="points">
+        <div class="point amberdot" data-text="why ddd pain codebase drift two worlds bridge gap problem space diverge feature">
+          <span class="dot"></span><div><h4>The pain it came from</h4><p>Over time a codebase stops resembling the problem it solves. You end up maintaining <b>two separate worlds</b> — the domain and the system — and bridging them by hand every time you add a feature.</p></div>
+        </div>
+        <div class="point" data-text="why ddd proven methodology step by step practices tools guidelines">
+          <span class="dot"></span><div><h4>A proven methodology</h4><p>A step-by-step set of practices, tools, and guidelines that carry you from "here's the problem space" to "here's a system that resembles it."</p></div>
+        </div>
+        <div class="point" data-text="why ddd mental flexibility new ways thinking data structure hash table concepts">
+          <span class="dot"></span><div><h4>Mental flexibility</h4><p>Like learning a new data structure, learning DDD concepts gives you new ways to think about software you couldn't see before.</p></div>
+        </div>
+        <div class="point" data-text="why ddd partial adoption apply parts day to day even if not full ddd">
+          <span class="dot"></span><div><h4>Partial adoption is fine</h4><p>Even if a system isn't built on DDD, you can lift individual practices into your day-to-day work.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="parts">
+      <h2><span class="h2n">04</span>Strategic vs tactical design</h2>
+      <p class="sec-sub">DDD has two halves. Tactical patterns get the spotlight — but strategic design is where much of the power lives, so don't skip it.</p>
+
+      <div class="compare">
+        <div class="col strat" data-text="strategic design 1000 foot view explore domain subdomains relationships upstream downstream invest roi buy build off the shelf self contained components">
+          <div class="head">
+            <div class="kicker">Part one</div>
+            <h3>Strategic design</h3>
+            <div class="alt">The 1,000-foot view — the <i>what</i>, <i>why</i>, and <i>where</i>.</div>
+          </div>
+          <ul>
+            <li><b>Explore the domain.</b> Map the sub-domains and how they relate.</li>
+            <li><b>Separate the independent.</b> Unrelated sub-domains can be separate teams or separate apps.</li>
+            <li><b>Define relationships.</b> Which part is upstream, which is downstream.</li>
+            <li><b>Decide where to invest.</b> Which sub-domain earns the most time, money, and effort (best ROI)?</li>
+            <li><b>Buy vs build.</b> If a part is a solved or simple problem, buy it off the shelf instead.</li>
+            <li><b>Output:</b> the big domain broken into smaller, self-contained logical components with defined relationships.</li>
+          </ul>
+        </div>
+        <div class="col tact" data-text="tactical design how zoom in classes relationships objects valid state model code map domain building blocks">
+          <div class="head">
+            <div class="kicker">Part two</div>
+            <h3>Tactical design</h3>
+            <div class="alt">The zoom-in — the <i>how</i>.</div>
+          </div>
+          <ul>
+            <li><b>Pick one component</b> and ask: how is this actually built?</li>
+            <li><b>Design the classes.</b> What are they, and how do they relate?</li>
+            <li><b>Decide boundaries.</b> Is this object part of that one, or separate?</li>
+            <li><b>Guard validity.</b> How do we keep an object always in a valid state?</li>
+            <li><b>Map to reality.</b> The end goal is code that represents the domain.</li>
+            <li><b>Output:</b> a codebase that maps to — and reads like — the domain.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="code" data-text="tactical example csharp valid state invariant constructor guard leave early threshold value object">
+        <figcaption><span>Tactical design — "always in a valid state"</span><span class="tagm">C# 14 · illustrative</span></figcaption>
+        <pre class="cs" data-code="// Tactical design turns a business rule into a type that
+// cannot be constructed in an invalid state.
+public sealed record LeaveEarlyThreshold
+{
+    public TimeSpan Value { get; }
+
+    public LeaveEarlyThreshold(TimeSpan value)
+    {
+        if (value &lt;= TimeSpan.Zero)
+            throw new ArgumentOutOfRangeException(
+                nameof(value), &quot;Threshold must be positive.&quot;);
+
+        Value = value;
+    }
+}"><span class="c-com">// Tactical design turns a business rule into a type that</span>
+<span class="c-com">// cannot be constructed in an invalid state.</span>
+<span class="c-kw">public</span> <span class="c-kw">sealed</span> <span class="c-kw">record</span> <span class="c-typ">LeaveEarlyThreshold</span>
+{
+    <span class="c-kw">public</span> <span class="c-typ">TimeSpan</span> <span class="c-typ">Value</span> { <span class="c-kw">get</span>; }
+
+    <span class="c-kw">public</span> <span class="c-typ">LeaveEarlyThreshold</span>(<span class="c-typ">TimeSpan</span> value)
+    {
+        <span class="c-kw">if</span> (value &lt;= <span class="c-typ">TimeSpan</span>.<span class="c-typ">Zero</span>)
+            <span class="c-kw">throw</span> <span class="c-kw">new</span> <span class="c-typ">ArgumentOutOfRangeException</span>(
+                <span class="c-kw">nameof</span>(value), <span class="c-str">"Threshold must be positive."</span>);
+
+        <span class="c-typ">Value</span> = value;
+    }
+}</pre>
+      </figure>
+      <p class="code-note">Illustrative — not from the transcript. It connects the "leaving early" business rule to the tactical idea of keeping an object valid by construction.</p>
+    </section>
+
+    <!-- 05 -->
+    <section id="glossary">
+      <h2><span class="h2n">05</span>Glossary</h2>
+      <p class="sec-sub">The terms from this section, in one place. Use the search box in the sidebar to jump straight to one.</p>
+      <dl class="terms">
+        <div class="term" data-text="domain definition sphere knowledge activity subject area application logic">
+          <div class="t-row"><dt>Domain</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#domain">02 →</a></div>
+          <dd>The subject area a program serves — the sphere of knowledge and activity around which the application logic revolves.</dd>
+        </div>
+        <div class="term" data-text="subdomain sub-domain smaller specific niche nested turtles">
+          <div class="t-row"><dt>Sub-domain</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#domain">02 →</a></div>
+          <dd>A smaller, more specific domain nested inside a larger one. Domains contain domains — "turtles all the way down."</dd>
+        </div>
+        <div class="term" data-text="application logic key phrase logical boundary revolves">
+          <div class="t-row"><dt>Application logic</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#domain">02 →</a></div>
+          <dd>The behaviour the software is responsible for. The domain is the logical boundary this logic lives inside.</dd>
+        </div>
+        <div class="term" data-text="business rule constraint invariant decision leaving early forwarded">
+          <div class="t-row"><dt>Business rule</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#domain">02 →</a></div>
+          <dd>A constraint the domain imposes (e.g. what counts as "leaving early"). It's a business decision, not a technical one.</dd>
+        </div>
+        <div class="term" data-text="strategic design 1000 foot view subdomains relationships invest buy build upstream downstream">
+          <div class="t-row"><dt>Strategic design</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#parts">04 →</a></div>
+          <dd>The high-level half of DDD: finding sub-domains, mapping their relationships, and deciding where to invest or what to buy.</dd>
+        </div>
+        <div class="term" data-text="tactical design how classes objects valid state model code building blocks">
+          <div class="t-row"><dt>Tactical design</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#parts">04 →</a></div>
+          <dd>The detailed half of DDD: modelling one component in code — classes, relationships, and keeping objects valid.</dd>
+        </div>
+        <div class="term" data-text="upstream downstream relationship direction dependency components">
+          <div class="t-row"><dt>Upstream / downstream</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#parts">04 →</a></div>
+          <dd>The direction of a relationship between two components — which one influences or feeds the other.</dd>
+        </div>
+        <div class="term" data-text="buy vs build off the shelf solved problem cheaper purchase">
+          <div class="t-row"><dt>Buy vs build</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#parts">04 →</a></div>
+          <dd>A strategic call: for solved or simple sub-domains, an off-the-shelf solution can beat building your own.</dd>
+        </div>
+        <div class="term" data-text="vocabulary drift term divergence ubiquitous language business words code">
+          <div class="t-row"><dt>Vocabulary drift</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#idea">01 →</a></div>
+          <dd>When the words used in the code diverge from the words the business uses. Modelling the domain keeps them aligned.</dd>
+        </div>
+        <div class="term" data-text="mental flexibility new ways thinking concepts developer">
+          <div class="t-row"><dt>Mental flexibility</dt><a class="jump" href="file:///C:/Users/leinw/Downloads/ddd-introduction-field-manual.html#why">03 →</a></div>
+          <dd>The broadened thinking that comes from learning DDD concepts — new tools for seeing and solving problems.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 06 -->
+    <section id="recall">
+      <h2><span class="h2n">06</span>Self-check</h2>
+      <p class="sec-sub">Active recall beats re-reading. Cover the answers, say yours out loud, then tap a card to check. Search filters these too.</p>
+      <div class="cards" id="cards">
+        <button class="qa" aria-expanded="false" data-text="what is ddd one sentence approach complex systems resemble domain">
+          <span class="q"><span class="mark">Q1</span><span class="qt">In one sentence, what is DDD?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">An approach to building complex systems by making the code, architecture, and vocabulary resemble the problem space — the domain.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="number one goal ddd domain system similar structure terms">
+          <span class="q"><span class="mark">Q2</span><span class="qt">What's the #1 goal of DDD?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Keep the domain and the system as similar as possible — so structure is better and the code's terms don't drift from the business.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="define domain ddd sphere knowledge activity application logic">
+          <span class="q"><span class="mark">Q3</span><span class="qt">Define "domain" in the DDD sense.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">The subject area a program serves — the sphere of knowledge and activity around which the <code>application logic</code> revolves.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="key part domain definition application logic logical boundary">
+          <span class="q"><span class="mark">Q4</span><span class="qt">What's the key phrase in that definition?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">"Application logic." The domain is the logical boundary the logic revolves around — not a physical place or a whole field.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="subdomains turtles all the way down nested specific">
+          <span class="q"><span class="mark">Q5</span><span class="qt">What are sub-domains?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Smaller, more specific domains nested inside a larger one — "turtles all the way down," each more niche than the last.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="example business rule leaving early forwarded participant">
+          <span class="q"><span class="mark">Q6</span><span class="qt">Give an example of a domain business rule.</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">How many minutes before the end count as "leaving early," or whether a forwarded-in attendee counts as a participant.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="pain ddd grew codebase drift two worlds bridge">
+          <span class="q"><span class="mark">Q7</span><span class="qt">What pain did DDD grow out of?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Codebases that drift from the problem space — forcing you to maintain two divergent worlds and bridge them on every change.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="value ddd without full adoption mental flexibility practices">
+          <span class="q"><span class="mark">Q8</span><span class="qt">Why is DDD useful even without full adoption?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">It gives mental flexibility, and you can apply individual practices day-to-day even in a non-DDD system.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="two parts ddd strategic tactical design">
+          <span class="q"><span class="mark">Q9</span><span class="qt">What are the two parts of DDD?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Strategic design (explore and shape the domain at a high level) and tactical design (model one part of it in code).</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="strategic design decide subdomains relationships invest buy build">
+          <span class="q"><span class="mark">Q10</span><span class="qt">What does strategic design decide?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Which sub-domains exist, how they relate (upstream/downstream), where to invest, and what to buy off-the-shelf vs build.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="tactical design decide classes relationships valid state code">
+          <span class="q"><span class="mark">Q11</span><span class="qt">What does tactical design decide?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Classes and their relationships, object boundaries, and how to keep objects always in a valid state — mapping domain to code.</span></span>
+        </button>
+        <button class="qa" aria-expanded="false" data-text="underrated part ddd strategic design power">
+          <span class="q"><span class="mark">Q12</span><span class="qt">Which part of DDD is most underrated?</span><span class="hint">tap</span></span>
+          <span class="a"><span class="a-inner">Strategic design. Tactical patterns get the attention, but strategy gives DDD much of its power.</span></span>
+        </button>
+      </div>
+      <div class="noresult" id="noresult">No matches. <a id="clearLink" style="color:var(--teal);cursor:pointer;text-decoration:underline">Clear search</a> to see everything again.</div>
+    </section>
+
+    <footer class="page">
+      <b>About this manual.</b> A study summary of the Introduction section of Dometrain's <i>Getting Started: Domain-Driven Design</i>, written in my own words for reinforcement — not a transcript. The C# snippet is illustrative.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- C# highlighter ---------- */
+  var KW = /\b(public|private|protected|internal|sealed|record|class|struct|readonly|static|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace)\b/;
+  function highlight(code){
+    var token = /(\/\/[^\n]*)|("(?:[^"\\]|\\.)*")|\b(?:public|private|protected|internal|sealed|record|class|struct|readonly|static|void|throw|new|if|else|return|get|set|var|nameof|this|null|true|false|using|namespace)\b|\b[A-Z][A-Za-z0-9_]*\b/g;
+    return code.replace(token, function(m){
+      if(m.indexOf("//")===0) return '<span class="c-com">'+m+'</span>';
+      if(m.charAt(0)==='"') return '<span class="c-str">'+m+'</span>';
+      if(KW.test(m)) return '<span class="c-kw">'+m+'</span>';
+      return '<span class="c-typ">'+m+'</span>';
+    });
+  }
+  document.querySelectorAll('pre.cs[data-code]').forEach(function(pre){
+    pre.innerHTML = highlight(pre.getAttribute('data-code'));
+  });
+
+  /* ---------- flashcards ---------- */
+  document.querySelectorAll('.qa').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.setAttribute('aria-expanded', card.getAttribute('aria-expanded')==='true' ? 'false' : 'true');
+    });
+  });
+
+  /* ---------- search ---------- */
+  var input = document.getElementById('q');
+  var meta = document.getElementById('qmeta');
+  var noresult = document.getElementById('noresult');
+  var units = Array.prototype.slice.call(document.querySelectorAll('[data-text]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+
+  function clearSearch(){ input.value=''; runSearch(); input.focus(); }
+
+  function runSearch(){
+    var qv = input.value.trim().toLowerCase();
+    if(!qv){
+      units.forEach(function(u){ u.classList.remove('hidden'); });
+      sections.forEach(function(s){ s.classList.remove('hidden'); });
+      meta.textContent=''; noresult.classList.remove('show');
+      return;
+    }
+    var hits = 0;
+    units.forEach(function(u){
+      var match = u.getAttribute('data-text').indexOf(qv) !== -1;
+      u.classList.toggle('hidden', !match);
+      if(match) hits++;
+    });
+    sections.forEach(function(s){
+      var owned = s.querySelectorAll('[data-text]');
+      if(owned.length===0){ s.classList.add('hidden'); return; }
+      var anyVisible = Array.prototype.some.call(owned, function(u){ return !u.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !anyVisible);
+    });
+    meta.innerHTML = hits + ' match' + (hits===1?'':'es') + ' · <a id="clr">clear</a>';
+    var clr = document.getElementById('clr'); if(clr) clr.addEventListener('click', clearSearch);
+    noresult.classList.toggle('show', hits===0);
+  }
+  input.addEventListener('input', runSearch);
+  var clearLink = document.getElementById('clearLink');
+  if(clearLink) clearLink.addEventListener('click', clearSearch);
+
+  /* ---------- scroll-spy ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  function spy(){
+    var y = window.scrollY + 90;
+    var current = ids[0];
+    for(var i=0;i<ids.length;i++){
+      var el = document.getElementById(ids[i]);
+      if(el && !el.classList.contains('hidden') && el.offsetTop <= y) current = ids[i];
+    }
+    // bottom-of-page fallback: last visible section wins
+    if((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 4){
+      for(var j=ids.length-1;j>=0;j--){
+        var le = document.getElementById(ids[j]);
+        if(le && !le.classList.contains('hidden')){ current = ids[j]; break; }
+      }
+    }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+current); });
+  }
+  var ticking=false;
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(function(){ spy(); ticking=false; }); ticking=true; }
+  });
+  spy();
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=860){ navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+})();
+</script>
+
+
+</body></html>
